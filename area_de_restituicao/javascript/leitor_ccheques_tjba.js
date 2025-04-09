@@ -160,6 +160,9 @@
     function extractValues2(text) {
       const descriptions = [
         "VENCIMENTO BASICO",
+        "VERBA DE REPRESENTAÇÃO",
+        "ESTABILIDADE",
+        "VANTAGEM PESSOAL",
         "VANTAGEM PESSOAL EFICIENCIA LEI 7885/01",
         "ADICIONAL TEMPO DE SERVICO",
         "DIFERENCA AUMENTO",
