@@ -183,9 +183,9 @@
         "DIF CRÉDITO - DIFERENÇA DE VENCIMENTOS",
         "DIFERENCA ANUENIO",
         "ADICIONAL FUNCAO",
-        "CET GEST LEI 13806/17",
         "FUNÇÃO GRATIFICADA - FGT",
-        "DIFERENÇA CRÉDITO FGT"
+        "DIFERENÇA CRÉDITO FGT",
+        "CET GEST LEI 13806/17",
       ];
 
       const valueRegex = /\d{1,3}(\.\d{3})*,\d{2}/g;
