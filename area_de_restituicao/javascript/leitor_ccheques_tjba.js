@@ -161,6 +161,7 @@
     function extractValues2(text) {
       const descriptions = [
         "VENCIMENTO BASICO",
+        "DIFERENCA DE VENCIMENTOS",
         "VERBA DE REPRESENTAÇÃO",
         "ESTABILIDADE",
         "VANTAGEM PESSOAL",
