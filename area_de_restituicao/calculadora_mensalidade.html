@@ -1,4 +1,4 @@
-    <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta name="google-adsense-account" content="ca-pub-7166056342958503">
@@ -43,27 +43,30 @@
             pointer-events: none;
             color: #999;
         }
-/* Classe para aplicar um fundo azul claro (usada na Tabela 1) */
+        /* Classe para aplicar um fundo azul claro (usada na Tabela 1) */
         .tabela1 {
-    background: #a6d5f7 !important; /* Azul claro */
-    background-size: auto !important; /* Remove o tamanho do gradiente */
-    animation: none !important; /* Remove a animação */
-}
+            background: #a6d5f7 !important; /* Azul claro */
+            background-size: auto !important; /* Remove o tamanho do gradiente */
+            animation: none !important; /* Remove a animação */
+        }
 
-/* Classe para aplicar um fundo verde claro (usada na Tabela 2) */
+        /* Classe para aplicar um fundo verde claro (usada na Tabela 2) */
         .tabela2 {
-    background: #b7e1a1 !important; /* Verde claro */
-    background-size: auto !important; /* Remove o tamanho do gradiente */
-    animation: none !important; /* Remove a animação */
-}
+            background: #b7e1a1 !important; /* Verde claro */
+            background-size: auto !important; /* Remove o tamanho do gradiente */
+            animation: none !important; /* Remove a animação */
+        }
 
-/* Classe para aplicar um fundo laranja claro (usada na Tabela 3) */
+        /* Classe para aplicar um fundo laranja claro (usada na Tabela 3) */
         .tabela3 {
-    background: #f6b26b !important; /* Laranja claro */
-    background-size: auto !important; /* Remove o tamanho do gradiente */
-    animation: none !important; /* Remove a animação */
-}
+            background: #f6b26b !important; /* Laranja claro */
+            background-size: auto !important; /* Remove o tamanho do gradiente */
+            animation: none !important; /* Remove a animação */
+        }
         
+        .auto-tabela {
+            background: #e6e6e6 !important;
+        }
     </style>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7166056342958503"
      crossorigin="anonymous"></script>
@@ -72,6 +75,7 @@
     <h1 id="titulo">Calculadora de Planilhas</h1>
     <label for="tabela">Selecione a tabela:</label>
     <select id="tabela" onchange="mudarTabela()">
+        <option value="auto">Automático (baseado na data)</option>
         <option value="1">LEI Nº 13.450 DE 26 DE OUTUBRO DE 2015 - Finaliza em 12/2021</option>
         <option value="2">LEI Nº 14.405 DE 22 DE DEZEMBRO DE 2021 - Tabela de 01/2022 a 05/2023</option>
         <option value="3" selected>LEI Nº 14.570 DE 23 DE MAIO DE 2023 - Tabela de 06/2023 - ATUAL</option>
@@ -178,6 +182,32 @@ Exemplo sem datas:
         
         let valorAgregadoJovemAtual = 75.91; // Valor inicial para a Tabela 3
 
+        // Função para determinar qual tabela usar com base na data
+        function determinarTabelaPelaData(data) {
+            if (!data) return '3'; // Se não houver data, usa a tabela atual (3)
+            
+            const [mes, ano] = data.split('/').map(Number);
+            
+            // Cria uma data no primeiro dia do mês para comparação
+            const dataComparacao = new Date(ano, mes - 1);
+            
+            // Define os limites das tabelas
+            const fimTabela1 = new Date(2021, 10); // Dezembro 2021
+            const inicioTabela2 = new Date(2021, 11); // Janeiro 2022
+            const fimTabela2 = new Date(2023, 3); // Maio 2023
+            const inicioTabela3 = new Date(2023, 4); // Junho 2023
+            
+            if (dataComparacao <= fimTabela1) {
+                return '1';
+            } else if (dataComparacao >= inicioTabela2 && dataComparacao <= fimTabela2) {
+                return '2';
+            } else if (dataComparacao >= inicioTabela3) {
+                return '3';
+            }
+            
+            return '3'; // Padrão para a tabela 3 se não se encaixar em nenhuma
+        }
+
         // Função para mudar a tabela selecionada
         function mudarTabela() {
             const tabelaSelecionada = document.getElementById('tabela').value;
@@ -185,45 +215,51 @@ Exemplo sem datas:
             const titulo = document.getElementById('titulo');
 
             if (tabelaSelecionada === '1') {
-                limitesTitularAtual = limitesTitular1;
-                valoresTitularAtual = valoresTitular1;
-
-                //Conjuge incluida
-                limitesConjugeAtual = limitesConjuge1;
-                valoresConjugeAtual = valoresConjuge1;
-                
-                limitesDependenteAtual = limitesDependente1;
-                valoresDependenteAtual = valoresDependente1;
-                valorAgregadoJovemAtual = 70.18; // Valor para a Tabela 1
+                aplicarTabela1();
                 body.className = 'tabela1';
                 titulo.textContent = 'LEI Nº 13.450 DE 26 DE OUTUBRO DE 2015 - Finaliza em 12/2021';
             } else if (tabelaSelecionada === '2') {
-                limitesTitularAtual = limitesTitular2;
-                valoresTitularAtual = valoresTitular2;
-
-                //Conjuge incluida
-                limitesConjugeAtual = limitesConjuge2;
-                valoresConjugeAtual = valoresConjuge2;
-                
-                limitesDependenteAtual = limitesDependente2;
-                valoresDependenteAtual = valoresDependente2;
-                valorAgregadoJovemAtual = 72.99; // Valor para a Tabela 2
+                aplicarTabela2();
                 body.className = 'tabela2';
                 titulo.textContent = 'LEI Nº 14.405 DE 22 DE DEZEMBRO DE 2021 - Tabela de 01/2022 a 05/2023';
             } else if (tabelaSelecionada === '3') {
-                limitesTitularAtual = limitesTitular3;
-                valoresTitularAtual = valoresTitular3;
-
-                //Conjuge incluida
-                limitesConjugeAtual = limitesConjuge3;
-                valoresConjugeAtual = valoresConjuge3;
-                
-                limitesDependenteAtual = limitesDependente3;
-                valoresDependenteAtual = valoresDependente3;
-                valorAgregadoJovemAtual = 75.91; // Valor para a Tabela 3
+                aplicarTabela3();
                 body.className = 'tabela3';
                 titulo.textContent = 'LEI Nº 14.570 DE 23 DE MAIO DE 2023 - Tabela de 06/2023 - ATUAL';
+            } else if (tabelaSelecionada === 'auto') {
+                body.className = 'auto-tabela';
+                titulo.textContent = 'Calculadora de Planilhas - Modo Automático';
             }
+        }
+
+        function aplicarTabela1() {
+            limitesTitularAtual = limitesTitular1;
+            valoresTitularAtual = valoresTitular1;
+            limitesConjugeAtual = limitesConjuge1;
+            valoresConjugeAtual = valoresConjuge1;
+            limitesDependenteAtual = limitesDependente1;
+            valoresDependenteAtual = valoresDependente1;
+            valorAgregadoJovemAtual = 70.18;
+        }
+
+        function aplicarTabela2() {
+            limitesTitularAtual = limitesTitular2;
+            valoresTitularAtual = valoresTitular2;
+            limitesConjugeAtual = limitesConjuge2;
+            valoresConjugeAtual = valoresConjuge2;
+            limitesDependenteAtual = limitesDependente2;
+            valoresDependenteAtual = valoresDependente2;
+            valorAgregadoJovemAtual = 72.99;
+        }
+
+        function aplicarTabela3() {
+            limitesTitularAtual = limitesTitular3;
+            valoresTitularAtual = valoresTitular3;
+            limitesConjugeAtual = limitesConjuge3;
+            valoresConjugeAtual = valoresConjuge3;
+            limitesDependenteAtual = limitesDependente3;
+            valoresDependenteAtual = valoresDependente3;
+            valorAgregadoJovemAtual = 75.91;
         }
 
         // Função para converter o valor do formato brasileiro para número
@@ -232,46 +268,79 @@ Exemplo sem datas:
         }
 
         // Função para calcular o valor do Titular
-        function calcularTitular(valor) {
-            for (let i = 0; i < limitesTitularAtual.length; i++) {
-                if (valor <= limitesTitularAtual[i]) {
-                    return valoresTitularAtual[i];
+        function calcularTitular(valor, tabela) {
+            let limites, valores;
+            
+            if (tabela === '1') {
+                limites = limitesTitular1;
+                valores = valoresTitular1;
+            } else if (tabela === '2') {
+                limites = limitesTitular2;
+                valores = valoresTitular2;
+            } else {
+                limites = limitesTitular3;
+                valores = valoresTitular3;
+            }
+            
+            for (let i = 0; i < limites.length; i++) {
+                if (valor <= limites[i]) {
+                    return valores[i];
                 }
             }
-            return valoresTitularAtual[valoresTitularAtual.length - 1];
+            return valores[valores.length - 1];
         }
 
-
-        //Conjuge incluida
-        function calcularConjuge(valor) {
-            for (let i = 0; i < limitesConjugeAtual.length; i++) {
-                if (valor <= limitesConjugeAtual[i]) {
-                    return valoresConjugeAtual[i];
+        // Função para calcular o valor do Cônjuge
+        function calcularConjuge(valor, tabela) {
+            let limites, valores;
+            
+            if (tabela === '1') {
+                limites = limitesConjuge1;
+                valores = valoresConjuge1;
+            } else if (tabela === '2') {
+                limites = limitesConjuge2;
+                valores = valoresConjuge2;
+            } else {
+                limites = limitesConjuge3;
+                valores = valoresConjuge3;
+            }
+            
+            for (let i = 0; i < limites.length; i++) {
+                if (valor <= limites[i]) {
+                    return valores[i];
                 }
             }
-            return valoresConjugeAtual[valoresConjugeAtual.length - 1];
+            return valores[valores.length - 1];
         }
-
-
-    
-        // Função para calcular o valor do Cônjuge (metade do Titular) DESATIVADA
-        // function calcularConjuge(valor) {
-        //    return calcularTitular(valor) / 2;
-        //}
 
         // Função para calcular o valor do Dependente
-        function calcularDependente(valor) {
-            for (let i = 0; i < limitesDependenteAtual.length; i++) {
-                if (valor <= limitesDependenteAtual[i]) {
-                    return valoresDependenteAtual[i];
+        function calcularDependente(valor, tabela) {
+            let limites, valores;
+            
+            if (tabela === '1') {
+                limites = limitesDependente1;
+                valores = valoresDependente1;
+            } else if (tabela === '2') {
+                limites = limitesDependente2;
+                valores = valoresDependente2;
+            } else {
+                limites = limitesDependente3;
+                valores = valoresDependente3;
+            }
+            
+            for (let i = 0; i < limites.length; i++) {
+                if (valor <= limites[i]) {
+                    return valores[i];
                 }
             }
-            return valoresDependenteAtual[valoresDependenteAtual.length - 1];
+            return valores[valores.length - 1];
         }
 
         // Função para calcular o valor do Agregado Jovem (depende da tabela selecionada)
-        function calcularAgregadoJovem() {
-            return valorAgregadoJovemAtual;
+        function calcularAgregadoJovem(tabela) {
+            if (tabela === '1') return 70.18;
+            if (tabela === '2') return 72.99;
+            return 75.91; // Padrão para tabela 3
         }
 
         // Função para calcular o valor do Plano Especial (sempre 65,00)
@@ -289,42 +358,53 @@ Exemplo sem datas:
             const valoresInput = document.getElementById('valores').value.trim();
             const linhas = valoresInput.split('\n');
             const resultados = [];
+            const tabelaSelecionada = document.getElementById('tabela').value;
 
             // Verifica se a primeira linha contém uma data
             const contemData = linhas[0].includes('/');
 
             // Processa cada linha
             linhas.forEach(linha => {
+                if (!linha.trim()) return; // Ignora linhas vazias
+                
                 let data = null;
                 let valor = null;
 
                 if (contemData) {
                     // Separa a data e o valor
                     const partes = linha.split('\t');
-                    data = partes[0];
-                    valor = partes[1];
+                    data = partes[0].trim();
+                    valor = partes[1] ? partes[1].trim() : '';
                 } else {
                     // Apenas o valor
-                    valor = linha;
+                    valor = linha.trim();
                 }
+
+                if (!valor) return; // Ignora se não houver valor
 
                 // Converte o valor para número
                 const valorNumerico = converterValor(valor);
+
+                // Determina qual tabela usar
+                let tabelaUsar = tabelaSelecionada;
+                if (tabelaSelecionada === 'auto' && contemData) {
+                    tabelaUsar = determinarTabelaPelaData(data);
+                }
 
                 // Calcula o resultado com base no tipo
                 let resultado = 0;
                 switch (tipo) {
                     case 'titular':
-                        resultado = calcularTitular(valorNumerico);
+                        resultado = calcularTitular(valorNumerico, tabelaUsar);
                         break;
                     case 'conjuge':
-                        resultado = calcularConjuge(valorNumerico);
+                        resultado = calcularConjuge(valorNumerico, tabelaUsar);
                         break;
                     case 'dependente':
-                        resultado = calcularDependente(valorNumerico);
+                        resultado = calcularDependente(valorNumerico, tabelaUsar);
                         break;
                     case 'agregado-jovem':
-                        resultado = calcularAgregadoJovem();
+                        resultado = calcularAgregadoJovem(tabelaUsar);
                         break;
                     case 'plano-especial':
                         resultado = calcularPlanoEspecial();
@@ -347,7 +427,12 @@ Exemplo sem datas:
                 }
 
                 // Adiciona o resultado ao array
-                resultados.push({ data, valor: resultado });
+                resultados.push({ 
+                    data, 
+                    valor: resultado,
+                    tabela: tabelaUsar === '1' ? 'Tabela 1' : 
+                           tabelaUsar === '2' ? 'Tabela 2' : 'Tabela 3'
+                });
             });
 
             // Exibe os resultados na tabela
@@ -356,13 +441,21 @@ Exemplo sem datas:
 
             resultados.forEach(resultado => {
                 const row = document.createElement('tr');
+                
+                // Adiciona classe baseada na tabela usada
+                if (resultado.tabela === 'Tabela 1') row.classList.add('tabela1');
+                else if (resultado.tabela === 'Tabela 2') row.classList.add('tabela2');
+                else if (resultado.tabela === 'Tabela 3') row.classList.add('tabela3');
+                
                 if (contemData) {
                     row.innerHTML = `
                         <td class="nao-copiavel">${resultado.data}</td>
                         <td>${resultado.valor.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
                     `;
                 } else {
-                    row.innerHTML = `<td>${resultado.valor.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>`;
+                    row.innerHTML = `
+                        <td>${resultado.valor.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+                    `;
                 }
                 tbody.appendChild(row);
             });
