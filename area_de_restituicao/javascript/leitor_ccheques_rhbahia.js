@@ -245,7 +245,12 @@ function processMonthlyData(mesAno, data, container) {
 
 
 
-//gera tabla para o titular
+
+
+
+
+
+// Modificar as funções de geração de tabelas individuais (exemplo para 7033 - as outras seguem o mesmo padrão)
 function gerarTabelaMensalidades7033() {
     const container = document.getElementById('topTables');
     const tabelaProventos = document.createElement('table');
@@ -258,30 +263,52 @@ function gerarTabelaMensalidades7033() {
         </thead>
         <tbody></tbody>
     `;
-    Object.keys(resultadosFiltrados).forEach(mesAno => {
-        const data = resultadosFiltrados[mesAno];
+    
+    // Processa todos os meses/anos, mesmo os sem dados
+    mesesAnos.forEach(mesAno => {
+        const data = resultadosFiltrados[mesAno] || "";
         const lines = data.split('\n');
         let totalProventos = 0;
 
         lines.forEach(line => {
             const match = line.match(/7033.*?(\d{1,3}(?:\.\d{3})*,\d{2})/);
-             if (match && match[1]) { // Verifica se encontrou "7033" seguido por um valor numérico
-             const value = match[1]; // O valor numérico encontrado depois da rubrica
-           totalProventos += parseFloat(value.replace(/\./g, '').replace(',', '.'));
-          }
+            if (match && match[1]) {
+                totalProventos += parseFloat(match[1].replace(/\./g, '').replace(',', '.'));
+            }
         });
 
         const row = tabelaProventos.querySelector('tbody').insertRow();
         const dataCell = row.insertCell(0);
         const proventosCell = row.insertCell(1);
-        dataCell.classList.add('no-copy'); // Adiciona a classe no-copy à célula de data
+        dataCell.classList.add('no-copy');
         dataCell.textContent = converterDataParaNumerico(mesAno);
-        proventosCell.textContent = totalProventos.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        proventosCell.textContent = totalProventos.toLocaleString('pt-BR', { 
+            minimumFractionDigits: 2, 
+            maximumFractionDigits: 2 
+        });
     });
 
-    container.innerHTML = ''; // Limpa antes de adicionar a nova tabela
+    container.innerHTML = '';
     container.appendChild(tabelaProventos);
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 //gera tabela para conjuge
 function gerarTabelaMensalidades7035() {
