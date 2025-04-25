@@ -94,33 +94,40 @@ function buscarRubricas() {
         </thead>
         <tbody></tbody>`;
 
-    // Processa todos os meses/anos, mesmo os vazios
-    for (const [mesAno, data] of Object.entries(sections)) {
+
+
+
+
+    
+    // Processa apenas o intervalo entre primeiro e último mês
+    mesesParaProcessar.forEach(mesAno => {
+        const data = sections[mesAno] || ""; // Usa vazio se não encontrado
         const resultDiv = document.createElement('div');
         const dataNumerica = converterDataParaNumerico(mesAno);
         resultDiv.innerHTML = `<h2>${dataNumerica}</h2>`;
         container.appendChild(resultDiv);
 
-        // Se não houver dados, total será 0
         const totalProventos = data ? processMonthlyData(mesAno, data, resultDiv) : 0;
 
-        // Adiciona linha na tabela de totais (mesmo quando vazio)
         const row = tabelaProventos.querySelector('tbody').insertRow();
         row.insertCell(0).innerText = dataNumerica;
         row.insertCell(1).innerText = totalProventos.toLocaleString('pt-BR', { 
             minimumFractionDigits: 2, 
             maximumFractionDigits: 2 
         });
-    }
+    });
 
-    // Adiciona a tabela de totais de proventos no topo da página
     const topTables = document.getElementById('topTables');
     topTables.innerHTML = '';
     topTables.appendChild(tabelaProventos);
 
-    resultadosFiltrados = sections; // Salva os dados filtrados para uso posterior
+    resultadosFiltrados = {
+        sections: sections,
+        primeiroMes: primeiroMes,
+        ultimoMes: ultimoMes,
+        mesesParaProcessar: mesesParaProcessar
+    };
 }
-
 
 
 
