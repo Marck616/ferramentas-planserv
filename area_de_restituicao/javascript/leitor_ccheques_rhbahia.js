@@ -309,7 +309,6 @@ function gerarTabelaMensalidades7033() {
 
 
 
-
 //gera tabela para conjuge
 function gerarTabelaMensalidades7035() {
     const container = document.getElementById('topTables');
@@ -323,28 +322,31 @@ function gerarTabelaMensalidades7035() {
         </thead>
         <tbody></tbody>
     `;
-    Object.keys(resultadosFiltrados).forEach(mesAno => {
-        const data = resultadosFiltrados[mesAno];
+    
+    mesesAnos.forEach(mesAno => {
+        const data = resultadosFiltrados[mesAno] || "";
         const lines = data.split('\n');
         let totalProventos = 0;
 
         lines.forEach(line => {
             const match = line.match(/7035.*?(\d{1,3}(?:\.\d{3})*,\d{2})/);
-             if (match && match[1]) { // Verifica se encontrou "7035" seguido por um valor numérico
-             const value = match[1]; // O valor numérico encontrado depois da rubrica
-           totalProventos += parseFloat(value.replace(/\./g, '').replace(',', '.'));
-          }
+            if (match && match[1]) {
+                totalProventos += parseFloat(match[1].replace(/\./g, '').replace(',', '.'));
+            }
         });
 
         const row = tabelaProventos.querySelector('tbody').insertRow();
         const dataCell = row.insertCell(0);
         const proventosCell = row.insertCell(1);
-        dataCell.classList.add('no-copy'); // Adiciona a classe no-copy à célula de data
+        dataCell.classList.add('no-copy');
         dataCell.textContent = converterDataParaNumerico(mesAno);
-        proventosCell.textContent = totalProventos.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        proventosCell.textContent = totalProventos.toLocaleString('pt-BR', { 
+            minimumFractionDigits: 2, 
+            maximumFractionDigits: 2 
+        });
     });
 
-    container.innerHTML = ''; // Limpa antes de adicionar a nova tabela
+    container.innerHTML = '';
     container.appendChild(tabelaProventos);
 }
 
@@ -361,28 +363,31 @@ function gerarTabelaMensalidades7038() {
         </thead>
         <tbody></tbody>
     `;
-    Object.keys(resultadosFiltrados).forEach(mesAno => {
-        const data = resultadosFiltrados[mesAno];
+    
+    mesesAnos.forEach(mesAno => {
+        const data = resultadosFiltrados[mesAno] || "";
         const lines = data.split('\n');
         let totalProventos = 0;
 
         lines.forEach(line => {
             const match = line.match(/7038.*?(\d{1,3}(?:\.\d{3})*,\d{2})/);
-             if (match && match[1]) { // Verifica se encontrou a rubrica seguido por um valor numérico
-             const value = match[1]; // O valor numérico encontrado depois da rubrica
-           totalProventos += parseFloat(value.replace(/\./g, '').replace(',', '.'));
-          }
+            if (match && match[1]) {
+                totalProventos += parseFloat(match[1].replace(/\./g, '').replace(',', '.'));
+            }
         });
 
         const row = tabelaProventos.querySelector('tbody').insertRow();
         const dataCell = row.insertCell(0);
         const proventosCell = row.insertCell(1);
-        dataCell.classList.add('no-copy'); // Adiciona a classe no-copy à célula de data
+        dataCell.classList.add('no-copy');
         dataCell.textContent = converterDataParaNumerico(mesAno);
-        proventosCell.textContent = totalProventos.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        proventosCell.textContent = totalProventos.toLocaleString('pt-BR', { 
+            minimumFractionDigits: 2, 
+            maximumFractionDigits: 2 
+        });
     });
 
-    container.innerHTML = ''; // Limpa antes de adicionar a nova tabela
+    container.innerHTML = '';
     container.appendChild(tabelaProventos);
 }
 
@@ -399,28 +404,31 @@ function gerarTabelaMensalidades7039() {
         </thead>
         <tbody></tbody>
     `;
-    Object.keys(resultadosFiltrados).forEach(mesAno => {
-        const data = resultadosFiltrados[mesAno];
+    
+    mesesAnos.forEach(mesAno => {
+        const data = resultadosFiltrados[mesAno] || "";
         const lines = data.split('\n');
         let totalProventos = 0;
 
         lines.forEach(line => {
             const match = line.match(/7039.*?(\d{1,3}(?:\.\d{3})*,\d{2})/);
-             if (match && match[1]) { // Verifica se encontrou "7039" seguido por um valor numérico
-             const value = match[1]; // O valor numérico encontrado depois da rubrica
-           totalProventos += parseFloat(value.replace(/\./g, '').replace(',', '.'));
-          }
+            if (match && match[1]) {
+                totalProventos += parseFloat(match[1].replace(/\./g, '').replace(',', '.'));
+            }
         });
 
         const row = tabelaProventos.querySelector('tbody').insertRow();
         const dataCell = row.insertCell(0);
         const proventosCell = row.insertCell(1);
-        dataCell.classList.add('no-copy'); // Adiciona a classe no-copy à célula de data
+        dataCell.classList.add('no-copy');
         dataCell.textContent = converterDataParaNumerico(mesAno);
-        proventosCell.textContent = totalProventos.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        proventosCell.textContent = totalProventos.toLocaleString('pt-BR', { 
+            minimumFractionDigits: 2, 
+            maximumFractionDigits: 2 
+        });
     });
 
-    container.innerHTML = ''; // Limpa antes de adicionar a nova tabela
+    container.innerHTML = '';
     container.appendChild(tabelaProventos);
 }
 
@@ -437,28 +445,31 @@ function gerarTabelaMensalidades7034() {
         </thead>
         <tbody></tbody>
     `;
-    Object.keys(resultadosFiltrados).forEach(mesAno => {
-        const data = resultadosFiltrados[mesAno];
+    
+    mesesAnos.forEach(mesAno => {
+        const data = resultadosFiltrados[mesAno] || "";
         const lines = data.split('\n');
         let totalProventos = 0;
 
         lines.forEach(line => {
             const match = line.match(/7034.*?(\d{1,3}(?:\.\d{3})*,\d{2})/);
-             if (match && match[1]) { // Verifica se encontrou "7034" seguido por um valor numérico
-             const value = match[1]; // O valor numérico encontrado depois da rubrica
-           totalProventos += parseFloat(value.replace(/\./g, '').replace(',', '.'));
-          }
+            if (match && match[1]) {
+                totalProventos += parseFloat(match[1].replace(/\./g, '').replace(',', '.'));
+            }
         });
 
         const row = tabelaProventos.querySelector('tbody').insertRow();
         const dataCell = row.insertCell(0);
         const proventosCell = row.insertCell(1);
-        dataCell.classList.add('no-copy'); // Adiciona a classe no-copy à célula de data
+        dataCell.classList.add('no-copy');
         dataCell.textContent = converterDataParaNumerico(mesAno);
-        proventosCell.textContent = totalProventos.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        proventosCell.textContent = totalProventos.toLocaleString('pt-BR', { 
+            minimumFractionDigits: 2, 
+            maximumFractionDigits: 2 
+        });
     });
 
-    container.innerHTML = ''; // Limpa antes de adicionar a nova tabela
+    container.innerHTML = '';
     container.appendChild(tabelaProventos);
 }
 
@@ -475,28 +486,31 @@ function gerarTabelaMensalidades7037() {
         </thead>
         <tbody></tbody>
     `;
-    Object.keys(resultadosFiltrados).forEach(mesAno => {
-        const data = resultadosFiltrados[mesAno];
+    
+    mesesAnos.forEach(mesAno => {
+        const data = resultadosFiltrados[mesAno] || "";
         const lines = data.split('\n');
         let totalProventos = 0;
 
         lines.forEach(line => {
             const match = line.match(/7037.*?(\d{1,3}(?:\.\d{3})*,\d{2})/);
-             if (match && match[1]) { // Verifica se encontrou "7037" seguido por um valor numérico
-             const value = match[1]; // O valor numérico encontrado depois da rubrica
-           totalProventos += parseFloat(value.replace(/\./g, '').replace(',', '.'));
-          }
+            if (match && match[1]) {
+                totalProventos += parseFloat(match[1].replace(/\./g, '').replace(',', '.'));
+            }
         });
 
         const row = tabelaProventos.querySelector('tbody').insertRow();
         const dataCell = row.insertCell(0);
         const proventosCell = row.insertCell(1);
-        dataCell.classList.add('no-copy'); // Adiciona a classe no-copy à célula de data
+        dataCell.classList.add('no-copy');
         dataCell.textContent = converterDataParaNumerico(mesAno);
-        proventosCell.textContent = totalProventos.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        proventosCell.textContent = totalProventos.toLocaleString('pt-BR', { 
+            minimumFractionDigits: 2, 
+            maximumFractionDigits: 2 
+        });
     });
 
-    container.innerHTML = ''; // Limpa antes de adicionar a nova tabela
+    container.innerHTML = '';
     container.appendChild(tabelaProventos);
 }
 
@@ -513,28 +527,31 @@ function gerarTabelaMensalidades7040() {
         </thead>
         <tbody></tbody>
     `;
-    Object.keys(resultadosFiltrados).forEach(mesAno => {
-        const data = resultadosFiltrados[mesAno];
+    
+    mesesAnos.forEach(mesAno => {
+        const data = resultadosFiltrados[mesAno] || "";
         const lines = data.split('\n');
         let totalProventos = 0;
 
         lines.forEach(line => {
             const match = line.match(/7040.*?(\d{1,3}(?:\.\d{3})*,\d{2})/);
-             if (match && match[1]) { // Verifica se encontrou "7040" seguido por um valor numérico
-             const value = match[1]; // O valor numérico encontrado depois da rubrica
-           totalProventos += parseFloat(value.replace(/\./g, '').replace(',', '.'));
-          }
+            if (match && match[1]) {
+                totalProventos += parseFloat(match[1].replace(/\./g, '').replace(',', '.'));
+            }
         });
 
         const row = tabelaProventos.querySelector('tbody').insertRow();
         const dataCell = row.insertCell(0);
         const proventosCell = row.insertCell(1);
-        dataCell.classList.add('no-copy'); // Adiciona a classe no-copy à célula de data
+        dataCell.classList.add('no-copy');
         dataCell.textContent = converterDataParaNumerico(mesAno);
-        proventosCell.textContent = totalProventos.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        proventosCell.textContent = totalProventos.toLocaleString('pt-BR', { 
+            minimumFractionDigits: 2, 
+            maximumFractionDigits: 2 
+        });
     });
 
-    container.innerHTML = ''; // Limpa antes de adicionar a nova tabela
+    container.innerHTML = '';
     container.appendChild(tabelaProventos);
 }
 
@@ -551,28 +568,31 @@ function gerarTabelaMensalidades7049() {
         </thead>
         <tbody></tbody>
     `;
-    Object.keys(resultadosFiltrados).forEach(mesAno => {
-        const data = resultadosFiltrados[mesAno];
+    
+    mesesAnos.forEach(mesAno => {
+        const data = resultadosFiltrados[mesAno] || "";
         const lines = data.split('\n');
         let totalProventos = 0;
 
         lines.forEach(line => {
             const match = line.match(/7049.*?(\d{1,3}(?:\.\d{3})*,\d{2})/);
-             if (match && match[1]) { // Verifica se encontrou "7049" seguido por um valor numérico
-             const value = match[1]; // O valor numérico encontrado depois da rubrica
-           totalProventos += parseFloat(value.replace(/\./g, '').replace(',', '.'));
-          }
+            if (match && match[1]) {
+                totalProventos += parseFloat(match[1].replace(/\./g, '').replace(',', '.'));
+            }
         });
 
         const row = tabelaProventos.querySelector('tbody').insertRow();
         const dataCell = row.insertCell(0);
         const proventosCell = row.insertCell(1);
-        dataCell.classList.add('no-copy'); // Adiciona a classe no-copy à célula de data
+        dataCell.classList.add('no-copy');
         dataCell.textContent = converterDataParaNumerico(mesAno);
-        proventosCell.textContent = totalProventos.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        proventosCell.textContent = totalProventos.toLocaleString('pt-BR', { 
+            minimumFractionDigits: 2, 
+            maximumFractionDigits: 2 
+        });
     });
 
-    container.innerHTML = ''; // Limpa antes de adicionar a nova tabela
+    container.innerHTML = '';
     container.appendChild(tabelaProventos);
 }
 
@@ -589,28 +609,31 @@ function gerarTabelaMensalidades7088() {
         </thead>
         <tbody></tbody>
     `;
-    Object.keys(resultadosFiltrados).forEach(mesAno => {
-        const data = resultadosFiltrados[mesAno];
+    
+    mesesAnos.forEach(mesAno => {
+        const data = resultadosFiltrados[mesAno] || "";
         const lines = data.split('\n');
         let totalProventos = 0;
 
         lines.forEach(line => {
             const match = line.match(/7088.*?(\d{1,3}(?:\.\d{3})*,\d{2})/);
-             if (match && match[1]) { // Verifica se encontrou "7088" seguido por um valor numérico
-             const value = match[1]; // O valor numérico encontrado depois da rubrica
-           totalProventos += parseFloat(value.replace(/\./g, '').replace(',', '.'));
-          }
+            if (match && match[1]) {
+                totalProventos += parseFloat(match[1].replace(/\./g, '').replace(',', '.'));
+            }
         });
 
         const row = tabelaProventos.querySelector('tbody').insertRow();
         const dataCell = row.insertCell(0);
         const proventosCell = row.insertCell(1);
-        dataCell.classList.add('no-copy'); // Adiciona a classe no-copy à célula de data
+        dataCell.classList.add('no-copy');
         dataCell.textContent = converterDataParaNumerico(mesAno);
-        proventosCell.textContent = totalProventos.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        proventosCell.textContent = totalProventos.toLocaleString('pt-BR', { 
+            minimumFractionDigits: 2, 
+            maximumFractionDigits: 2 
+        });
     });
 
-    container.innerHTML = ''; // Limpa antes de adicionar a nova tabela
+    container.innerHTML = '';
     container.appendChild(tabelaProventos);
 }
 
@@ -627,28 +650,31 @@ function gerarTabelaMensalidades7090() {
         </thead>
         <tbody></tbody>
     `;
-    Object.keys(resultadosFiltrados).forEach(mesAno => {
-        const data = resultadosFiltrados[mesAno];
+    
+    mesesAnos.forEach(mesAno => {
+        const data = resultadosFiltrados[mesAno] || "";
         const lines = data.split('\n');
         let totalProventos = 0;
 
         lines.forEach(line => {
             const match = line.match(/7090.*?(\d{1,3}(?:\.\d{3})*,\d{2})/);
-             if (match && match[1]) { // Verifica se encontrou "7089" seguido por um valor numérico
-             const value = match[1]; // O valor numérico encontrado depois da rubrica
-           totalProventos += parseFloat(value.replace(/\./g, '').replace(',', '.'));
-          }
+            if (match && match[1]) {
+                totalProventos += parseFloat(match[1].replace(/\./g, '').replace(',', '.'));
+            }
         });
 
         const row = tabelaProventos.querySelector('tbody').insertRow();
         const dataCell = row.insertCell(0);
         const proventosCell = row.insertCell(1);
-        dataCell.classList.add('no-copy'); // Adiciona a classe no-copy à célula de data
+        dataCell.classList.add('no-copy');
         dataCell.textContent = converterDataParaNumerico(mesAno);
-        proventosCell.textContent = totalProventos.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        proventosCell.textContent = totalProventos.toLocaleString('pt-BR', { 
+            minimumFractionDigits: 2, 
+            maximumFractionDigits: 2 
+        });
     });
 
-    container.innerHTML = ''; // Limpa antes de adicionar a nova tabela
+    container.innerHTML = '';
     container.appendChild(tabelaProventos);
 }
 
@@ -665,28 +691,31 @@ function gerarTabelaMensalidades7089() {
         </thead>
         <tbody></tbody>
     `;
-    Object.keys(resultadosFiltrados).forEach(mesAno => {
-        const data = resultadosFiltrados[mesAno];
+    
+    mesesAnos.forEach(mesAno => {
+        const data = resultadosFiltrados[mesAno] || "";
         const lines = data.split('\n');
         let totalProventos = 0;
 
         lines.forEach(line => {
             const match = line.match(/7089.*?(\d{1,3}(?:\.\d{3})*,\d{2})/);
-             if (match && match[1]) { // Verifica se encontrou "7088" seguido por um valor numérico
-             const value = match[1]; // O valor numérico encontrado depois da rubrica
-           totalProventos += parseFloat(value.replace(/\./g, '').replace(',', '.'));
-          }
+            if (match && match[1]) {
+                totalProventos += parseFloat(match[1].replace(/\./g, '').replace(',', '.'));
+            }
         });
 
         const row = tabelaProventos.querySelector('tbody').insertRow();
         const dataCell = row.insertCell(0);
         const proventosCell = row.insertCell(1);
-        dataCell.classList.add('no-copy'); // Adiciona a classe no-copy à célula de data
+        dataCell.classList.add('no-copy');
         dataCell.textContent = converterDataParaNumerico(mesAno);
-        proventosCell.textContent = totalProventos.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        proventosCell.textContent = totalProventos.toLocaleString('pt-BR', { 
+            minimumFractionDigits: 2, 
+            maximumFractionDigits: 2 
+        });
     });
 
-    container.innerHTML = ''; // Limpa antes de adicionar a nova tabela
+    container.innerHTML = '';
     container.appendChild(tabelaProventos);
 }
 
@@ -703,28 +732,31 @@ function gerarTabelaMensalidades7091() {
         </thead>
         <tbody></tbody>
     `;
-    Object.keys(resultadosFiltrados).forEach(mesAno => {
-        const data = resultadosFiltrados[mesAno];
+    
+    mesesAnos.forEach(mesAno => {
+        const data = resultadosFiltrados[mesAno] || "";
         const lines = data.split('\n');
         let totalProventos = 0;
 
         lines.forEach(line => {
             const match = line.match(/7091.*?(\d{1,3}(?:\.\d{3})*,\d{2})/);
-             if (match && match[1]) { // Verifica se encontrou "7091" seguido por um valor numérico
-             const value = match[1]; // O valor numérico encontrado depois da rubrica
-           totalProventos += parseFloat(value.replace(/\./g, '').replace(',', '.'));
-          }
+            if (match && match[1]) {
+                totalProventos += parseFloat(match[1].replace(/\./g, '').replace(',', '.'));
+            }
         });
 
         const row = tabelaProventos.querySelector('tbody').insertRow();
         const dataCell = row.insertCell(0);
         const proventosCell = row.insertCell(1);
-        dataCell.classList.add('no-copy'); // Adiciona a classe no-copy à célula de data
+        dataCell.classList.add('no-copy');
         dataCell.textContent = converterDataParaNumerico(mesAno);
-        proventosCell.textContent = totalProventos.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        proventosCell.textContent = totalProventos.toLocaleString('pt-BR', { 
+            minimumFractionDigits: 2, 
+            maximumFractionDigits: 2 
+        });
     });
 
-    container.innerHTML = ''; // Limpa antes de adicionar a nova tabela
+    container.innerHTML = '';
     container.appendChild(tabelaProventos);
 }
 
@@ -741,30 +773,56 @@ function gerarTabelaMensalidades7044() {
         </thead>
         <tbody></tbody>
     `;
-    Object.keys(resultadosFiltrados).forEach(mesAno => {
-        const data = resultadosFiltrados[mesAno];
+    
+    mesesAnos.forEach(mesAno => {
+        const data = resultadosFiltrados[mesAno] || "";
         const lines = data.split('\n');
         let totalProventos = 0;
 
         lines.forEach(line => {
             const match = line.match(/7044.*?(\d{1,3}(?:\.\d{3})*,\d{2})/);
-             if (match && match[1]) { // Verifica se encontrou "7044" seguido por um valor numérico
-             const value = match[1]; // O valor numérico encontrado depois da rubrica
-           totalProventos += parseFloat(value.replace(/\./g, '').replace(',', '.'));
-          }
+            if (match && match[1]) {
+                totalProventos += parseFloat(match[1].replace(/\./g, '').replace(',', '.'));
+            }
         });
 
         const row = tabelaProventos.querySelector('tbody').insertRow();
         const dataCell = row.insertCell(0);
         const proventosCell = row.insertCell(1);
-        dataCell.classList.add('no-copy'); // Adiciona a classe no-copy à célula de data
+        dataCell.classList.add('no-copy');
         dataCell.textContent = converterDataParaNumerico(mesAno);
-        proventosCell.textContent = totalProventos.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        proventosCell.textContent = totalProventos.toLocaleString('pt-BR', { 
+            minimumFractionDigits: 2, 
+            maximumFractionDigits: 2 
+        });
     });
 
-    container.innerHTML = ''; // Limpa antes de adicionar a nova tabela
+    container.innerHTML = '';
     container.appendChild(tabelaProventos);
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -896,6 +954,7 @@ function gerarTabelaGeral() {
         const restituicaoPlanservCell = row.insertCell(12);
         const planservRetroativoCell = row.insertCell(13);
 
+        
         dataCell.classList.add('no-copy');
         dataCell.textContent = converterDataParaNumerico(mesAno);
         titularCell.textContent = totalTitular.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
