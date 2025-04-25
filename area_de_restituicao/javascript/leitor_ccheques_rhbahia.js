@@ -44,25 +44,46 @@ let resultadosFiltrados = {};
 function buscarRubricas() {
     const inputText = document.getElementById('inputText').value;
     const sections = {};
+    const mesesEncontrados = [];
 
-    // Inicializa todos os meses/anos com string vazia
-    mesesAnos.forEach(mesAno => {
-        sections[mesAno] = "";
-    });
-
-    // Preenche apenas os meses/anos encontrados
+    // Primeiro passamos para encontrar todos os meses/anos presentes
     mesesAnos.forEach(mesAno => {
         const regex = new RegExp(`${mesAno}(.*?)((?=${mesesAnos.join('|')})|$)`, 's');
         const match = inputText.match(regex);
         if (match) {
+            mesesEncontrados.push(mesAno);
             sections[mesAno] = match[1].trim();
         }
     });
 
-    const container = document.getElementById('result');
-    container.innerHTML = ''; // Limpa resultados anteriores
+    // Se não encontrou nenhum, retorna
+    if (mesesEncontrados.length === 0) {
+        document.getElementById('result').innerHTML = 'Nenhum contracheque encontrado';
+        return;
+    }
 
-    // Cria uma tabela para exibir os totais de proventos por mês/ano
+    // Ordena os meses encontrados
+    mesesEncontrados.sort((a, b) => {
+        const [mesA, anoA] = a.split('/');
+        const [mesB, anoB] = b.split('/');
+        const numA = parseInt(anoA) * 100 + parseInt(meses[mesA]);
+        const numB = parseInt(anoB) * 100 + parseInt(meses[mesB]);
+        return numA - numB;
+    });
+
+    const primeiroMes = mesesEncontrados[0];
+    const ultimoMes = mesesEncontrados[mesesEncontrados.length - 1];
+
+    // Encontra o índice do primeiro e último mês no array completo
+    const indexPrimeiro = mesesAnos.indexOf(primeiroMes);
+    const indexUltimo = mesesAnos.indexOf(ultimoMes);
+    
+    // Pega apenas o intervalo entre o primeiro e último mês encontrado
+    const mesesParaProcessar = mesesAnos.slice(indexPrimeiro, indexUltimo + 1);
+
+    const container = document.getElementById('result');
+    container.innerHTML = '';
+
     const tabelaProventos = document.createElement('table');
     tabelaProventos.innerHTML = 
         `<thead>
