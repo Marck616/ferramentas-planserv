@@ -44,28 +44,20 @@ let resultadosFiltrados = {};
 function buscarRubricas() {
     const inputText = document.getElementById('inputText').value;
     const sections = {};
-    let primeiroMesAno = null;
-    let ultimoMesAno = null;
 
-    // Primeiro passamos para identificar o primeiro e último mês/ano existentes
+    // Inicializa todos os meses/anos com string vazia
+    mesesAnos.forEach(mesAno => {
+        sections[mesAno] = "";
+    });
+
+    // Preenche apenas os meses/anos encontrados
     mesesAnos.forEach(mesAno => {
         const regex = new RegExp(`${mesAno}(.*?)((?=${mesesAnos.join('|')})|$)`, 's');
         const match = inputText.match(regex);
         if (match) {
-            if (!primeiroMesAno || mesAno < primeiroMesAno) {
-                primeiroMesAno = mesAno;
-            }
-            if (!ultimoMesAno || mesAno > ultimoMesAno) {
-                ultimoMesAno = mesAno;
-            }
+            sections[mesAno] = match[1].trim();
         }
     });
-
-    // Se não encontrou nenhum contracheque
-    if (!primeiroMesAno || !ultimoMesAno) {
-        alert("Nenhum contracheque encontrado no texto!");
-        return;
-    }
 
     const container = document.getElementById('result');
     container.innerHTML = ''; // Limpa resultados anteriores
