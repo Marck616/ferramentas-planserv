@@ -282,10 +282,11 @@ function processMonthlyData(mesAno, data, container) {
 
 
 // Modificar as funções de geração de tabelas individuais (exemplo para 7033 - as outras seguem o mesmo padrão)
+// Titular (7033)
 function gerarTabelaMensalidades7033() {
     const container = document.getElementById('topTables');
-    const tabelaProventos = document.createElement('table');
-    tabelaProventos.innerHTML = `
+    const tabela = document.createElement('table');
+    tabela.innerHTML = `
         <thead>
             <tr>
                 <th>Data</th>
@@ -295,56 +296,38 @@ function gerarTabelaMensalidades7033() {
         <tbody></tbody>
     `;
     
-    // Processa todos os meses/anos, mesmo os sem dados
-    mesesAnos.forEach(mesAno => {
-        const data = resultadosFiltrados[mesAno] || "";
+    resultadosFiltrados.mesesParaProcessar.forEach(mesAno => {
+        const data = resultadosFiltrados.sections[mesAno] || "";
         const lines = data.split('\n');
-        let totalProventos = 0;
+        let total = 0;
 
         lines.forEach(line => {
             const match = line.match(/7033.*?(\d{1,3}(?:\.\d{3})*,\d{2})/);
             if (match && match[1]) {
-                totalProventos += parseFloat(match[1].replace(/\./g, '').replace(',', '.'));
+                total += parseFloat(match[1].replace(/\./g, '').replace(',', '.'));
             }
         });
 
-        const row = tabelaProventos.querySelector('tbody').insertRow();
+        const row = tabela.querySelector('tbody').insertRow();
         const dataCell = row.insertCell(0);
-        const proventosCell = row.insertCell(1);
+        const valorCell = row.insertCell(1);
         dataCell.classList.add('no-copy');
         dataCell.textContent = converterDataParaNumerico(mesAno);
-        proventosCell.textContent = totalProventos.toLocaleString('pt-BR', { 
+        valorCell.textContent = total.toLocaleString('pt-BR', { 
             minimumFractionDigits: 2, 
             maximumFractionDigits: 2 
         });
     });
 
     container.innerHTML = '';
-    container.appendChild(tabelaProventos);
+    container.appendChild(tabela);
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-//gera tabela para conjuge
+// Cônjuge (7035)
 function gerarTabelaMensalidades7035() {
     const container = document.getElementById('topTables');
-    const tabelaProventos = document.createElement('table');
-    tabelaProventos.innerHTML = `
+    const tabela = document.createElement('table');
+    tabela.innerHTML = `
         <thead>
             <tr>
                 <th>Data</th>
@@ -354,38 +337,35 @@ function gerarTabelaMensalidades7035() {
         <tbody></tbody>
     `;
     
-    mesesAnos.forEach(mesAno => {
-        const data = resultadosFiltrados[mesAno] || "";
+    resultadosFiltrados.mesesParaProcessar.forEach(mesAno => {
+        const data = resultadosFiltrados.sections[mesAno] || "";
         const lines = data.split('\n');
-        let totalProventos = 0;
+        let total = 0;
 
         lines.forEach(line => {
             const match = line.match(/7035.*?(\d{1,3}(?:\.\d{3})*,\d{2})/);
             if (match && match[1]) {
-                totalProventos += parseFloat(match[1].replace(/\./g, '').replace(',', '.'));
+                total += parseFloat(match[1].replace(/\./g, '').replace(',', '.'));
             }
         });
 
-        const row = tabelaProventos.querySelector('tbody').insertRow();
-        const dataCell = row.insertCell(0);
-        const proventosCell = row.insertCell(1);
-        dataCell.classList.add('no-copy');
-        dataCell.textContent = converterDataParaNumerico(mesAno);
-        proventosCell.textContent = totalProventos.toLocaleString('pt-BR', { 
+        const row = tabela.querySelector('tbody').insertRow();
+        row.insertCell(0).textContent = converterDataParaNumerico(mesAno);
+        row.insertCell(1).textContent = total.toLocaleString('pt-BR', { 
             minimumFractionDigits: 2, 
             maximumFractionDigits: 2 
         });
     });
 
     container.innerHTML = '';
-    container.appendChild(tabelaProventos);
+    container.appendChild(tabela);
 }
 
-//gera tabela para Agregado Jovem
+// Agregado Jovem (7038)
 function gerarTabelaMensalidades7038() {
     const container = document.getElementById('topTables');
-    const tabelaProventos = document.createElement('table');
-    tabelaProventos.innerHTML = `
+    const tabela = document.createElement('table');
+    tabela.innerHTML = `
         <thead>
             <tr>
                 <th>Data</th>
@@ -395,38 +375,35 @@ function gerarTabelaMensalidades7038() {
         <tbody></tbody>
     `;
     
-    mesesAnos.forEach(mesAno => {
-        const data = resultadosFiltrados[mesAno] || "";
+    resultadosFiltrados.mesesParaProcessar.forEach(mesAno => {
+        const data = resultadosFiltrados.sections[mesAno] || "";
         const lines = data.split('\n');
-        let totalProventos = 0;
+        let total = 0;
 
         lines.forEach(line => {
             const match = line.match(/7038.*?(\d{1,3}(?:\.\d{3})*,\d{2})/);
             if (match && match[1]) {
-                totalProventos += parseFloat(match[1].replace(/\./g, '').replace(',', '.'));
+                total += parseFloat(match[1].replace(/\./g, '').replace(',', '.'));
             }
         });
 
-        const row = tabelaProventos.querySelector('tbody').insertRow();
-        const dataCell = row.insertCell(0);
-        const proventosCell = row.insertCell(1);
-        dataCell.classList.add('no-copy');
-        dataCell.textContent = converterDataParaNumerico(mesAno);
-        proventosCell.textContent = totalProventos.toLocaleString('pt-BR', { 
+        const row = tabela.querySelector('tbody').insertRow();
+        row.insertCell(0).textContent = converterDataParaNumerico(mesAno);
+        row.insertCell(1).textContent = total.toLocaleString('pt-BR', { 
             minimumFractionDigits: 2, 
             maximumFractionDigits: 2 
         });
     });
 
     container.innerHTML = '';
-    container.appendChild(tabelaProventos);
+    container.appendChild(tabela);
 }
 
-//gera tabela para Agregado Maior
+// Agregado Maior (7039)
 function gerarTabelaMensalidades7039() {
     const container = document.getElementById('topTables');
-    const tabelaProventos = document.createElement('table');
-    tabelaProventos.innerHTML = `
+    const tabela = document.createElement('table');
+    tabela.innerHTML = `
         <thead>
             <tr>
                 <th>Data</th>
@@ -436,38 +413,35 @@ function gerarTabelaMensalidades7039() {
         <tbody></tbody>
     `;
     
-    mesesAnos.forEach(mesAno => {
-        const data = resultadosFiltrados[mesAno] || "";
+    resultadosFiltrados.mesesParaProcessar.forEach(mesAno => {
+        const data = resultadosFiltrados.sections[mesAno] || "";
         const lines = data.split('\n');
-        let totalProventos = 0;
+        let total = 0;
 
         lines.forEach(line => {
             const match = line.match(/7039.*?(\d{1,3}(?:\.\d{3})*,\d{2})/);
             if (match && match[1]) {
-                totalProventos += parseFloat(match[1].replace(/\./g, '').replace(',', '.'));
+                total += parseFloat(match[1].replace(/\./g, '').replace(',', '.'));
             }
         });
 
-        const row = tabelaProventos.querySelector('tbody').insertRow();
-        const dataCell = row.insertCell(0);
-        const proventosCell = row.insertCell(1);
-        dataCell.classList.add('no-copy');
-        dataCell.textContent = converterDataParaNumerico(mesAno);
-        proventosCell.textContent = totalProventos.toLocaleString('pt-BR', { 
+        const row = tabela.querySelector('tbody').insertRow();
+        row.insertCell(0).textContent = converterDataParaNumerico(mesAno);
+        row.insertCell(1).textContent = total.toLocaleString('pt-BR', { 
             minimumFractionDigits: 2, 
             maximumFractionDigits: 2 
         });
     });
 
     container.innerHTML = '';
-    container.appendChild(tabelaProventos);
+    container.appendChild(tabela);
 }
 
-//gera tabela para Dependente
+// Dependente (7034)
 function gerarTabelaMensalidades7034() {
     const container = document.getElementById('topTables');
-    const tabelaProventos = document.createElement('table');
-    tabelaProventos.innerHTML = `
+    const tabela = document.createElement('table');
+    tabela.innerHTML = `
         <thead>
             <tr>
                 <th>Data</th>
@@ -477,38 +451,35 @@ function gerarTabelaMensalidades7034() {
         <tbody></tbody>
     `;
     
-    mesesAnos.forEach(mesAno => {
-        const data = resultadosFiltrados[mesAno] || "";
+    resultadosFiltrados.mesesParaProcessar.forEach(mesAno => {
+        const data = resultadosFiltrados.sections[mesAno] || "";
         const lines = data.split('\n');
-        let totalProventos = 0;
+        let total = 0;
 
         lines.forEach(line => {
             const match = line.match(/7034.*?(\d{1,3}(?:\.\d{3})*,\d{2})/);
             if (match && match[1]) {
-                totalProventos += parseFloat(match[1].replace(/\./g, '').replace(',', '.'));
+                total += parseFloat(match[1].replace(/\./g, '').replace(',', '.'));
             }
         });
 
-        const row = tabelaProventos.querySelector('tbody').insertRow();
-        const dataCell = row.insertCell(0);
-        const proventosCell = row.insertCell(1);
-        dataCell.classList.add('no-copy');
-        dataCell.textContent = converterDataParaNumerico(mesAno);
-        proventosCell.textContent = totalProventos.toLocaleString('pt-BR', { 
+        const row = tabela.querySelector('tbody').insertRow();
+        row.insertCell(0).textContent = converterDataParaNumerico(mesAno);
+        row.insertCell(1).textContent = total.toLocaleString('pt-BR', { 
             minimumFractionDigits: 2, 
             maximumFractionDigits: 2 
         });
     });
 
     container.innerHTML = '';
-    container.appendChild(tabelaProventos);
+    container.appendChild(tabela);
 }
 
-//gera tabela para Planserv Especial
+// Planserv Especial (7037)
 function gerarTabelaMensalidades7037() {
     const container = document.getElementById('topTables');
-    const tabelaProventos = document.createElement('table');
-    tabelaProventos.innerHTML = `
+    const tabela = document.createElement('table');
+    tabela.innerHTML = `
         <thead>
             <tr>
                 <th>Data</th>
@@ -518,38 +489,35 @@ function gerarTabelaMensalidades7037() {
         <tbody></tbody>
     `;
     
-    mesesAnos.forEach(mesAno => {
-        const data = resultadosFiltrados[mesAno] || "";
+    resultadosFiltrados.mesesParaProcessar.forEach(mesAno => {
+        const data = resultadosFiltrados.sections[mesAno] || "";
         const lines = data.split('\n');
-        let totalProventos = 0;
+        let total = 0;
 
         lines.forEach(line => {
             const match = line.match(/7037.*?(\d{1,3}(?:\.\d{3})*,\d{2})/);
             if (match && match[1]) {
-                totalProventos += parseFloat(match[1].replace(/\./g, '').replace(',', '.'));
+                total += parseFloat(match[1].replace(/\./g, '').replace(',', '.'));
             }
         });
 
-        const row = tabelaProventos.querySelector('tbody').insertRow();
-        const dataCell = row.insertCell(0);
-        const proventosCell = row.insertCell(1);
-        dataCell.classList.add('no-copy');
-        dataCell.textContent = converterDataParaNumerico(mesAno);
-        proventosCell.textContent = totalProventos.toLocaleString('pt-BR', { 
+        const row = tabela.querySelector('tbody').insertRow();
+        row.insertCell(0).textContent = converterDataParaNumerico(mesAno);
+        row.insertCell(1).textContent = total.toLocaleString('pt-BR', { 
             minimumFractionDigits: 2, 
             maximumFractionDigits: 2 
         });
     });
 
     container.innerHTML = '';
-    container.appendChild(tabelaProventos);
+    container.appendChild(tabela);
 }
 
-//gera tabela para Co-participação Planserv
+// Co-participação (7040)
 function gerarTabelaMensalidades7040() {
     const container = document.getElementById('topTables');
-    const tabelaProventos = document.createElement('table');
-    tabelaProventos.innerHTML = `
+    const tabela = document.createElement('table');
+    tabela.innerHTML = `
         <thead>
             <tr>
                 <th>Data</th>
@@ -559,79 +527,35 @@ function gerarTabelaMensalidades7040() {
         <tbody></tbody>
     `;
     
-    mesesAnos.forEach(mesAno => {
-        const data = resultadosFiltrados[mesAno] || "";
+    resultadosFiltrados.mesesParaProcessar.forEach(mesAno => {
+        const data = resultadosFiltrados.sections[mesAno] || "";
         const lines = data.split('\n');
-        let totalProventos = 0;
+        let total = 0;
 
         lines.forEach(line => {
             const match = line.match(/7040.*?(\d{1,3}(?:\.\d{3})*,\d{2})/);
             if (match && match[1]) {
-                totalProventos += parseFloat(match[1].replace(/\./g, '').replace(',', '.'));
+                total += parseFloat(match[1].replace(/\./g, '').replace(',', '.'));
             }
         });
 
-        const row = tabelaProventos.querySelector('tbody').insertRow();
-        const dataCell = row.insertCell(0);
-        const proventosCell = row.insertCell(1);
-        dataCell.classList.add('no-copy');
-        dataCell.textContent = converterDataParaNumerico(mesAno);
-        proventosCell.textContent = totalProventos.toLocaleString('pt-BR', { 
+        const row = tabela.querySelector('tbody').insertRow();
+        row.insertCell(0).textContent = converterDataParaNumerico(mesAno);
+        row.insertCell(1).textContent = total.toLocaleString('pt-BR', { 
             minimumFractionDigits: 2, 
             maximumFractionDigits: 2 
         });
     });
 
     container.innerHTML = '';
-    container.appendChild(tabelaProventos);
+    container.appendChild(tabela);
 }
 
-//gera tabela para Planserv Retroativo
-function gerarTabelaMensalidades7049() {
-    const container = document.getElementById('topTables');
-    const tabelaProventos = document.createElement('table');
-    tabelaProventos.innerHTML = `
-        <thead>
-            <tr>
-                <th>Data</th>
-                <th>Retroativo</th>
-            </tr>
-        </thead>
-        <tbody></tbody>
-    `;
-    
-    mesesAnos.forEach(mesAno => {
-        const data = resultadosFiltrados[mesAno] || "";
-        const lines = data.split('\n');
-        let totalProventos = 0;
-
-        lines.forEach(line => {
-            const match = line.match(/7049.*?(\d{1,3}(?:\.\d{3})*,\d{2})/);
-            if (match && match[1]) {
-                totalProventos += parseFloat(match[1].replace(/\./g, '').replace(',', '.'));
-            }
-        });
-
-        const row = tabelaProventos.querySelector('tbody').insertRow();
-        const dataCell = row.insertCell(0);
-        const proventosCell = row.insertCell(1);
-        dataCell.classList.add('no-copy');
-        dataCell.textContent = converterDataParaNumerico(mesAno);
-        proventosCell.textContent = totalProventos.toLocaleString('pt-BR', { 
-            minimumFractionDigits: 2, 
-            maximumFractionDigits: 2 
-        });
-    });
-
-    container.innerHTML = '';
-    container.appendChild(tabelaProventos);
-}
-
-//gera tabela para Parc Risco Titul
+// Parc Risco Titular (7088)
 function gerarTabelaMensalidades7088() {
     const container = document.getElementById('topTables');
-    const tabelaProventos = document.createElement('table');
-    tabelaProventos.innerHTML = `
+    const tabela = document.createElement('table');
+    tabela.innerHTML = `
         <thead>
             <tr>
                 <th>Data</th>
@@ -641,38 +565,35 @@ function gerarTabelaMensalidades7088() {
         <tbody></tbody>
     `;
     
-    mesesAnos.forEach(mesAno => {
-        const data = resultadosFiltrados[mesAno] || "";
+    resultadosFiltrados.mesesParaProcessar.forEach(mesAno => {
+        const data = resultadosFiltrados.sections[mesAno] || "";
         const lines = data.split('\n');
-        let totalProventos = 0;
+        let total = 0;
 
         lines.forEach(line => {
             const match = line.match(/7088.*?(\d{1,3}(?:\.\d{3})*,\d{2})/);
             if (match && match[1]) {
-                totalProventos += parseFloat(match[1].replace(/\./g, '').replace(',', '.'));
+                total += parseFloat(match[1].replace(/\./g, '').replace(',', '.'));
             }
         });
 
-        const row = tabelaProventos.querySelector('tbody').insertRow();
-        const dataCell = row.insertCell(0);
-        const proventosCell = row.insertCell(1);
-        dataCell.classList.add('no-copy');
-        dataCell.textContent = converterDataParaNumerico(mesAno);
-        proventosCell.textContent = totalProventos.toLocaleString('pt-BR', { 
+        const row = tabela.querySelector('tbody').insertRow();
+        row.insertCell(0).textContent = converterDataParaNumerico(mesAno);
+        row.insertCell(1).textContent = total.toLocaleString('pt-BR', { 
             minimumFractionDigits: 2, 
             maximumFractionDigits: 2 
         });
     });
 
     container.innerHTML = '';
-    container.appendChild(tabelaProventos);
+    container.appendChild(tabela);
 }
 
-//gera tabela para Parc Risco Planserv Conj
+// Parc Risco Cônjuge (7090)
 function gerarTabelaMensalidades7090() {
     const container = document.getElementById('topTables');
-    const tabelaProventos = document.createElement('table');
-    tabelaProventos.innerHTML = `
+    const tabela = document.createElement('table');
+    tabela.innerHTML = `
         <thead>
             <tr>
                 <th>Data</th>
@@ -682,38 +603,35 @@ function gerarTabelaMensalidades7090() {
         <tbody></tbody>
     `;
     
-    mesesAnos.forEach(mesAno => {
-        const data = resultadosFiltrados[mesAno] || "";
+    resultadosFiltrados.mesesParaProcessar.forEach(mesAno => {
+        const data = resultadosFiltrados.sections[mesAno] || "";
         const lines = data.split('\n');
-        let totalProventos = 0;
+        let total = 0;
 
         lines.forEach(line => {
             const match = line.match(/7090.*?(\d{1,3}(?:\.\d{3})*,\d{2})/);
             if (match && match[1]) {
-                totalProventos += parseFloat(match[1].replace(/\./g, '').replace(',', '.'));
+                total += parseFloat(match[1].replace(/\./g, '').replace(',', '.'));
             }
         });
 
-        const row = tabelaProventos.querySelector('tbody').insertRow();
-        const dataCell = row.insertCell(0);
-        const proventosCell = row.insertCell(1);
-        dataCell.classList.add('no-copy');
-        dataCell.textContent = converterDataParaNumerico(mesAno);
-        proventosCell.textContent = totalProventos.toLocaleString('pt-BR', { 
+        const row = tabela.querySelector('tbody').insertRow();
+        row.insertCell(0).textContent = converterDataParaNumerico(mesAno);
+        row.insertCell(1).textContent = total.toLocaleString('pt-BR', { 
             minimumFractionDigits: 2, 
             maximumFractionDigits: 2 
         });
     });
 
     container.innerHTML = '';
-    container.appendChild(tabelaProventos);
+    container.appendChild(tabela);
 }
 
-//gera tabela para Parc Risco Planserv Dep
+// Parc Risco Dependente (7089)
 function gerarTabelaMensalidades7089() {
     const container = document.getElementById('topTables');
-    const tabelaProventos = document.createElement('table');
-    tabelaProventos.innerHTML = `
+    const tabela = document.createElement('table');
+    tabela.innerHTML = `
         <thead>
             <tr>
                 <th>Data</th>
@@ -723,38 +641,35 @@ function gerarTabelaMensalidades7089() {
         <tbody></tbody>
     `;
     
-    mesesAnos.forEach(mesAno => {
-        const data = resultadosFiltrados[mesAno] || "";
+    resultadosFiltrados.mesesParaProcessar.forEach(mesAno => {
+        const data = resultadosFiltrados.sections[mesAno] || "";
         const lines = data.split('\n');
-        let totalProventos = 0;
+        let total = 0;
 
         lines.forEach(line => {
             const match = line.match(/7089.*?(\d{1,3}(?:\.\d{3})*,\d{2})/);
             if (match && match[1]) {
-                totalProventos += parseFloat(match[1].replace(/\./g, '').replace(',', '.'));
+                total += parseFloat(match[1].replace(/\./g, '').replace(',', '.'));
             }
         });
 
-        const row = tabelaProventos.querySelector('tbody').insertRow();
-        const dataCell = row.insertCell(0);
-        const proventosCell = row.insertCell(1);
-        dataCell.classList.add('no-copy');
-        dataCell.textContent = converterDataParaNumerico(mesAno);
-        proventosCell.textContent = totalProventos.toLocaleString('pt-BR', { 
+        const row = tabela.querySelector('tbody').insertRow();
+        row.insertCell(0).textContent = converterDataParaNumerico(mesAno);
+        row.insertCell(1).textContent = total.toLocaleString('pt-BR', { 
             minimumFractionDigits: 2, 
             maximumFractionDigits: 2 
         });
     });
 
     container.innerHTML = '';
-    container.appendChild(tabelaProventos);
+    container.appendChild(tabela);
 }
 
-//gera tabela para Parc Risco Planserv Agreg
+// Parc Risco Agregados (7091)
 function gerarTabelaMensalidades7091() {
     const container = document.getElementById('topTables');
-    const tabelaProventos = document.createElement('table');
-    tabelaProventos.innerHTML = `
+    const tabela = document.createElement('table');
+    tabela.innerHTML = `
         <thead>
             <tr>
                 <th>Data</th>
@@ -764,38 +679,35 @@ function gerarTabelaMensalidades7091() {
         <tbody></tbody>
     `;
     
-    mesesAnos.forEach(mesAno => {
-        const data = resultadosFiltrados[mesAno] || "";
+    resultadosFiltrados.mesesParaProcessar.forEach(mesAno => {
+        const data = resultadosFiltrados.sections[mesAno] || "";
         const lines = data.split('\n');
-        let totalProventos = 0;
+        let total = 0;
 
         lines.forEach(line => {
             const match = line.match(/7091.*?(\d{1,3}(?:\.\d{3})*,\d{2})/);
             if (match && match[1]) {
-                totalProventos += parseFloat(match[1].replace(/\./g, '').replace(',', '.'));
+                total += parseFloat(match[1].replace(/\./g, '').replace(',', '.'));
             }
         });
 
-        const row = tabelaProventos.querySelector('tbody').insertRow();
-        const dataCell = row.insertCell(0);
-        const proventosCell = row.insertCell(1);
-        dataCell.classList.add('no-copy');
-        dataCell.textContent = converterDataParaNumerico(mesAno);
-        proventosCell.textContent = totalProventos.toLocaleString('pt-BR', { 
+        const row = tabela.querySelector('tbody').insertRow();
+        row.insertCell(0).textContent = converterDataParaNumerico(mesAno);
+        row.insertCell(1).textContent = total.toLocaleString('pt-BR', { 
             minimumFractionDigits: 2, 
             maximumFractionDigits: 2 
         });
     });
 
     container.innerHTML = '';
-    container.appendChild(tabelaProventos);
+    container.appendChild(tabela);
 }
 
-//gera tabela para Restituição Planserv
+// Restituição (7044)
 function gerarTabelaMensalidades7044() {
     const container = document.getElementById('topTables');
-    const tabelaProventos = document.createElement('table');
-    tabelaProventos.innerHTML = `
+    const tabela = document.createElement('table');
+    tabela.innerHTML = `
         <thead>
             <tr>
                 <th>Data</th>
@@ -805,43 +717,67 @@ function gerarTabelaMensalidades7044() {
         <tbody></tbody>
     `;
     
-    mesesAnos.forEach(mesAno => {
-        const data = resultadosFiltrados[mesAno] || "";
+    resultadosFiltrados.mesesParaProcessar.forEach(mesAno => {
+        const data = resultadosFiltrados.sections[mesAno] || "";
         const lines = data.split('\n');
-        let totalProventos = 0;
+        let total = 0;
 
         lines.forEach(line => {
             const match = line.match(/7044.*?(\d{1,3}(?:\.\d{3})*,\d{2})/);
             if (match && match[1]) {
-                totalProventos += parseFloat(match[1].replace(/\./g, '').replace(',', '.'));
+                total += parseFloat(match[1].replace(/\./g, '').replace(',', '.'));
             }
         });
 
-        const row = tabelaProventos.querySelector('tbody').insertRow();
-        const dataCell = row.insertCell(0);
-        const proventosCell = row.insertCell(1);
-        dataCell.classList.add('no-copy');
-        dataCell.textContent = converterDataParaNumerico(mesAno);
-        proventosCell.textContent = totalProventos.toLocaleString('pt-BR', { 
+        const row = tabela.querySelector('tbody').insertRow();
+        row.insertCell(0).textContent = converterDataParaNumerico(mesAno);
+        row.insertCell(1).textContent = total.toLocaleString('pt-BR', { 
             minimumFractionDigits: 2, 
             maximumFractionDigits: 2 
         });
     });
 
     container.innerHTML = '';
-    container.appendChild(tabelaProventos);
+    container.appendChild(tabela);
 }
 
+// Retroativo (7049)
+function gerarTabelaMensalidades7049() {
+    const container = document.getElementById('topTables');
+    const tabela = document.createElement('table');
+    tabela.innerHTML = `
+        <thead>
+            <tr>
+                <th>Data</th>
+                <th>Retroativo</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    `;
+    
+    resultadosFiltrados.mesesParaProcessar.forEach(mesAno => {
+        const data = resultadosFiltrados.sections[mesAno] || "";
+        const lines = data.split('\n');
+        let total = 0;
 
+        lines.forEach(line => {
+            const match = line.match(/7049.*?(\d{1,3}(?:\.\d{3})*,\d{2})/);
+            if (match && match[1]) {
+                total += parseFloat(match[1].replace(/\./g, '').replace(',', '.'));
+            }
+        });
 
+        const row = tabela.querySelector('tbody').insertRow();
+        row.insertCell(0).textContent = converterDataParaNumerico(mesAno);
+        row.insertCell(1).textContent = total.toLocaleString('pt-BR', { 
+            minimumFractionDigits: 2, 
+            maximumFractionDigits: 2 
+        });
+    });
 
-
-
-
-
-
-
-
+    container.innerHTML = '';
+    container.appendChild(tabela);
+}
 
 
 
