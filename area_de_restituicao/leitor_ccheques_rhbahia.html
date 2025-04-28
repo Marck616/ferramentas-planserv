@@ -12,6 +12,7 @@
     <script src="javascript/leitor_ccheques_rhbahia.js" defer></script>
     <script src="../script.js" defer></script>
     <style>
+        
         body {
             font-family: Arial, sans-serif;
             margin: 20px;
@@ -49,6 +50,18 @@
             -moz-user-select: none; /* Compatível com Firefox */
             -ms-user-select: none; /* Compatível com IE antigo */
         }
+        
+        .button-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 10px;
+    margin-top: 20px;
+    }
+        .button-grid button {
+    padding: 10px;
+    font-size: 1em;
+    cursor: pointer;
+    }
 
     </style>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7166056342958503"
@@ -57,7 +70,11 @@
 <body>
     <h1> <img src="../imagens/rh_bahia.png" width="50" height="35"> Filtro de Rubricas e Isolamento de Valores</h1>
     <textarea id="inputText" placeholder="Insira a lista bruta aqui..."></textarea><br>
+
+    <!-- BOTÕES -->>
     <button onclick="buscarRubricas()">Buscar</button><br>
+    
+<div class="button-grid">
     <button onclick="buscarRubricas()">Gerar Tabela de Proventos por Data</button>
     <!-- <button onclick="gerarTabelaProventosPorData()">Gerar Tabela de Proventos por Data</button> -->
     <button onclick="gerarTabelaMensalidades7033()">Gerar Tabela TITULAR</button>
@@ -73,6 +90,8 @@
     <button onclick="gerarTabelaMensalidades7091()">Gerar Tabela PARC. RISCO AGREGADO</button><br>
     <button onclick="gerarTabelaMensalidades7049()" style="color: black; border: 1px solid red;"><strong>Gerar Tabela RETROATIVO</strong></button>
     <button onclick="gerarTabelaMensalidades7044()" style="color: black; border: 1px solid red;"><strong>Gerar Tabela RESTITUIÇÕES</strong></button>
+</div>
+
     <br>
     <button onclick="gerarTabelaGeral()" style="background: red; border: 1px solid red;"><strong>Gerar Tabela GERAL</strong></button>
     <br>
