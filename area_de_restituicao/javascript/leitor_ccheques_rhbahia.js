@@ -350,8 +350,9 @@ function gerarTabelaMensalidades7035() {
         });
 
         const row = tabela.querySelector('tbody').insertRow();
-        dataCell.classList.add('no-copy'); // Adiciona a classe no-copy à célula de data
-        row.insertCell(0).textContent = converterDataParaNumerico(mesAno);
+        const dataCell = row.insertCell(0);
+        dataCell.classList.add('no-copy');
+        dataCell.textContent = converterDataParaNumerico(mesAno);
         row.insertCell(1).textContent = total.toLocaleString('pt-BR', { 
             minimumFractionDigits: 2, 
             maximumFractionDigits: 2 
@@ -389,7 +390,9 @@ function gerarTabelaMensalidades7038() {
         });
 
         const row = tabela.querySelector('tbody').insertRow();
-        row.insertCell(0).textContent = converterDataParaNumerico(mesAno);
+        const dataCell = row.insertCell(0);
+        dataCell.classList.add('no-copy');
+        dataCell.textContent = converterDataParaNumerico(mesAno);
         row.insertCell(1).textContent = total.toLocaleString('pt-BR', { 
             minimumFractionDigits: 2, 
             maximumFractionDigits: 2 
@@ -427,7 +430,9 @@ function gerarTabelaMensalidades7039() {
         });
 
         const row = tabela.querySelector('tbody').insertRow();
-        row.insertCell(0).textContent = converterDataParaNumerico(mesAno);
+        const dataCell = row.insertCell(0);
+        dataCell.classList.add('no-copy');
+        dataCell.textContent = converterDataParaNumerico(mesAno);
         row.insertCell(1).textContent = total.toLocaleString('pt-BR', { 
             minimumFractionDigits: 2, 
             maximumFractionDigits: 2 
@@ -465,7 +470,9 @@ function gerarTabelaMensalidades7034() {
         });
 
         const row = tabela.querySelector('tbody').insertRow();
-        row.insertCell(0).textContent = converterDataParaNumerico(mesAno);
+        const dataCell = row.insertCell(0);
+        dataCell.classList.add('no-copy');
+        dataCell.textContent = converterDataParaNumerico(mesAno);
         row.insertCell(1).textContent = total.toLocaleString('pt-BR', { 
             minimumFractionDigits: 2, 
             maximumFractionDigits: 2 
@@ -503,7 +510,9 @@ function gerarTabelaMensalidades7037() {
         });
 
         const row = tabela.querySelector('tbody').insertRow();
-        row.insertCell(0).textContent = converterDataParaNumerico(mesAno);
+        const dataCell = row.insertCell(0);
+        dataCell.classList.add('no-copy');
+        dataCell.textContent = converterDataParaNumerico(mesAno);
         row.insertCell(1).textContent = total.toLocaleString('pt-BR', { 
             minimumFractionDigits: 2, 
             maximumFractionDigits: 2 
@@ -541,7 +550,9 @@ function gerarTabelaMensalidades7040() {
         });
 
         const row = tabela.querySelector('tbody').insertRow();
-        row.insertCell(0).textContent = converterDataParaNumerico(mesAno);
+        const dataCell = row.insertCell(0);
+        dataCell.classList.add('no-copy');
+        dataCell.textContent = converterDataParaNumerico(mesAno);
         row.insertCell(1).textContent = total.toLocaleString('pt-BR', { 
             minimumFractionDigits: 2, 
             maximumFractionDigits: 2 
@@ -579,7 +590,9 @@ function gerarTabelaMensalidades7088() {
         });
 
         const row = tabela.querySelector('tbody').insertRow();
-        row.insertCell(0).textContent = converterDataParaNumerico(mesAno);
+        const dataCell = row.insertCell(0);
+        dataCell.classList.add('no-copy');
+        dataCell.textContent = converterDataParaNumerico(mesAno);
         row.insertCell(1).textContent = total.toLocaleString('pt-BR', { 
             minimumFractionDigits: 2, 
             maximumFractionDigits: 2 
@@ -617,7 +630,9 @@ function gerarTabelaMensalidades7090() {
         });
 
         const row = tabela.querySelector('tbody').insertRow();
-        row.insertCell(0).textContent = converterDataParaNumerico(mesAno);
+        const dataCell = row.insertCell(0);
+        dataCell.classList.add('no-copy');
+        dataCell.textContent = converterDataParaNumerico(mesAno);
         row.insertCell(1).textContent = total.toLocaleString('pt-BR', { 
             minimumFractionDigits: 2, 
             maximumFractionDigits: 2 
@@ -655,7 +670,9 @@ function gerarTabelaMensalidades7089() {
         });
 
         const row = tabela.querySelector('tbody').insertRow();
-        row.insertCell(0).textContent = converterDataParaNumerico(mesAno);
+        const dataCell = row.insertCell(0);
+        dataCell.classList.add('no-copy');
+        dataCell.textContent = converterDataParaNumerico(mesAno);
         row.insertCell(1).textContent = total.toLocaleString('pt-BR', { 
             minimumFractionDigits: 2, 
             maximumFractionDigits: 2 
@@ -693,7 +710,9 @@ function gerarTabelaMensalidades7091() {
         });
 
         const row = tabela.querySelector('tbody').insertRow();
-        row.insertCell(0).textContent = converterDataParaNumerico(mesAno);
+        const dataCell = row.insertCell(0);
+        dataCell.classList.add('no-copy');
+        dataCell.textContent = converterDataParaNumerico(mesAno);
         row.insertCell(1).textContent = total.toLocaleString('pt-BR', { 
             minimumFractionDigits: 2, 
             maximumFractionDigits: 2 
@@ -731,7 +750,9 @@ function gerarTabelaMensalidades7044() {
         });
 
         const row = tabela.querySelector('tbody').insertRow();
-        row.insertCell(0).textContent = converterDataParaNumerico(mesAno);
+        const dataCell = row.insertCell(0);
+        dataCell.classList.add('no-copy');
+        dataCell.textContent = converterDataParaNumerico(mesAno);
         row.insertCell(1).textContent = total.toLocaleString('pt-BR', { 
             minimumFractionDigits: 2, 
             maximumFractionDigits: 2 
@@ -769,7 +790,9 @@ function gerarTabelaMensalidades7049() {
         });
 
         const row = tabela.querySelector('tbody').insertRow();
-        row.insertCell(0).textContent = converterDataParaNumerico(mesAno);
+        const dataCell = row.insertCell(0);
+        dataCell.classList.add('no-copy');
+        dataCell.textContent = converterDataParaNumerico(mesAno);
         row.insertCell(1).textContent = total.toLocaleString('pt-BR', { 
             minimumFractionDigits: 2, 
             maximumFractionDigits: 2 
