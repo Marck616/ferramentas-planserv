@@ -350,6 +350,7 @@ function gerarTabelaMensalidades7035() {
         });
 
         const row = tabela.querySelector('tbody').insertRow();
+        dataCell.classList.add('no-copy'); // Adiciona a classe no-copy à célula de data
         row.insertCell(0).textContent = converterDataParaNumerico(mesAno);
         row.insertCell(1).textContent = total.toLocaleString('pt-BR', { 
             minimumFractionDigits: 2, 
