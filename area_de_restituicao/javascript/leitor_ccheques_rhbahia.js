@@ -201,16 +201,7 @@ function processMonthlyData(mesAno, data, container) {
 
     console.log("Rubricas filtradas:", rubricasFiltradas);
 
-    // Passo 4: Calcular os proventos apenas com as rubricas filtradas
-    const proventosTable = document.createElement('table');
-    proventosTable.innerHTML = 
-        `<thead>
-            <tr>
-                <th>Proventos</th>
-                <th>Descontos (desconsiderar)</th>
-            </tr>
-        </thead>
-        <tbody></tbody>`;
+    // Passo 4: Calcular apenas o total de proventos
     let totalProventos = 0;
 
     rubricasFiltradas.forEach(line => {
@@ -230,37 +221,6 @@ function processMonthlyData(mesAno, data, container) {
             }
         }
     });
-
-    container.appendChild(proventosTable);
-    const totalProventosDiv = document.createElement('h3');
-    totalProventosDiv.innerText = `Total de Proventos: ${totalProventos.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-    container.appendChild(totalProventosDiv);
-
-    const rubricasTable = document.createElement('table');
-    rubricasTable.innerHTML = 
-        `<thead>
-            <tr>
-                <th>Rubrica</th>
-                <th>Tipo</th>
-                <th>Valor</th>
-            </tr>
-        </thead>
-        <tbody></tbody>`;
-
-    rubricasFiltradas.forEach(line => {
-        Object.keys(rubricasDetalhadas).forEach(rubrica => {
-            const regex = new RegExp(`\\b${rubrica}\\b.*?(\\d{1,3}(?:\\.\\d{3})*,\\d{2})`);
-            const match = line.match(regex);
-            if (match) {
-                const row = rubricasTable.querySelector('tbody').insertRow();
-                row.insertCell(0).innerText = rubrica;
-                row.insertCell(1).innerText = rubricasDetalhadas[rubrica];
-                row.insertCell(2).innerText = match[1];
-            }
-        });
-    });
-
-    container.appendChild(rubricasTable);
 
     return totalProventos; // Retorna o total de proventos para ser usado na tabela de totais
 }
