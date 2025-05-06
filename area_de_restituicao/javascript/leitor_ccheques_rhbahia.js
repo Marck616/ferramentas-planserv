@@ -1015,6 +1015,7 @@ function gerarTabelaGeral() {
 
         // Células da tabela - apenas as que têm dados em pelo menos um mês
         const dataCell = row.insertCell(0);
+        dataCell.classList.add('no-copy');
         dataCell.textContent = converterDataParaNumerico(mesAno);
         
         // Índice da célula atual (começa em 1 porque a coluna de data já foi adicionada)
