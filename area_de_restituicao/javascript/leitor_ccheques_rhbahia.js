@@ -825,7 +825,7 @@ function gerarTabelaGeral() {
     const tabelaGeral = document.createElement('table');
     tabelaGeral.className = 'tabela-geral';
     
-    // Objeto para rastrear quais colunas têm dados
+    // Objeto para rastrear quais colunas têm dados em pelo menos um mês
     const colunasComDados = {
         titular: false,
         conjuge: false,
@@ -842,7 +842,7 @@ function gerarTabelaGeral() {
         retroativo: false
     };
 
-    // Primeiro passamos para verificar quais colunas têm dados
+    // Primeiro passamos para verificar quais colunas têm dados em pelo menos um mês
     resultadosFiltrados.mesesParaProcessar.forEach(mesAno => {
         const data = resultadosFiltrados.sections[mesAno] || "";
         const lines = data.split('\n');
@@ -864,7 +864,7 @@ function gerarTabelaGeral() {
         });
     });
 
-    // Cria o cabeçalho apenas com as colunas que têm dados
+    // Cria o cabeçalho apenas com as colunas que têm dados em pelo menos um mês
     const thead = document.createElement('thead');
     const headerRow = document.createElement('tr');
     headerRow.innerHTML = '<th>MÊS/ANO</th>'; // Coluna de data sempre existe
@@ -886,7 +886,7 @@ function gerarTabelaGeral() {
         { key: 'retroativo', title: 'RETROATIVO' }
     ];
 
-    // Adiciona apenas as colunas que têm dados
+    // Adiciona apenas as colunas que têm dados em pelo menos um mês
     colunas.forEach(coluna => {
         if (colunasComDados[coluna.key]) {
             headerRow.innerHTML += `<th>${coluna.title}</th>`;
@@ -1005,15 +1005,15 @@ function gerarTabelaGeral() {
         // Adiciona a linha na tabela
         const row = tbody.insertRow();
         
-        // Função auxiliar para formatar o valor
+        // Função auxiliar para formatar o valor (sempre mostra "0,00" quando for zero)
         const formatarValor = (valor) => {
-            return valor > 0 ? valor.toLocaleString('pt-BR', { 
+            return valor.toLocaleString('pt-BR', { 
                 minimumFractionDigits: 2, 
                 maximumFractionDigits: 2 
-            }) : '';
+            });
         };
 
-        // Células da tabela - apenas as que têm dados
+        // Células da tabela - apenas as que têm dados em pelo menos um mês
         const dataCell = row.insertCell(0);
         dataCell.classList.add('no-copy');
         dataCell.textContent = converterDataParaNumerico(mesAno);
@@ -1021,7 +1021,7 @@ function gerarTabelaGeral() {
         // Índice da célula atual (começa em 1 porque a coluna de data já foi adicionada)
         let cellIndex = 1;
         
-        // Adiciona apenas as colunas que têm dados
+        // Adiciona apenas as colunas que têm dados em pelo menos um mês
         colunas.forEach(coluna => {
             if (colunasComDados[coluna.key]) {
                 row.insertCell(cellIndex).textContent = formatarValor(totais[coluna.key]);
