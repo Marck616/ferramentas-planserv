@@ -208,24 +208,18 @@ function processMonthlyData(mesAno, data, container) {
         const rubrica = line.substring(0, 4);
         if (rubricas.includes(rubrica)) {
             const values = line.match(/\d{1,3}(?:\.\d{3})*,\d{2}/g);
-            if (values) {
-                const row = proventosTable.querySelector('tbody').insertRow();
-                const proventosCell = row.insertCell(0);
-                const descontosCell = row.insertCell(1);
-                proventosCell.textContent = values[0] || '';
-                descontosCell.textContent = values[1] || '';
-
-                if (values[0]) {
-                    totalProventos += parseFloat(values[0].replace(/\./g, '').replace(',', '.'));
-                }
+            if (values && values[0]) {
+                totalProventos += parseFloat(values[0].replace(/\./g, '').replace(',', '.'));
             }
         }
     });
 
+    const totalProventosDiv = document.createElement('h3');
+    totalProventosDiv.innerText = `Total de Proventos: ${totalProventos.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    container.appendChild(totalProventosDiv);
+
     return totalProventos; // Retorna o total de proventos para ser usado na tabela de totais
 }
-
-
 
 
 
