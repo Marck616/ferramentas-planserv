@@ -89,7 +89,7 @@ function buscarRubricas() {
         `<thead>
             <tr>
                 <th>Data</th>
-                <th>Total de Proventos</th>
+                <th>Total de AAAA Proventos</th>
             </tr>
         </thead>
         <tbody></tbody>`;
