@@ -102,6 +102,8 @@ function buscarRubricas() {
     // Processa apenas o intervalo entre primeiro e último mês
     mesesParaProcessar.forEach(mesAno => {
         const data = sections[mesAno] || ""; // Usa vazio se não encontrado
+        const dataNumerica = converterDataParaNumerico(mesAno);
+        resultDiv.innerHTML = `<h2>${dataNumerica}</h2>`;
         const resultDiv = document.createElement('div');
         container.appendChild(resultDiv);
 
