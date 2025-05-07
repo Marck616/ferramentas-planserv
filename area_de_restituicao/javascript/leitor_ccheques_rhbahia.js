@@ -100,23 +100,30 @@ function buscarRubricas() {
 
     
     // Processa apenas o intervalo entre primeiro e último mês
-    mesesParaProcessar.forEach(mesAno => {
-        const data = sections[mesAno] || ""; // Usa vazio se não encontrado
-        const resultDiv = document.createElement('div');
-        const dataNumerica = converterDataParaNumerico(mesAno);
-        resultDiv.innerHTML = `<h2>${dataNumerica}</h2>`;
-        container.appendChild(resultDiv);
+mesesParaProcessar.forEach(mesAno => {
+    const data = sections[mesAno] || "";
+    const resultDiv = document.createElement('div'); // Ainda útil para conter os valores
+    const dataNumerica = converterDataParaNumerico(mesAno);
+    
+    const totalProventos = data ? processMonthlyData(mesAno, data, resultDiv) : 0;
+    container.appendChild(resultDiv); // Adiciona apenas o div com os valores
 
-
-        const totalProventos = data ? processMonthlyData(mesAno, data, resultDiv) : 0;
-
-        const row = tabelaProventos.querySelector('tbody').insertRow();
-        row.insertCell(0).innerText = dataNumerica;
-        row.insertCell(1).innerText = totalProventos.toLocaleString('pt-BR', { 
-            minimumFractionDigits: 2, 
-            maximumFractionDigits: 2 
-        });
+    const row = tabelaProventos.querySelector('tbody').insertRow();
+    row.insertCell(0).innerText = dataNumerica;
+    row.insertCell(1).innerText = totalProventos.toLocaleString('pt-BR', { 
+        minimumFractionDigits: 2, 
+        maximumFractionDigits: 2 
     });
+});
+
+
+
+
+
+
+
+
+    
 
     const topTables = document.getElementById('topTables');
     topTables.innerHTML = '';
