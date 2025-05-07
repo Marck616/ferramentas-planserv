@@ -103,8 +103,6 @@ function buscarRubricas() {
     mesesParaProcessar.forEach(mesAno => {
         const data = sections[mesAno] || ""; // Usa vazio se não encontrado
         const resultDiv = document.createElement('div');
-        const dataNumerica = converterDataParaNumerico(mesAno);
-        resultDiv.innerHTML = `<h2>${dataNumerica}</h2>`;
         container.appendChild(resultDiv);
 
         const totalProventos = data ? processMonthlyData(mesAno, data, resultDiv) : 0;
