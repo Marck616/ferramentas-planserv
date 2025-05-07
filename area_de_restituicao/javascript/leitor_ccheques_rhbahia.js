@@ -89,7 +89,7 @@ function buscarRubricas() {
         `<thead>
             <tr>
                 <th>Data</th>
-                <th>Total de AAAA Proventos</th>
+                <th>Total de Proventos</th>
             </tr>
         </thead>
         <tbody></tbody>`;
@@ -215,7 +215,7 @@ function processMonthlyData(mesAno, data, container) {
     });
 
     const totalProventosDiv = document.createElement('h3');
-    totalProventosDiv.innerText = `Total de Proventos: ${totalProventos.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    totalProventosDiv.innerText = `Total de AAAA Proventos: ${totalProventos.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
     container.appendChild(totalProventosDiv);
 
     return totalProventos; // Retorna o total de proventos para ser usado na tabela de totais
