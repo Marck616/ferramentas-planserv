@@ -229,7 +229,7 @@ totalProventosDiv.innerText = totalProventos.toLocaleString('pt-BR', {
     minimumFractionDigits: 2, 
     maximumFractionDigits: 2 
 });
-container.appendChild(totalProventosDiv);
+//container.appendChild(totalProventosDiv);
 
 return totalProventos; // Retorna o total de proventos para ser usado na tabela de totais
 }
