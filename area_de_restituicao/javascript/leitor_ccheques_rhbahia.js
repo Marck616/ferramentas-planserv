@@ -222,11 +222,19 @@ function processMonthlyData(mesAno, data, container) {
         }
     });
 
-    const totalProventosDiv = document.createElement('h3');
-    totalProventosDiv.innerText = `Total de AAAA Proventos: ${totalProventos.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+    
+function processMonthlyData(mesAno, data, container) {
+    // ... (o resto da função permanece igual até o cálculo do total)
+    
+    const totalProventosDiv = document.createElement('div');
+    totalProventosDiv.innerText = totalProventos.toLocaleString('pt-BR', { 
+        minimumFractionDigits: 2, 
+        maximumFractionDigits: 2 
+    });
     container.appendChild(totalProventosDiv);
 
-    return totalProventos; // Retorna o total de proventos para ser usado na tabela de totais
+    return totalProventos;
 }
 
 
