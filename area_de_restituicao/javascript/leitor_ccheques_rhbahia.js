@@ -224,17 +224,14 @@ function processMonthlyData(mesAno, data, container) {
 
 
     
-function processMonthlyData(mesAno, data, container) {
-    // ... (o resto da função permanece igual até o cálculo do total)
-    
-    const totalProventosDiv = document.createElement('div');
-    totalProventosDiv.innerText = totalProventos.toLocaleString('pt-BR', { 
-        minimumFractionDigits: 2, 
-        maximumFractionDigits: 2 
-    });
-    container.appendChild(totalProventosDiv);
+const totalProventosDiv = document.createElement('div'); // Mudei h3 para div
+totalProventosDiv.innerText = totalProventos.toLocaleString('pt-BR', { 
+    minimumFractionDigits: 2, 
+    maximumFractionDigits: 2 
+});
+container.appendChild(totalProventosDiv);
 
-    return totalProventos;
+return totalProventos; // Retorna o total de proventos para ser usado na tabela de totais
 }
 
 
