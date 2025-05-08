@@ -16,11 +16,31 @@
         body {
             font-family: Arial, sans-serif;
             margin: 20px;
+            line-height: 1.6;
+            color: #333;
         }
+
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+
+
         textarea {
             width: 100%;
             height: 150px;
+            margin-bottom: 15px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: monospace;
         }
+
+
+
+
         table {
             width: 100%;
             margin: 20px 0;
@@ -62,6 +82,157 @@
     font-size: 1em;
     cursor: pointer;
     }
+
+
+
+
+
+
+        .summary-card {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .rubrica-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            border-left: 4px solid #3498db;
+        }
+        .rubrica-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .rubrica-period {
+            font-size: 15px;
+            margin-bottom: 8px;
+        }
+        .active-period {
+            color: #27ae60;
+            font-weight: bold;
+        }
+        .inactive-period {
+            color: #e74c3c;
+        }
+        .missing-months {
+            background-color: #fff8e1;
+            padding: 8px;
+            border-radius: 4px;
+            margin-top: 5px;
+            font-size: 14px;
+        }
+        .remuneracao-bruta {
+            font-size: 18px;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+        .highlight {
+            font-weight: bold;
+            color: #2980b9;
+        }
+        .timeline {
+            display: flex;
+            overflow-x: auto;
+            margin: 15px 0;
+            padding: 5px 0;
+        }
+        .month-indicator {
+            min-width: 60px;
+            text-align: center;
+            padding: 5px;
+            margin-right: 5px;
+            border-radius: 4px;
+            font-size: 12px;
+            position: relative;
+        }
+        .present {
+            background-color: #2ecc71;
+            color: white;
+        }
+        .absent {
+            background-color: #e74c3c;
+            color: white;
+        }
+        .neutral {
+            background-color: #ecf0f1;
+        }
+        h2 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 5px;
+            margin-top: 25px;
+        }
+        .people-count {
+            background-color: #3498db;
+            color: white;
+            border-radius: 12px;
+            padding: 2px 8px;
+            font-size: 14px;
+            margin-left: 10px;
+        }
+        .valor-detalhe {
+            font-size: 14px;
+            color: #7f8c8d;
+            margin-top: 5px;
+        }
+        .valor-multiplo {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        .tooltip {
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #333;
+            color: white;
+            padding: 5px;
+            border-radius: 4px;
+            font-size: 12px;
+            white-space: nowrap;
+            visibility: hidden;
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 1;
+            margin-bottom: 5px;
+        }
+        .month-indicator:hover .tooltip {
+            visibility: visible;
+            opacity: 1;
+        }
+        .rubrica-unica {
+            border-left-color: #2ecc71;
+        }
+        .rubrica-multipla {
+            border-left-color: #e67e22;
+        }
+        .info-icon {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            background-color: #3498db;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 16px;
+            font-size: 12px;
+            margin-left: 5px;
+            cursor: help;
+        }
+
+
+
+
 
     </style>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7166056342958503"
