@@ -1290,14 +1290,184 @@ function gerarTabelaGeral() {
 }
 
 
+function gerarTabelaAnaliseAprofundada() {
+    if (!resultadosFiltrados.sections || Object.keys(resultadosFiltrados.sections).length === 0) {
+        alert("Por favor, execute a busca de rubricas primeiro.");
+        return;
+    }
+
+    const container = document.getElementById('topTables');
+    container.innerHTML = '';
+
+    // Cria a tabela
+    const tabela = document.createElement('table');
+    tabela.className = 'tabela-analise-aprofundada';
+    
+    // Cria o cabeçalho
+    const thead = document.createElement('thead');
+    thead.innerHTML = `
+        <tr>
+            <th>MÊS/ANO</th>
+            <th>TITULAR</th>
+            <th>CONJUGE</th>
+            <!-- As colunas de agregados e dependentes serão adicionadas dinamicamente -->
+        </tr>
+    `;
+    tabela.appendChild(thead);
+    
+    const tbody = document.createElement('tbody');
+    tabela.appendChild(tbody);
+
+    // Objeto para controlar as colunas dinâmicas
+    const colunasDinamicas = {
+        agregadoJovem: { maxPessoas: 0, valores: [] },
+        agregadoMaior: { maxPessoas: 0, valores: [] },
+        dependente: { maxPessoas: 0, valores: [] },
+        parcRiscoDep: { maxPessoas: 0, valores: [] },
+        parcRiscoAgreg: { maxPessoas: 0, valores: [] }
+    };
+
+    // Primeiro passamos para determinar o número máximo de pessoas por rubrica
+    resultadosFiltrados.mesesParaProcessar.forEach(mesAno => {
+        const data = resultadosFiltrados.sections[mesAno] || "";
+        
+        // Agregado Jovem (7038)
+        const valor7038 = extrairValorRubrica(data, "7038");
+        if (valor7038 > 0) {
+            const qtd = determinarQuantidadePessoas("7038", valor7038);
+            if (qtd > colunasDinamicas.agregadoJovem.maxPessoas) {
+                colunasDinamicas.agregadoJovem.maxPessoas = qtd;
+            }
+        }
+
+        // Agregado Maior (7039)
+        const valor7039 = extrairValorRubrica(data, "7039");
+        if (valor7039 > 0) {
+            const qtd = determinarQuantidadePessoas("7039", valor7039);
+            if (qtd > colunasDinamicas.agregadoMaior.maxPessoas) {
+                colunasDinamicas.agregadoMaior.maxPessoas = qtd;
+            }
+        }
+
+        // Dependente (7034)
+        const valor7034 = extrairValorRubrica(data, "7034");
+        if (valor7034 > 0) {
+            const qtd = determinarQuantidadePessoas("7034", valor7034);
+            if (qtd > colunasDinamicas.dependente.maxPessoas) {
+                colunasDinamicas.dependente.maxPessoas = qtd;
+            }
+        }
+
+        // Parc Risco Dep (7089)
+        const valor7089 = extrairValorRubrica(data, "7089");
+        if (valor7089 > 0) {
+            const qtd = determinarQuantidadePessoas("7089", valor7089);
+            if (qtd > colunasDinamicas.parcRiscoDep.maxPessoas) {
+                colunasDinamicas.parcRiscoDep.maxPessoas = qtd;
+            }
+        }
+
+        // Parc Risco Agreg (7091)
+        const valor7091 = extrairValorRubrica(data, "7091");
+        if (valor7091 > 0) {
+            const qtd = determinarQuantidadePessoas("7091", valor7091);
+            if (qtd > colunasDinamicas.parcRiscoAgreg.maxPessoas) {
+                colunasDinamicas.parcRiscoAgreg.maxPessoas = qtd;
+            }
+        }
+    });
+
+    // Adiciona as colunas dinâmicas ao cabeçalho
+    for (let i = 1; i <= colunasDinamicas.agregadoJovem.maxPessoas; i++) {
+        thead.querySelector('tr').innerHTML += `<th>AGREG. JOVEM ${i}</th>`;
+    }
+    for (let i = 1; i <= colunasDinamicas.agregadoMaior.maxPessoas; i++) {
+        thead.querySelector('tr').innerHTML += `<th>AGREG. MAIOR ${i}</th>`;
+    }
+    for (let i = 1; i <= colunasDinamicas.dependente.maxPessoas; i++) {
+        thead.querySelector('tr').innerHTML += `<th>DEPENDENTE ${i}</th>`;
+    }
+    for (let i = 1; i <= colunasDinamicas.parcRiscoDep.maxPessoas; i++) {
+        thead.querySelector('tr').innerHTML += `<th>PARC. RISCO DEP ${i}</th>`;
+    }
+    for (let i = 1; i <= colunasDinamicas.parcRiscoAgreg.maxPessoas; i++) {
+        thead.querySelector('tr').innerHTML += `<th>PARC. RISCO AGREG ${i}</th>`;
+    }
+
+    // Agora processamos os dados para cada mês
+    resultadosFiltrados.mesesParaProcessar.forEach(mesAno => {
+        const data = resultadosFiltrados.sections[mesAno] || "";
+        const row = tbody.insertRow();
+        
+        // Célula de data
+        const dataCell = row.insertCell(0);
+        dataCell.classList.add('no-copy');
+        dataCell.textContent = converterDataParaNumerico(mesAno);
+
+        // Titular (7033) - sempre único
+        const valor7033 = extrairValorRubrica(data, "7033");
+        row.insertCell(1).textContent = valor7033.toLocaleString('pt-BR', { 
+            minimumFractionDigits: 2, 
+            maximumFractionDigits: 2 
+        });
+
+        // Cônjuge (7035) - sempre único
+        const valor7035 = extrairValorRubrica(data, "7035");
+        row.insertCell(2).textContent = valor7035.toLocaleString('pt-BR', { 
+            minimumFractionDigits: 2, 
+            maximumFractionDigits: 2 
+        });
+
+        // Processa as rubricas com múltiplas pessoas
+        processarRubricaMultipla(row, data, "7038", colunasDinamicas.agregadoJovem.maxPessoas);
+        processarRubricaMultipla(row, data, "7039", colunasDinamicas.agregadoMaior.maxPessoas);
+        processarRubricaMultipla(row, data, "7034", colunasDinamicas.dependente.maxPessoas);
+        processarRubricaMultipla(row, data, "7089", colunasDinamicas.parcRiscoDep.maxPessoas);
+        processarRubricaMultipla(row, data, "7091", colunasDinamicas.parcRiscoAgreg.maxPessoas);
+    });
+
+    container.appendChild(tabela);
+}
+
+// Função auxiliar para processar rubricas com múltiplas pessoas
+function processarRubricaMultipla(row, data, rubrica, maxPessoas) {
+    const valorTotal = extrairValorRubrica(data, rubrica);
+    
+    if (valorTotal > 0) {
+        const qtdPessoas = determinarQuantidadePessoas(rubrica, valorTotal);
+        const valoresRef = valoresReferencia[rubrica];
+        
+        // Encontra o valor de referência mais próximo
+        let valorRef = valoresRef[0];
+        let menorDiferenca = Infinity;
+        
+        for (const ref of valoresRef) {
+            const diferenca = Math.abs(valorTotal - ref * qtdPessoas);
+            if (diferenca < menorDiferenca) {
+                menorDiferenca = diferenca;
+                valorRef = ref;
+            }
+        }
+
+        // Preenche as células para cada pessoa
+        for (let i = 1; i <= maxPessoas; i++) {
+            if (i <= qtdPessoas) {
+                row.insertCell(-1).textContent = valorRef.toLocaleString('pt-BR', { 
+                    minimumFractionDigits: 2, 
+                    maximumFractionDigits: 2 
+                });
+            } else {
+                row.insertCell(-1).textContent = "0,00";
+            }
+        }
+    } else {
+        // Preenche com zeros se não houver valor
+        for (let i = 1; i <= maxPessoas; i++) {
+            row.insertCell(-1).textContent = "0,00";
+        }
+    }
+}
 
 
 
-//VERIFICA A QUANTIDADE DE DEPENDENTES
-//**********************************INICIO***********************************
-
-
-
-
-//**********************************FIM***********************************
 
