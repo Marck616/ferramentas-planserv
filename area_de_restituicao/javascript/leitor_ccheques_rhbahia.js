@@ -1232,10 +1232,16 @@ function analisarDescontos() {
         analysisDiv.appendChild(summaryDiv);
     }
 
-    // Analisa cada rubrica
-    Object.entries(rubricasPlanserv).forEach(([rubrica, descricao]) => {
+    // Analisa cada rubrica - MUDEI AQUI
+Object.entries(rubricasPlanserv)
+    .filter(([rubrica, descricao]) => mesesOrdenados.some(mesAno => presencaRubricas[rubrica][mesAno]))
+    .forEach(([rubrica, descricao]) => {
         const mesesComRubrica = mesesOrdenados.filter(mesAno => presencaRubricas[rubrica][mesAno]);
 
+
+
+
+        
         if (mesesComRubrica.length === 0) {
             const rubricaDiv = document.createElement('div');
             rubricaDiv.className = `rubrica-card ${rubricasUnicas.includes(rubrica) ? 'rubrica-unica' : 'rubrica-multipla'}`;
