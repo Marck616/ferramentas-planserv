@@ -597,18 +597,39 @@ function analisarDescontos() {
                     const status = presente ? 'present' : 'absent';
                     const valor = valoresRubricas[rubrica][mesAno] || 0;
                     const pessoas = pessoasPorRubrica[rubrica][mesAno] || 0;
+
+
+
+
+
+
+
+
                     
-                    rubricaHTML += `
-                        <div class="month-indicator ${status}">
-                            ${meses[mesAno.split('/')[0]].substring(0, 3)}/${mesAno.split('/')[1].substring(2)}
-                            ${presente && pessoas > 1 ? `<span class="people-count">${pessoas}</span>` : ''}
-                            <div class="tooltip">
-                                ${converterDataParaNumerico(mesAno)}: ${presente ? formatarMoeda(valor) : 'Não cobrado'}
-                                ${presente && pessoas > 1 ? ` (${pessoas} pessoa${pessoas > 1 ? 's' : ''})` : ''}
-                                ${rubrica === "7037" && presente ? `<br>Valor esperado: R$65,00` : ''}
-                            </div>
-                        </div>
-                    `;
+rubricaHTML += `
+    <div class="month-indicator ${status}">
+        ${meses[mesAno.split('/')[0]].substring(0, 3)}/${mesAno.split('/')[1].substring(2)}
+        ${presente ? (
+            pessoas === "X" ? '<span class="people-count error" title="Valor não corresponde a múltiplos exatos">X</span>' :
+            pessoas > 1 ? `<span class="people-count">${pessoas}</span>` : ''
+        ) : ''}
+        <div class="tooltip">
+            ${converterDataParaNumerico(mesAno)}: ${presente ? formatarMoeda(valor) : 'Não cobrado'}
+            ${presente && pessoas !== "X" && pessoas > 1 ? ` (${pessoas} pessoa${pessoas > 1 ? 's' : ''})` : ''}
+            ${presente && pessoas === "X" ? '<br><span style="color:#e74c3c">Valor não corresponde a múltiplos exatos</span>' : ''}
+            ${rubrica === "7034" && presente && pessoas !== "X" ? `<br>Valor por pessoa: ${formatarMoeda(valor / pessoas)}` : ''}
+            ${rubrica === "7037" && presente ? `<br>Valor esperado: R$65,00` : ''}
+        </div>
+    </div>
+`;
+
+
+
+
+
+
+
+                    
                 });
                 rubricaHTML += `</div>`;
 
