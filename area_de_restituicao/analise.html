@@ -270,41 +270,67 @@
             return 0;
         }
 
-        function determinarQuantidadePessoas(rubrica, valor) {
-            if (rubricasUnicas.includes(rubrica)) {
-                return 1; // Rubricas que são sempre individuais
-            }
+function determinarQuantidadePessoas(rubrica, valor) {
+    if (rubricasUnicas.includes(rubrica)) {
+        return 1; // Rubricas que são sempre individuais
+    }
 
-            if (rubrica === "7039") {
-                // Compara com o valor da Assistência a Saúde (7033)
-                const valorReferencia = valoresReferencia["7033"] || 0;
-                return valorReferencia > 0 ? Math.round(valor / valorReferencia) : 1;
-            }
+    if (rubrica === "7039") {
+        // Compara com o valor da Assistência a Saúde (7033)
+        const valorReferencia = valoresReferencia["7033"] || 0;
+        return valorReferencia > 0 ? Math.round(valor / valorReferencia) : 1;
+    }
 
-            const valoresRef = valoresReferencia[rubrica];
-            if (!valoresRef) return 1;
+    const valoresRef = valoresReferencia[rubrica];
+    if (!valoresRef) return 1;
 
-            // Encontra o valor de referência mais próximo
-            let menorDiferenca = Infinity;
-            let valorRef = valoresRef[0];
+    // Primeiro tenta encontrar um valor exato ou próximo
+    let menorDiferenca = Infinity;
+    let valorRef = valoresRef[0];
+    let valorExatoEncontrado = false;
 
-            for (const ref of valoresRef) {
-                const diferenca = Math.abs(valor - ref);
-                if (diferenca < menorDiferenca) {
-                    menorDiferenca = diferenca;
-                    valorRef = ref;
-                }
-            }
-
-            // Se a diferença for muito grande, assume que é múltiplo
-            const tolerancia = 0.05; // 5% de tolerância??????
-            if (Math.abs(valor - valorRef) / valorRef > tolerancia) {
-                const quantidade = Math.round(valor / valorRef);
-                return quantidade > 0 ? quantidade : 1;
-            }
-
-            return 1;
+    for (const ref of valoresRef) {
+        const diferenca = Math.abs(valor - ref);
+        if (diferenca < menorDiferenca) {
+            menorDiferenca = diferenca;
+            valorRef = ref;
         }
+        // Se encontrar um valor exato (com tolerância de 0.01)
+        if (diferenca < 0.01) {
+            valorExatoEncontrado = true;
+            valorRef = ref;
+            break;
+        }
+    }
+
+    // Se encontrou um valor exato ou muito próximo, retorna 1
+    if (valorExatoEncontrado || menorDiferenca < 0.01) {
+        return 1;
+    }
+
+    // Se não encontrou um valor exato, verifica múltiplos
+    // Para a rubrica 7034, usa uma abordagem diferente
+    if (rubrica === "7034") {
+        // Encontra o menor valor de referência possível
+        const menorValorRef = Math.min(...valoresRef);
+        const quantidade = Math.round(valor / menorValorRef);
+        
+        // Verifica se o valor é aproximadamente um múltiplo do menor valor
+        const diferenca = Math.abs(valor - (menorValorRef * quantidade));
+        if (diferenca < (menorValorRef * 0.1)) { // 10% de tolerância
+            return quantidade > 0 ? quantidade : 1;
+        }
+    }
+
+    // Para outras rubricas, mantém a lógica original com tolerância ajustada
+    const tolerancia = 0.05; // 5% de tolerância
+    if (Math.abs(valor - valorRef) / valorRef > tolerancia) {
+        const quantidade = Math.round(valor / valorRef);
+        return quantidade > 0 ? quantidade : 1;
+    }
+
+    return 1;
+}
 
         function formatarMoeda(valor) {
             return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
