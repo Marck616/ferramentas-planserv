@@ -101,6 +101,27 @@ function extrairValorRubrica(texto, rubrica) {
     return 0;
 }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 // Adicione esta função para determinar quantidade de pessoas
 function determinarQuantidadePessoas(rubrica, valor) {
     if (rubricasUnicas.includes(rubrica)) {
@@ -108,10 +129,21 @@ function determinarQuantidadePessoas(rubrica, valor) {
     }
 
     if (rubrica === "7039") {
-        const valorReferencia = valoresReferencia["7033"] || 0;
-        return valorReferencia > 0 ? Math.round(valor / valorReferencia) : 1;
+        // Primeiro precisamos encontrar o valor da rubrica 7033 no mesmo mês
+        // Isso requer acesso aos valores das rubricas no mês atual
+        // Como não temos esse acesso direto na função, precisamos modificar a lógica
+        
+        // SOLUÇÃO ALTERNATIVA: Usar o primeiro valor de referência da 7033
+        // (Isso é uma aproximação, o ideal seria acessar o valor real da 7033 no mesmo mês)
+        const valorReferencia = valoresReferencia["7033"]?.[0] || 0;
+        
+        if (valorReferencia > 0 && valor > valorReferencia) {
+            return Math.floor(valor / valorReferencia);
+        }
+        return 1;
     }
 
+    // Restante da função permanece igual
     const valoresRef = valoresReferencia[rubrica];
     if (!valoresRef) return 1;
 
@@ -143,6 +175,21 @@ function determinarQuantidadePessoas(rubrica, valor) {
     const quantidade = Math.round(valor / valorRef);
     return quantidade > 0 ? quantidade : 1;
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // Adicione esta função principal para análise de múltiplas cobranças
 function analisarMultiplasCobrancas() {
