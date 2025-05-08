@@ -31,7 +31,55 @@ const meses = {
 //VERIFICA A QUANTIDADE DE DEPENDENTES
 //**********************************INICIO***********************************
 
+// Valores de referência para as rubricas que podem ter múltiplos dependentes
+const valoresReferencia = {
+    "7037": [65.00], // Planserv Especial - valor fixo R$65,00
+    "7038": [70.18, 72.99, 75.91], // Planserv Agregado Jovem
+    "7034": [ // Planserv / Dependente
+                5.72, 5.95, 6.19, 7.92, 8.24, 8.57, 10.12, 10.52, 10.95, 11.15, 11.60,
+                12.06, 13.16, 13.69, 14.23, 15.16, 15.77, 16.40, 17.16, 17.85, 18.56, 
+                19.16, 19.93, 20.72, 21.16, 22.01, 22.89, 23.17, 24.10, 25.06, 25.17, 
+                26.18, 27.17, 27.22, 28.26, 29.17, 29.39, 30.34, 31.17, 31.55, 32.42, 
+                33.18, 33.71, 34.51, 35.18, 35.89, 36.59, 37.18, 38.05, 38.67, 39.18, 
+                40.21, 40.75, 41.18, 42.38, 42.83, 43.19, 44.54, 44.92, 45.19, 46.71, 
+                47.00, 47.19, 48.88, 49.08, 49.19, 51.04, 51.16, 51.19, 53.20, 53.24, 
+                53.24, 55.20, 55.33, 55.37, 57.20, 57.41, 57.54, 59.20, 59.49, 59.70, 
+                61.20, 61.57, 61.87, 63.21, 63.65, 64.03, 65.21, 65.74, 66.19, 67.21, 
+                67.82, 68.37, 69.21, 69.90, 70.53, 71.21, 71.98, 72.69, 73.22, 74.06, 
+                74.86, 75.22, 76.15, 77.02, 77.22, 78.23, 79.19, 79.22, 80.31, 81.22, 
+                81.36, 82.39, 83.23, 83.52, 84.47, 85.23, 85.68, 86.56, 87.23, 87.85, 
+                88.64, 89.23, 90.02, 90.72, 91.23, 92.18, 92.80, 93.24, 94.35, 94.88, 
+                95.24, 96.51, 96.97, 97.24, 99.05, 99.24, 101.13, 101.24, 102.47, 103.01, 
+                103.21, 103.25, 104.73, 105.25, 105.29, 107.25, 107.38, 109.25, 109.46, 
+                111.25, 111.47, 111.54, 113.26, 113.62, 113.71, 115.26, 115.70, 115.97, 
+                117.26, 117.79, 118.22, 119.26, 119.87, 120.46, 121.26, 121.95, 122.71, 
+                123.27, 124.03, 124.96, 125.27, 126.11, 127.21, 127.27, 128.20, 129.27, 
+                129.46, 130.28, 131.27, 131.71, 132.36, 133.28, 133.95, 134.44, 135.28, 
+                136.20, 136.52, 137.28, 138.46, 138.61, 139.28, 140.69, 140.70, 141.28, 
+                142.77, 142.95, 143.19, 144.85, 145.20, 146.93, 147.44, 149.70, 151.95, 
+                154.19, 156.44, 158.69
+    ],
+    "7089": [82.97, 133.77, 169.42, 192.63, 265.46, 544.00, 86.29, 139.12, 176.20, 200.34, 276.08, 565.76, 89.74, 144.69, 183.24, 208.35, 287.12, 588.39],
+    "7091": [82.97, 133.77, 169.42, 192.63, 265.46, 544.00, 86.29, 139.12, 176.20, 200.34, 276.08, 565.76, 89.74, 144.69, 183.24, 208.35, 287.12, 588.39]
+};
 
+// Rubricas que são sempre individuais
+const rubricasUnicas = ["7033", "7035", "7049", "7088", "7090", "7044"];
+
+const rubricasPlanserv = {
+    "7033": "Assistência a Saúde",
+    "7035": "Planserv / Cônjuge",
+    "7038": "Planserv Agregado Jovem",
+    "7039": "Planserv Agregado Maior",
+    "7034": "Planserv / Dependente",
+    "7037": "Planserv Especial",
+    "7049": "Planserv Retroativo",
+    "7088": "Parc Risco Planserv Titul",
+    "7090": "Parc Risco Planserv Conj",
+    "7089": "Parc Risco Planserv Dep",
+    "7044": "Restituição Planserv",
+    "7091": "Parc Risco Planserv Agreg"
+};
 
 // Valores de referência para as rubricas que podem ter múltiplos dependentes
 const valoresReferencia = {
@@ -65,23 +113,6 @@ const valoresReferencia = {
     "7091": [82.97, 133.77, 169.42, 192.63, 265.46, 544.00, 86.29, 139.12, 176.20, 200.34, 276.08, 565.76, 89.74, 144.69, 183.24, 208.35, 287.12, 588.39]
 };
 
-// Rubricas que são sempre individuais (exceto 7037 que agora pode ter múltiplos)
-const rubricasUnicas = ["7033", "7035", "7049", "7088", "7090", "7044"];
-
-const rubricasPlanserv = {
-    "7033": "Assistência a Saúde",
-    "7035": "Planserv / Cônjuge",
-    "7038": "Planserv Agregado Jovem",
-    "7039": "Planserv Agregado Maior",
-    "7034": "Planserv / Dependente",
-    "7037": "Planserv Especial",
-    "7049": "Planserv Retroativo",
-    "7088": "Parc Risco Planserv Titul",
-    "7090": "Parc Risco Planserv Conj",
-    "7089": "Parc Risco Planserv Dep",
-    "7044": "Restituição Planserv",
-    "7091": "Parc Risco Planserv Agreg"
-};
 
 function converterParaDataNumerica(dataTexto) {
     const [mes, ano] = dataTexto.split('/');
@@ -97,24 +128,12 @@ function extrairValorRubrica(texto, rubrica) {
     return 0;
 }
 
-
-
-
-
-
-
-
-
-
-
-
 function determinarQuantidadePessoas(rubrica, valor) {
     if (rubricasUnicas.includes(rubrica)) {
-        return 1; // Rubricas que são sempre individuais
+        return 1;
     }
 
     if (rubrica === "7039") {
-        // Lógica específica para Planserv Agregado Maior
         const valorReferencia = valoresReferencia["7033"] || 0;
         return valorReferencia > 0 ? Math.round(valor / valorReferencia) : 1;
     }
@@ -122,25 +141,20 @@ function determinarQuantidadePessoas(rubrica, valor) {
     const valoresRef = valoresReferencia[rubrica];
     if (!valoresRef) return 1;
 
-    // Lógica especial para Planserv/Dependente (7034) - valores exatos
     if (rubrica === "7034") {
-        // Verifica se o valor é exatamente igual a algum valor de referência
         if (valoresRef.includes(valor)) {
             return 1;
         }
         
-        // Verifica se é múltiplo exato de algum valor de referência
         for (const ref of valoresRef) {
             if (valor % ref === 0) {
                 return valor / ref;
             }
         }
         
-        // Se não encontrou correspondência exata, retorna "X" (que será tratado depois)
         return "X";
     }
 
-    // Lógica padrão para outras rubricas
     let menorDiferenca = Infinity;
     let valorRef = valoresRef[0];
 
@@ -155,23 +169,6 @@ function determinarQuantidadePessoas(rubrica, valor) {
     const quantidade = Math.round(valor / valorRef);
     return quantidade > 0 ? quantidade : 1;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 function formatarMoeda(valor) {
     return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -1196,27 +1193,23 @@ function gerarTabelaGeral() {
 //VERIFICA A QUANTIDADE DE DEPENDENTES
 //**********************************INICIO***********************************
 
-function analisarDescontos() {
-    const inputText = document.getElementById('inputText').value;
-    const sections = {};
+function analisarMultiplasPessoas() {
+    if (!resultadosFiltrados || !resultadosFiltrados.sections) {
+        alert('Por favor, execute a busca de rubricas primeiro.');
+        return;
+    }
 
-    // Divide o texto em seções por mês/ano
-    mesesAnos.forEach(mesAno => {
-        const regex = new RegExp(`${mesAno}(.*?)((?=${mesesAnos.join('|')})|$)`, 's');
-        const match = inputText.match(regex);
-        if (match) {
-            sections[mesAno] = match[1].trim();
-        }
-    });
+    const container = document.createElement('div');
+    container.id = 'analise-multiplas-pessoas';
+    container.style.marginTop = '20px';
+    document.getElementById('result').appendChild(container);
 
-    const container = document.getElementById('result');
-    container.innerHTML = ''; // Limpa resultados anteriores
+    const { sections, mesesParaProcessar } = resultadosFiltrados;
 
     // Objetos para armazenar dados
     const presencaRubricas = {};
     const valoresRubricas = {};
     const pessoasPorRubrica = {};
-    const valoresEsperadosRubrica = {}; // Novo objeto para armazenar valores esperados
     const remuneracaoBrutaPorMes = {};
 
     // Inicializa os objetos
@@ -1224,18 +1217,18 @@ function analisarDescontos() {
         presencaRubricas[rubrica] = {};
         valoresRubricas[rubrica] = {};
         pessoasPorRubrica[rubrica] = {};
-        valoresEsperadosRubrica[rubrica] = {};
     });
 
     // Processa cada mês
-    Object.entries(sections).forEach(([mesAno, data]) => {
+    mesesParaProcessar.forEach(mesAno => {
+        const data = sections[mesAno] || "";
         const lines = data.split('\n');
         let totalProventos = 0;
 
         // Calcula remuneração bruta
         lines.forEach(line => {
             const rubrica = line.substring(0, 4);
-            if (['0001', '0002', '0041', '0042', '0043', '0046', '0047', '0048', '0051', '0052', '0053', '0055', '0056', '0057', '0058', '005P', '0060', '0061', '0062', '0063', '00P1', '00P4', '00P5', '00P6', '00P7', '015P', '01P0', '4025', '4026', '4028', '4033', '4035', '4057', '4058', '7013', '7082', '9913', '/T80', '0016', '0017', '0J79', '0J79', '1J27', '1J31', '1J33', '1J35', '1J36', '1J45', '1J46', '2305', '3035', '3036'].includes(rubrica)) {
+            if (['1J46', '2305', '3035', '3036'].includes(rubrica)) {
                 const values = line.match(/\d{1,3}(?:\.\d{3})*,\d{2}/g);
                 if (values && values[0]) {
                     totalProventos += parseFloat(values[0].replace(/\./g, '').replace(',', '.'));
@@ -1251,44 +1244,7 @@ function analisarDescontos() {
             if (valor > 0) {
                 presencaRubricas[rubrica][mesAno] = true;
                 valoresRubricas[rubrica][mesAno] = valor;
-                
-                // Lógica especial para rubrica 7034 (Planserv/Dependente)
-                if (rubrica === "7034") {
-                    let encontrou = false;
-                    let valorEsperado = null;
-                    
-                    // Verifica se o valor é exatamente igual a algum valor de referência
-                    for (const ref of valoresReferencia[rubrica]) {
-                        if (Math.abs(valor - ref) < 0.01) { // Comparação com tolerância mínima para float
-                            pessoasPorRubrica[rubrica][mesAno] = 1;
-                            valoresEsperadosRubrica[rubrica][mesAno] = ref;
-                            encontrou = true;
-                            break;
-                        }
-                    }
-                    
-                    // Se não encontrou, verifica múltiplos exatos
-                    if (!encontrou) {
-                        for (const ref of valoresReferencia[rubrica]) {
-                            const multiplicador = Math.round(valor / ref);
-                            if (Math.abs(valor - (ref * multiplicador)) < 0.01) {
-                                pessoasPorRubrica[rubrica][mesAno] = multiplicador;
-                                valoresEsperadosRubrica[rubrica][mesAno] = ref * multiplicador;
-                                encontrou = true;
-                                break;
-                            }
-                        }
-                    }
-                    
-                    // Se não encontrou correspondência exata
-                    if (!encontrou) {
-                        pessoasPorRubrica[rubrica][mesAno] = "X";
-                        valoresEsperadosRubrica[rubrica][mesAno] = "Valor não padrão";
-                    }
-                } else {
-                    // Lógica normal para outras rubricas
-                    pessoasPorRubrica[rubrica][mesAno] = determinarQuantidadePessoas(rubrica, valor);
-                }
+                pessoasPorRubrica[rubrica][mesAno] = determinarQuantidadePessoas(rubrica, valor);
             } else {
                 presencaRubricas[rubrica][mesAno] = false;
             }
@@ -1296,7 +1252,7 @@ function analisarDescontos() {
     });
 
     // Ordena os meses cronologicamente
-    const mesesOrdenados = Object.keys(sections).sort((a, b) => {
+    const mesesOrdenados = mesesParaProcessar.sort((a, b) => {
         return converterParaDataNumerica(a) - converterParaDataNumerica(b);
     });
 
@@ -1308,146 +1264,52 @@ function analisarDescontos() {
         const summaryDiv = document.createElement('div');
         summaryDiv.className = 'summary-card';
         summaryDiv.innerHTML = `
-            <h2>Resumo Financeiro</h2>
+            <h2>Análise de Múltiplas Pessoas</h2>
             <p>Período analisado: <span class="highlight">${primeiraData}</span> a <span class="highlight">${ultimaData}</span></p>
             <p>Total de meses processados: <span class="highlight">${mesesOrdenados.length}</span></p>
-            <div class="remuneracao-bruta">
-                <p>Remuneração bruta média no período: <span class="highlight">${formatarMoeda(calcularMedia(remuneracaoBrutaPorMes))}</span></p>
-                <p>Maior remuneração: <span class="highlight">${formatarMoeda(encontrarMaiorValor(remuneracaoBrutaPorMes))}</span></p>
-                <p>Menor remuneração: <span class="highlight">${formatarMoeda(encontrarMenorValor(remuneracaoBrutaPorMes))}</span></p>
-            </div>
         `;
         container.appendChild(summaryDiv);
     }
 
-
-
-
-
-
-
-
-
-
-
-
-
-    
-
-    // Analisa cada rubrica - MUDEI AQUI
-Object.entries(rubricasPlanserv)
-    .filter(([rubrica, descricao]) => mesesOrdenados.some(mesAno => presencaRubricas[rubrica][mesAno]))
-    .forEach(([rubrica, descricao]) => {
+    // Analisa cada rubrica
+    Object.entries(rubricasPlanserv).forEach(([rubrica, descricao]) => {
         const mesesComRubrica = mesesOrdenados.filter(mesAno => presencaRubricas[rubrica][mesAno]);
 
-
-
-
-        
-        if (mesesComRubrica.length === 0) {
-            const rubricaDiv = document.createElement('div');
-            rubricaDiv.className = `rubrica-card ${rubricasUnicas.includes(rubrica) ? 'rubrica-unica' : 'rubrica-multipla'}`;
-            rubricaDiv.innerHTML = `
-                <div class="rubrica-title">
-                    ${descricao} (${rubrica})
-                    <span class="info-icon" title="${rubricasUnicas.includes(rubrica) ? 'Rubrica individual' : 'Pode ter múltiplos dependentes'}">i</span>
-                </div>
-                <div class="rubrica-period">Não foi cobrado em nenhum período analisado.</div>
-            `;
-            analysisDiv.appendChild(rubricaDiv);
-            return;
-        }
-
-        // Determina períodos contínuos
-        let periodos = [];
-        let inicioPeriodo = mesesComRubrica[0];
-        let ultimoMes = mesesComRubrica[0];
-
-        for (let i = 1; i < mesesComRubrica.length; i++) {
-            const mesAtual = mesesComRubrica[i];
-            const mesAnteriorNum = converterParaDataNumerica(ultimoMes);
-            const mesAtualNum = converterParaDataNumerica(mesAtual);
-
-            if (mesAtualNum === mesAnteriorNum + 1) {
-                ultimoMes = mesAtual;
-            } else {
-                periodos.push({
-                    inicio: inicioPeriodo,
-                    fim: ultimoMes
-                });
-                inicioPeriodo = mesAtual;
-                ultimoMes = mesAtual;
-            }
-        }
-
-        periodos.push({
-            inicio: inicioPeriodo,
-            fim: ultimoMes
-        });
+        if (mesesComRubrica.length === 0) return;
 
         // Cria a visualização da rubrica
         const rubricaDiv = document.createElement('div');
         rubricaDiv.className = `rubrica-card ${rubricasUnicas.includes(rubrica) ? 'rubrica-unica' : 'rubrica-multipla'}`;
+        rubricaDiv.style.margin = '10px 0';
+        rubricaDiv.style.padding = '10px';
+        rubricaDiv.style.borderLeft = `4px solid ${rubricasUnicas.includes(rubrica) ? '#2ecc71' : '#e67e22'}`;
 
         let rubricaHTML = `
-            <div class="rubrica-title">
+            <div style="font-weight: bold; margin-bottom: 5px;">
                 ${descricao} (${rubrica})
-                <span class="info-icon" title="${rubricasUnicas.includes(rubrica) ? 'Rubrica individual' : 'Pode ter múltiplos dependentes'}">i</span>
             </div>
         `;
 
-        if (periodos.length === 1 && 
-            periodos[0].inicio === mesesOrdenados[0] && 
-            periodos[0].fim === mesesOrdenados[mesesOrdenados.length - 1]) {
-            rubricaHTML += `
-                <div class="rubrica-period active-period">
-                    Cobrado durante todo o período (${converterDataParaNumerico(periodos[0].inicio)} a ${converterDataParaNumerico(periodos[0].fim)})
-                </div>
-            `;
-        } else {
-            rubricaHTML += `<div class="rubrica-period">Períodos de cobrança:</div>`;
-            rubricaHTML += periodos.map(periodo => `
-                <div class="rubrica-period">
-                    • ${converterDataParaNumerico(periodo.inicio)} a ${converterDataParaNumerico(periodo.fim)}
-                </div>
-            `).join('');
-        }
-
         // Adiciona timeline visual com contagem de pessoas
-        rubricaHTML += `<div class="timeline">`;
+        rubricaHTML += `<div style="display: flex; overflow-x: auto; margin: 10px 0;">`;
         mesesOrdenados.forEach(mesAno => {
             const presente = presencaRubricas[rubrica][mesAno];
-            const status = presente ? 'present' : 'absent';
             const valor = valoresRubricas[rubrica][mesAno] || 0;
             const pessoas = pessoasPorRubrica[rubrica][mesAno] || 0;
 
-
-
-
-            
-rubricaHTML += `
-    <div class="month-indicator ${status}">
-        ${meses[mesAno.split('/')[0]].substring(0, 3)}/${mesAno.split('/')[1].substring(2)}
-        ${presente ? (
-            pessoas === "X" ? '<span class="people-count error" title="Valor não corresponde a múltiplos exatos">X</span>' :
-            pessoas > 1 ? `<span class="people-count">${pessoas}</span>` : ''
-        ) : ''}
-        <div class="tooltip">
-            ${converterDataParaNumerico(mesAno)}: ${presente ? formatarMoeda(valor) : 'Não cobrado'}
-            ${presente && pessoas !== "X" && pessoas > 1 ? ` (${pessoas} pessoa${pessoas > 1 ? 's' : ''})` : ''}
-            ${presente && pessoas === "X" ? '<br><span style="color:#e74c3c">Valor não corresponde a múltiplos exatos</span>' : ''}
-            ${rubrica === "7034" && presente && pessoas !== "X" ? `<br>Valor por pessoa: ${formatarMoeda(valor / pessoas)}` : ''}
-            ${rubrica === "7037" && presente ? `<br>Valor esperado: R$65,00` : ''}
-        </div>
-    </div>
-`;
+            rubricaHTML += `
+                <div style="min-width: 60px; text-align: center; padding: 5px; margin-right: 5px; 
+                    border-radius: 4px; font-size: 12px; position: relative;
+                    background-color: ${presente ? '#2ecc71' : '#e74c3c'}; color: white;">
+                    ${meses[mesAno.split('/')[0]].substring(0, 3)}/${mesAno.split('/')[1].substring(2)}
+                    ${presente ? (
+                        pessoas === "X" ? '<span style="background-color: #e74c3c; color: white; border-radius: 12px; padding: 2px 5px; margin-left: 3px;">X</span>' :
+                        pessoas > 1 ? `<span style="background-color: #3498db; color: white; border-radius: 12px; padding: 2px 5px; margin-left: 3px;">${pessoas}</span>` : ''
+                    ) : ''}
+                </div>
+            `;
         });
         rubricaHTML += `</div>`;
-
-
-
-
-        
 
         // Adiciona detalhes sobre valores e quantidades
         if (!rubricasUnicas.includes(rubrica)) {
@@ -1469,36 +1331,26 @@ rubricaHTML += `
 
             if (maxPessoas > 1) {
                 rubricaHTML += `
-                    <div class="valor-detalhe">
+                    <div style="font-size: 14px; margin-top: 5px;">
                         <strong>Máximo de pessoas cobradas simultaneamente:</strong> ${maxPessoas}
                     </div>
                 `;
                 
                 if (mesesComMultiplos.length > 0) {
-                    rubricaHTML += `<div class="valor-detalhe"><strong>Meses com múltiplas pessoas:</strong></div>`;
+                    rubricaHTML += `<div style="font-size: 14px; margin-top: 5px;"><strong>Meses com múltiplas pessoas:</strong></div>`;
                     mesesComMultiplos.forEach(item => {
                         rubricaHTML += `
-                            <div class="valor-detalhe">
+                            <div style="font-size: 14px; margin-left: 10px;">
                                 • ${converterDataParaNumerico(item.mes)}: ${formatarMoeda(item.valor)} (${item.pessoas} pessoa${item.pessoas > 1 ? 's' : ''})
                             </div>
                         `;
                     });
                 }
             }
-            
-            // Adiciona informação especial para Planserv Especial
-            if (rubrica === "7037" && mesesComMultiplos.length > 0) {
-                rubricaHTML += `
-                    <div class="valor-detalhe">
-                        <strong>Observação:</strong> O Planserv Especial deve ser R$65,00 por pessoa. 
-                        Valores diferentes indicam múltiplas pessoas.
-                    </div>
-                `;
-            }
         }
 
         rubricaDiv.innerHTML = rubricaHTML;
-        analysisDiv.appendChild(rubricaDiv);
+        container.appendChild(rubricaDiv);
     });
 }
 
