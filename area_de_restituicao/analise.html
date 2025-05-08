@@ -276,41 +276,47 @@
             return 0;
         }
 
-        function determinarQuantidadePessoas(rubrica, valor) {
-            if (rubricasUnicas.includes(rubrica)) {
-                return 1; // Rubricas que são sempre individuais
-            }
+function determinarQuantidadePessoas(rubrica, valor) {
+    if (rubricasUnicas.includes(rubrica)) {
+        return 1; // Rubricas que são sempre individuais
+    }
 
-            if (rubrica === "7039") {
-                // Compara com o valor da Assistência a Saúde (7033)
-                const valorReferencia = valoresReferencia["7033"] || 0;
-                return valorReferencia > 0 ? Math.round(valor / valorReferencia) : 1;
-            }
+    if (rubrica === "7039") {
+        // Compara com o valor da Assistência a Saúde (7033)
+        const valorReferencia = valoresReferencia["7033"] || 0;
+        return valorReferencia > 0 ? Math.round(valor / valorReferencia) : 1;
+    }
 
-            const valoresRef = valoresReferencia[rubrica];
-            if (!valoresRef) return 1;
+    const valoresRef = valoresReferencia[rubrica];
+    if (!valoresRef) return 1;
 
-            // Encontra o valor de referência mais próximo
-            let menorDiferenca = Infinity;
-            let valorRef = valoresRef[0];
+    // Encontra o valor de referência mais próximo
+    let menorDiferenca = Infinity;
+    let valorRef = valoresRef[0];
 
-            for (const ref of valoresRef) {
-                const diferenca = Math.abs(valor - ref);
-                if (diferenca < menorDiferenca) {
-                    menorDiferenca = diferenca;
-                    valorRef = ref;
-                }
-            }
-
-            // Se a diferença for muito grande, assume que é múltiplo
-            const tolerancia = 0.05; // 5% de tolerância??????
-            if (Math.abs(valor - valorRef) / valorRef > tolerancia) {
-                const quantidade = Math.round(valor / valorRef);
-                return quantidade > 0 ? quantidade : 1;
-            }
-
-            return 1;
+    for (const ref of valoresRef) {
+        const diferenca = Math.abs(valor - ref);
+        if (diferenca < menorDiferenca) {
+            menorDiferenca = diferenca;
+            valorRef = ref;
         }
+    }
+
+    // Verifica se o valor é múltiplo de algum valor de referência
+    for (const ref of valoresRef) {
+        // Tolerância de 1% para arredondamentos
+        if (Math.abs(valor % ref) < ref * 0.01 || Math.abs((valor % ref) - ref) < ref * 0.01) {
+            const quantidade = Math.round(valor / ref);
+            if (quantidade >= 1) {
+                return quantidade;
+            }
+        }
+    }
+
+    // Se não encontrou múltiplo exato, retorna a quantidade arredondada
+    const quantidade = Math.round(valor / valorRef);
+    return quantidade > 0 ? quantidade : 1;
+}
 
         function formatarMoeda(valor) {
             return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
