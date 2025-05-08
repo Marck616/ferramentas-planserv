@@ -20,13 +20,10 @@
             color: #333;
         }
 
-
         .container {
             max-width: 1000px;
             margin: 0 auto;
         }
-
-
 
         textarea {
             width: 100%;
@@ -37,7 +34,6 @@
             border-radius: 4px;
             font-family: monospace;
         }
-
 
 
 
@@ -70,23 +66,34 @@
             -moz-user-select: none; /* Compatível com Firefox */
             -ms-user-select: none; /* Compatível com IE antigo */
         }
-        
+
+        button {
+            padding: 10px 15px;
+            background-color: #2c3e50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 10px;
+            margin-bottom: 15px;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #1a252f;
+        }
+
         .button-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 10px;
-    margin-top: 20px;
+	    display: grid;
+	    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+ 	   gap: 10px;
+ 	   margin-top: 20px;
     }
         .button-grid button {
-    padding: 10px;
-    font-size: 1em;
-    cursor: pointer;
+	    padding: 10px;
+ 	   font-size: 1em;
+	   cursor: pointer;
     }
-
-
-
-
-
 
         .summary-card {
             background-color: #f8f9fa;
@@ -229,6 +236,9 @@
             margin-left: 5px;
             cursor: help;
         }
+
+
+
 
 
 
