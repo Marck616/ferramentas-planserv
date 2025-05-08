@@ -297,7 +297,7 @@
             }
 
             // Se a diferença for muito grande, assume que é múltiplo
-            const tolerancia = 0.05; // 5% de tolerância??????
+            const tolerancia = 0.01; // 1% de tolerância??????
             if (Math.abs(valor - valorRef) / valorRef > tolerancia) {
                 const quantidade = Math.round(valor / valorRef);
                 return quantidade > 0 ? quantidade : 1;
