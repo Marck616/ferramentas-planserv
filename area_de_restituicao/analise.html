@@ -270,6 +270,20 @@
             return 0;
         }
 
+
+
+
+
+
+
+
+
+
+
+
+
+        
+
 function determinarQuantidadePessoas(rubrica, valor) {
     if (rubricasUnicas.includes(rubrica)) {
         return 1; // Rubricas que são sempre individuais
@@ -284,53 +298,93 @@ function determinarQuantidadePessoas(rubrica, valor) {
     const valoresRef = valoresReferencia[rubrica];
     if (!valoresRef) return 1;
 
-    // Primeiro tenta encontrar um valor exato ou próximo
-    let menorDiferenca = Infinity;
-    let valorRef = valoresRef[0];
-    let valorExatoEncontrado = false;
+    // Abordagem específica para a rubrica 7034 (Planserv/Dependente)
+    if (rubrica === "7034") {
+        // Ordena os valores de referência do menor para o maior
+        const valoresOrdenados = [...valoresRef].sort((a, b) => a - b);
+        
+        // Verifica se o valor é exatamente um dos valores de referência
+        for (const ref of valoresOrdenados) {
+            if (Math.abs(valor - ref) < 0.01) {
+                return 1;
+            }
+        }
+        
+        // Se não encontrou um valor exato, procura por múltiplos do menor valor
+        const menorValor = valoresOrdenados[0];
+        const quantidade = Math.round(valor / menorValor);
+        const valorCalculado = menorValor * quantidade;
+        
+        // Aceita se a diferença for menor que 5% do valor total ou R$ 0,50 (o que for maior)
+        const tolerancia = Math.max(valor * 0.05, 0.50);
+        
+        if (Math.abs(valor - valorCalculado) <= tolerancia) {
+            return Math.max(1, quantidade); // Retorna pelo menos 1
+        }
+        
+        // Se ainda não encontrou, procura combinações de valores diferentes
+        for (let qtd = 2; qtd <= 10; qtd++) {
+            for (const ref of valoresOrdenados) {
+                const valorCalculado = ref * qtd;
+                if (Math.abs(valor - valorCalculado) <= tolerancia) {
+                    return qtd;
+                }
+            }
+        }
+        
+        // Se não encontrou nenhuma combinação plausível, assume 1
+        return 1;
+    }
 
+    // Para outras rubricas (7037, 7038, etc.)
+    // Encontra o valor de referência mais próximo
+    let menorDiferenca = Infinity;
+    let melhorRef = valoresRef[0];
+    
     for (const ref of valoresRef) {
         const diferenca = Math.abs(valor - ref);
         if (diferenca < menorDiferenca) {
             menorDiferenca = diferenca;
-            valorRef = ref;
-        }
-        // Se encontrar um valor exato (com tolerância de 0.01)
-        if (diferenca < 0.01) {
-            valorExatoEncontrado = true;
-            valorRef = ref;
-            break;
+            melhorRef = ref;
         }
     }
-
-    // Se encontrou um valor exato ou muito próximo, retorna 1
-    if (valorExatoEncontrado || menorDiferenca < 0.01) {
+    
+    // Se a diferença for pequena (5% ou R$0,50), considera como 1
+    const toleranciaGeral = Math.max(melhorRef * 0.05, 0.50);
+    if (menorDiferenca <= toleranciaGeral) {
         return 1;
     }
-
-    // Se não encontrou um valor exato, verifica múltiplos
-    // Para a rubrica 7034, usa uma abordagem diferente
-    if (rubrica === "7034") {
-        // Encontra o menor valor de referência possível
-        const menorValorRef = Math.min(...valoresRef);
-        const quantidade = Math.round(valor / menorValorRef);
-        
-        // Verifica se o valor é aproximadamente um múltiplo do menor valor
-        const diferenca = Math.abs(valor - (menorValorRef * quantidade));
-        if (diferenca < (menorValorRef * 0.1)) { // 10% de tolerância
-            return quantidade > 0 ? quantidade : 1;
-        }
+    
+    // Se a diferença for grande, verifica se é múltiplo
+    const quantidade = Math.round(valor / melhorRef);
+    const valorCalculado = melhorRef * quantidade;
+    
+    if (Math.abs(valor - valorCalculado) <= toleranciaGeral) {
+        return Math.max(1, quantidade);
     }
-
-    // Para outras rubricas, mantém a lógica original com tolerância ajustada
-    const tolerancia = 0.05; // 5% de tolerância
-    if (Math.abs(valor - valorRef) / valorRef > tolerancia) {
-        const quantidade = Math.round(valor / valorRef);
-        return quantidade > 0 ? quantidade : 1;
-    }
-
+    
+    // Se não se encaixar em nenhum caso, retorna 1
     return 1;
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
 
         function formatarMoeda(valor) {
             return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
