@@ -276,13 +276,35 @@
             return 0;
         }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
 function determinarQuantidadePessoas(rubrica, valor) {
     if (rubricasUnicas.includes(rubrica)) {
         return 1; // Rubricas que são sempre individuais
     }
 
     if (rubrica === "7039") {
-        // Compara com o valor da Assistência a Saúde (7033)
+        // Lógica específica para Planserv Agregado Maior
         const valorReferencia = valoresReferencia["7033"] || 0;
         return valorReferencia > 0 ? Math.round(valor / valorReferencia) : 1;
     }
@@ -290,7 +312,25 @@ function determinarQuantidadePessoas(rubrica, valor) {
     const valoresRef = valoresReferencia[rubrica];
     if (!valoresRef) return 1;
 
-    // Encontra o valor de referência mais próximo
+    // Lógica especial para Planserv/Dependente (7034) - valores exatos
+    if (rubrica === "7034") {
+        // Verifica se o valor é exatamente igual a algum valor de referência
+        if (valoresRef.includes(valor)) {
+            return 1;
+        }
+        
+        // Verifica se é múltiplo exato de algum valor de referência
+        for (const ref of valoresRef) {
+            if (valor % ref === 0) {
+                return valor / ref;
+            }
+        }
+        
+        // Se não encontrou correspondência exata, retorna "X" (que será tratado depois)
+        return "X";
+    }
+
+    // Lógica padrão para outras rubricas
     let menorDiferenca = Infinity;
     let valorRef = valoresRef[0];
 
@@ -302,21 +342,33 @@ function determinarQuantidadePessoas(rubrica, valor) {
         }
     }
 
-    // Verifica se o valor é múltiplo de algum valor de referência
-    for (const ref of valoresRef) {
-        // Tolerância de 1% para arredondamentos
-        if (Math.abs(valor % ref) < ref * 0.01 || Math.abs((valor % ref) - ref) < ref * 0.01) {
-            const quantidade = Math.round(valor / ref);
-            if (quantidade >= 1) {
-                return quantidade;
-            }
-        }
-    }
-
-    // Se não encontrou múltiplo exato, retorna a quantidade arredondada
     const quantidade = Math.round(valor / valorRef);
     return quantidade > 0 ? quantidade : 1;
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
 
         function formatarMoeda(valor) {
             return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
