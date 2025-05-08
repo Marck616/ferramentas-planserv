@@ -245,7 +245,33 @@
 }
 
 
+.tabela-analise-aprofundada {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    font-size: 14px;
+}
 
+.tabela-analise-aprofundada th, 
+.tabela-analise-aprofundada td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: center;
+}
+
+.tabela-analise-aprofundada th {
+    background-color: #f2f2f2;
+    position: sticky;
+    top: 0;
+}
+
+.tabela-analise-aprofundada tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.tabela-analise-aprofundada tr:hover {
+    background-color: #f1f1f1;
+}
 
 
 
@@ -283,8 +309,10 @@
     <br>
     <button onclick="analisarMultiplasCobrancas()" style="background: red; border: 1px solid red;">Analisar Descontos Planserv</button>
     <br>
+    <button onclick="gerarTabelaAnaliseAprofundada()">Tabela de Análise Aprofundada</button>
     <br>
-    
+	<br>
+	
     <!-- Incluso um menu minimizavei para indormações e materiais de apoio -->
     <div class="menu-container">
         <button class="menu-toggle">☰ Material de Apoio</button>
