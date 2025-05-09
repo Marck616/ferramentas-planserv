@@ -3,6 +3,7 @@
 
 
 
+
 const meses = {
     "Janeiro": "01",
     "Fevereiro": "02",
@@ -100,22 +101,30 @@ function buscarRubricas() {
 
     
     // Processa apenas o intervalo entre primeiro e último mês
-    mesesParaProcessar.forEach(mesAno => {
-        const data = sections[mesAno] || ""; // Usa vazio se não encontrado
-        const resultDiv = document.createElement('div');
-        const dataNumerica = converterDataParaNumerico(mesAno);
-        resultDiv.innerHTML = `<h2>${dataNumerica}</h2>`;
-        container.appendChild(resultDiv);
+mesesParaProcessar.forEach(mesAno => {
+    const data = sections[mesAno] || "";
+    const resultDiv = document.createElement('div'); // Ainda útil para conter os valores
+    const dataNumerica = converterDataParaNumerico(mesAno);
+    
+    const totalProventos = data ? processMonthlyData(mesAno, data, resultDiv) : 0;
+    container.appendChild(resultDiv); // Adiciona apenas o div com os valores
 
-        const totalProventos = data ? processMonthlyData(mesAno, data, resultDiv) : 0;
-
-        const row = tabelaProventos.querySelector('tbody').insertRow();
-        row.insertCell(0).innerText = dataNumerica;
-        row.insertCell(1).innerText = totalProventos.toLocaleString('pt-BR', { 
-            minimumFractionDigits: 2, 
-            maximumFractionDigits: 2 
-        });
+    const row = tabelaProventos.querySelector('tbody').insertRow();
+    row.insertCell(0).innerText = dataNumerica;
+    row.insertCell(1).innerText = totalProventos.toLocaleString('pt-BR', { 
+        minimumFractionDigits: 2, 
+        maximumFractionDigits: 2 
     });
+});
+
+
+
+
+
+
+
+
+    
 
     const topTables = document.getElementById('topTables');
     topTables.innerHTML = '';
@@ -201,71 +210,30 @@ function processMonthlyData(mesAno, data, container) {
 
     console.log("Rubricas filtradas:", rubricasFiltradas);
 
-    // Passo 4: Calcular os proventos apenas com as rubricas filtradas
-    const proventosTable = document.createElement('table');
-    proventosTable.innerHTML = 
-        `<thead>
-            <tr>
-                <th>Proventos</th>
-                <th>Descontos (desconsiderar)</th>
-            </tr>
-        </thead>
-        <tbody></tbody>`;
+    // Passo 4: Calcular apenas o total de proventos
     let totalProventos = 0;
 
     rubricasFiltradas.forEach(line => {
         const rubrica = line.substring(0, 4);
         if (rubricas.includes(rubrica)) {
             const values = line.match(/\d{1,3}(?:\.\d{3})*,\d{2}/g);
-            if (values) {
-                const row = proventosTable.querySelector('tbody').insertRow();
-                const proventosCell = row.insertCell(0);
-                const descontosCell = row.insertCell(1);
-                proventosCell.textContent = values[0] || '';
-                descontosCell.textContent = values[1] || '';
-
-                if (values[0]) {
-                    totalProventos += parseFloat(values[0].replace(/\./g, '').replace(',', '.'));
-                }
+            if (values && values[0]) {
+                totalProventos += parseFloat(values[0].replace(/\./g, '').replace(',', '.'));
             }
         }
     });
 
-    container.appendChild(proventosTable);
-    const totalProventosDiv = document.createElement('h3');
-    totalProventosDiv.innerText = `Total de Proventos: ${totalProventos.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-    container.appendChild(totalProventosDiv);
 
-    const rubricasTable = document.createElement('table');
-    rubricasTable.innerHTML = 
-        `<thead>
-            <tr>
-                <th>Rubrica</th>
-                <th>Tipo</th>
-                <th>Valor</th>
-            </tr>
-        </thead>
-        <tbody></tbody>`;
+    
+const totalProventosDiv = document.createElement('div'); // Mudei h3 para div
+totalProventosDiv.innerText = totalProventos.toLocaleString('pt-BR', { 
+    minimumFractionDigits: 2, 
+    maximumFractionDigits: 2 
+});
+//container.appendChild(totalProventosDiv);
 
-    rubricasFiltradas.forEach(line => {
-        Object.keys(rubricasDetalhadas).forEach(rubrica => {
-            const regex = new RegExp(`\\b${rubrica}\\b.*?(\\d{1,3}(?:\\.\\d{3})*,\\d{2})`);
-            const match = line.match(regex);
-            if (match) {
-                const row = rubricasTable.querySelector('tbody').insertRow();
-                row.insertCell(0).innerText = rubrica;
-                row.insertCell(1).innerText = rubricasDetalhadas[rubrica];
-                row.insertCell(2).innerText = match[1];
-            }
-        });
-    });
-
-    container.appendChild(rubricasTable);
-
-    return totalProventos; // Retorna o total de proventos para ser usado na tabela de totais
+return totalProventos; // Retorna o total de proventos para ser usado na tabela de totais
 }
-
-
 
 
 
@@ -823,30 +791,83 @@ function gerarTabelaMensalidades7049() {
 function gerarTabelaGeral() {
     const container = document.getElementById('topTables');
     const tabelaGeral = document.createElement('table');
-    tabelaGeral.className = 'tabela-geral'; // Adicionei uma classe para estilização
-    tabelaGeral.innerHTML = `
-        <thead>
-            <tr>
-                <th>MÊS/ANO</th>
-                <th>TITULAR</th>
-                <th>CONJUGE</th>
-                <th>AGREG. JOVEM</th>
-                <th>AGREG. MAIOR</th>
-                <th>DEPEND.</th>
-                <th>ESPECIAL</th>
-                <th>COPART.</th>
-                <th>PARC. RISCO TITUL</th>
-                <th>PARC. RISCO CONJUG</th>
-                <th>PARC. RISCO AGREG</th>
-                <th>PARC. RISCO DEPEND</th>
-                <th>RESTITUIÇÃO</th>
-                <th>RETROATIVO</th>
-            </tr>
-        </thead>
-        <tbody></tbody>
-    `;
+    tabelaGeral.className = 'tabela-geral';
+    
+    // Objeto para rastrear quais colunas têm dados em pelo menos um mês
+    const colunasComDados = {
+        titular: false,
+        conjuge: false,
+        agregadoJovem: false,
+        agregadoMaior: false,
+        dependente: false,
+        especial: false,
+        coparticipacao: false,
+        parcRiscoTitular: false,
+        parcRiscoConjuge: false,
+        parcRiscoAgregados: false,
+        parcRiscoDependente: false,
+        restituicao: false,
+        retroativo: false
+    };
 
-    // Processa apenas o intervalo entre primeiro e último mês
+    // Primeiro passamos para verificar quais colunas têm dados em pelo menos um mês
+    resultadosFiltrados.mesesParaProcessar.forEach(mesAno => {
+        const data = resultadosFiltrados.sections[mesAno] || "";
+        const lines = data.split('\n');
+        
+        lines.forEach(line => {
+            if (/7033.*?(\d{1,3}(?:\.\d{3})*,\d{2})/.test(line)) colunasComDados.titular = true;
+            if (/7035.*?(\d{1,3}(?:\.\d{3})*,\d{2})/.test(line)) colunasComDados.conjuge = true;
+            if (/7038.*?(\d{1,3}(?:\.\d{3})*,\d{2})/.test(line)) colunasComDados.agregadoJovem = true;
+            if (/7039.*?(\d{1,3}(?:\.\d{3})*,\d{2})/.test(line)) colunasComDados.agregadoMaior = true;
+            if (/7034.*?(\d{1,3}(?:\.\d{3})*,\d{2})/.test(line)) colunasComDados.dependente = true;
+            if (/7037.*?(\d{1,3}(?:\.\d{3})*,\d{2})/.test(line)) colunasComDados.especial = true;
+            if (/7040.*?(\d{1,3}(?:\.\d{3})*,\d{2})/.test(line)) colunasComDados.coparticipacao = true;
+            if (/7088.*?(\d{1,3}(?:\.\d{3})*,\d{2})/.test(line)) colunasComDados.parcRiscoTitular = true;
+            if (/7090.*?(\d{1,3}(?:\.\d{3})*,\d{2})/.test(line)) colunasComDados.parcRiscoConjuge = true;
+            if (/7091.*?(\d{1,3}(?:\.\d{3})*,\d{2})/.test(line)) colunasComDados.parcRiscoAgregados = true;
+            if (/7089.*?(\d{1,3}(?:\.\d{3})*,\d{2})/.test(line)) colunasComDados.parcRiscoDependente = true;
+            if (/7044.*?(\d{1,3}(?:\.\d{3})*,\d{2})/.test(line)) colunasComDados.restituicao = true;
+            if (/7049.*?(\d{1,3}(?:\.\d{3})*,\d{2})/.test(line)) colunasComDados.retroativo = true;
+        });
+    });
+
+    // Cria o cabeçalho apenas com as colunas que têm dados em pelo menos um mês
+    const thead = document.createElement('thead');
+    const headerRow = document.createElement('tr');
+    headerRow.innerHTML = '<th>MÊS/ANO</th>'; // Coluna de data sempre existe
+    
+    // Mapeamento das colunas para seus títulos
+    const colunas = [
+        { key: 'titular', title: 'TITULAR' },
+        { key: 'conjuge', title: 'CONJUGE' },
+        { key: 'agregadoJovem', title: 'AGREG. JOVEM' },
+        { key: 'agregadoMaior', title: 'AGREG. MAIOR' },
+        { key: 'dependente', title: 'DEPEND.' },
+        { key: 'especial', title: 'ESPECIAL' },
+        { key: 'coparticipacao', title: 'COPART.' },
+        { key: 'parcRiscoTitular', title: 'PARC. RISCO TITUL' },
+        { key: 'parcRiscoConjuge', title: 'PARC. RISCO CONJUG' },
+        { key: 'parcRiscoAgregados', title: 'PARC. RISCO AGREG' },
+        { key: 'parcRiscoDependente', title: 'PARC. RISCO DEPEND' },
+        { key: 'restituicao', title: 'RESTITUIÇÃO' },
+        { key: 'retroativo', title: 'RETROATIVO' }
+    ];
+
+    // Adiciona apenas as colunas que têm dados em pelo menos um mês
+    colunas.forEach(coluna => {
+        if (colunasComDados[coluna.key]) {
+            headerRow.innerHTML += `<th>${coluna.title}</th>`;
+        }
+    });
+
+    thead.appendChild(headerRow);
+    tabelaGeral.appendChild(thead);
+    
+    const tbody = document.createElement('tbody');
+    tabelaGeral.appendChild(tbody);
+
+    // Processa os dados para cada mês/ano
     resultadosFiltrados.mesesParaProcessar.forEach(mesAno => {
         const data = resultadosFiltrados.sections[mesAno] || "";
         const lines = data.split('\n');
@@ -950,9 +971,9 @@ function gerarTabelaGeral() {
         });
 
         // Adiciona a linha na tabela
-        const row = tabelaGeral.querySelector('tbody').insertRow();
+        const row = tbody.insertRow();
         
-        // Função auxiliar para formatar o valor
+        // Função auxiliar para formatar o valor (sempre mostra "0,00" quando for zero)
         const formatarValor = (valor) => {
             return valor.toLocaleString('pt-BR', { 
                 minimumFractionDigits: 2, 
@@ -960,24 +981,21 @@ function gerarTabelaGeral() {
             });
         };
 
-        // Células da tabela
+        // Células da tabela - apenas as que têm dados em pelo menos um mês
         const dataCell = row.insertCell(0);
         dataCell.classList.add('no-copy');
         dataCell.textContent = converterDataParaNumerico(mesAno);
         
-        row.insertCell(1).textContent = formatarValor(totais.titular);
-        row.insertCell(2).textContent = formatarValor(totais.conjuge);
-        row.insertCell(3).textContent = formatarValor(totais.agregadoJovem);
-        row.insertCell(4).textContent = formatarValor(totais.agregadoMaior);
-        row.insertCell(5).textContent = formatarValor(totais.dependente);
-        row.insertCell(6).textContent = formatarValor(totais.especial);
-        row.insertCell(7).textContent = formatarValor(totais.coparticipacao);
-        row.insertCell(8).textContent = formatarValor(totais.parcRiscoTitular);
-        row.insertCell(9).textContent = formatarValor(totais.parcRiscoConjuge);
-        row.insertCell(10).textContent = formatarValor(totais.parcRiscoAgregados);
-        row.insertCell(11).textContent = formatarValor(totais.parcRiscoDependente);
-        row.insertCell(12).textContent = formatarValor(totais.restituicao);
-        row.insertCell(13).textContent = formatarValor(totais.retroativo);
+        // Índice da célula atual (começa em 1 porque a coluna de data já foi adicionada)
+        let cellIndex = 1;
+        
+        // Adiciona apenas as colunas que têm dados em pelo menos um mês
+        colunas.forEach(coluna => {
+            if (colunasComDados[coluna.key]) {
+                row.insertCell(cellIndex).textContent = formatarValor(totais[coluna.key]);
+                cellIndex++;
+            }
+        });
     });
 
     container.innerHTML = '';
