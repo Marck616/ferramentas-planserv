@@ -2,87 +2,86 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    font-family: var(--amplify-fonts-default-static);
 }
 
 .redirecionar {
-    color: var(--amplify-colors-red-80);
+    color: var(--amplify-colors-font-interactive);
     text-decoration: underline;
-    cursor: pointer;
 }
 
 body {
     font-family: var(--amplify-fonts-default-static);
-    min-height: 100vh;
-    text-rendering: optimizeSpeed;
-    line-height: var(--amplify-line-heights-medium);
+    height: 100vh;
     background-color: var(--amplify-colors-background-primary);
     color: var(--amplify-colors-font-primary);
+    text-align: center;
+    line-height: var(--amplify-line-heights-medium);
 }
 
 strong {
-    color: var(--amplify-colors-red-80);
     font-weight: var(--amplify-font-weights-bold);
+    color: var(--amplify-colors-font-primary);
 }
 
-input[type="text"], 
-input[type="number"] {
-    width: 100%;
-    padding: var(--amplify-space-xs) var(--amplify-space-small);
-    border: var(--amplify-border-widths-small) solid var(--amplify-colors-border-primary);
+input[type="text"], input[type="number"] {
+    width: 200px;
+    padding: var(--amplify-space-small);
+    margin: var(--amplify-space-xs);
     border-radius: var(--amplify-radii-small);
+    font-weight: var(--amplify-font-weights-medium);
+    border: var(--amplify-border-widths-small) solid var(--amplify-colors-border-primary);
     font-size: var(--amplify-font-sizes-medium);
-    transition: all var(--amplify-time-short) ease;
+    transition: border-color var(--amplify-time-medium);
 }
 
-input[type="text"]:focus,
-input[type="number"]:focus {
+input[type="text"]:focus, input[type="number"]:focus {
     border-color: var(--amplify-colors-border-focus);
-    box-shadow: var(--amplify-shadows-small);
-    outline: none;
+    box-shadow: var(--amplify-components-fieldcontrol-focus-box-shadow);
 }
 
 button {
-    border: var(--amplify-border-widths-small) solid var(--amplify-colors-border-primary);
+    border: var(--amplify-border-widths-small) solid var(--amplify-colors-primary-80);
     border-radius: var(--amplify-radii-small);
     font-size: var(--amplify-font-sizes-medium);
-    padding: var(--amplify-space-xs) var(--amplify-space-medium);
-    background-color: var(--amplify-colors-background-primary);
-    color: var(--amplify-colors-font-primary);
-    font-weight: var(--amplify-font-weights-semibold);
+    padding: var(--amplify-space-small) var(--amplify-space-medium);
+    background-color: var(--amplify-colors-primary-80);
+    color: var(--amplify-colors-font-inverse);
+    font-weight: var(--amplify-font-weights-bold);
     cursor: pointer;
-    transition: all var(--amplify-time-short) ease;
+    transition: all var(--amplify-time-medium);
 }
 
 button:hover {
-    background-color: var(--amplify-colors-background-secondary);
+    background-color: var(--amplify-colors-primary-90);
+    transform: scale(1.05);
 }
 
-button:focus {
-    outline: var(--amplify-border-widths-medium) solid var(--amplify-colors-border-focus);
-    outline-offset: var(--amplify-outline-offsets-medium);
+button:active {
+    background-color: var(--amplify-colors-primary-100);
 }
 
 #teclado {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: var(--amplify-space-xs);
+    gap: var(--amplify-space-small);
 }
 
-#result h2,
-h2 {
-    color: var(--amplify-colors-green-80);
-    font-size: var(--amplify-font-sizes-large);
-    font-weight: var(--amplify-font-weights-bold);
+#result h2, h2 {
+    color: var(--amplify-colors-font-success);
+    font-size: var(--amplify-font-sizes-xl);
+    font-weight: var(--amplify-font-weights-semibold);
+    line-height: var(--amplify-line-heights-small);
 }
 
 #values h3 {
-    color: var(--amplify-colors-red-80);
-    font-size: var(--amplify-font-sizes-medium);
+    color: var(--amplify-colors-font-error);
+    font-size: var(--amplify-font-sizes-large);
 }
 
 .destaque_vermelho {
-    color: var(--amplify-colors-red-80) !important;
+    color: var(--amplify-colors-font-error) !important;
 }
 
 /* MENU MINIMIZAVEL */
@@ -91,18 +90,18 @@ h2 {
 }
 
 .menu-toggle {
-    background-color: var(--amplify-colors-background-secondary);
-    color: var(--amplify-colors-font-primary);
-    padding: var(--amplify-space-xs) var(--amplify-space-medium);
+    background-color: var(--amplify-colors-neutral-90);
+    color: var(--amplify-colors-font-inverse);
+    padding: var(--amplify-space-small) var(--amplify-space-medium);
     border: none;
     cursor: pointer;
     font-size: var(--amplify-font-sizes-medium);
     border-radius: var(--amplify-radii-small);
-    transition: all var(--amplify-time-short) ease;
+    transition: background-color var(--amplify-time-medium);
 }
 
 .menu-toggle:hover {
-    background-color: var(--amplify-colors-background-tertiary);
+    background-color: var(--amplify-colors-neutral-100);
 }
 
 .menu-list {
@@ -110,20 +109,17 @@ h2 {
     padding: 0;
     margin: 0;
     display: none;
-    background-color: var(--amplify-colors-background-secondary);
+    background-color: var(--amplify-colors-neutral-90);
     position: absolute;
     top: 100%;
     left: 0;
-    width: 100%;
-    max-width: 600px;
-    border: var(--amplify-border-widths-small) solid var(--amplify-colors-border-secondary);
+    width: 600px;
     border-radius: var(--amplify-radii-small);
     box-shadow: var(--amplify-shadows-medium);
-    z-index: 10;
 }
 
 .menu-list li {
-    border-bottom: var(--amplify-border-widths-small) solid var(--amplify-colors-border-tertiary);
+    border-bottom: var(--amplify-border-widths-small) solid var(--amplify-colors-neutral-80);
 }
 
 .menu-list li:last-child {
@@ -132,76 +128,17 @@ h2 {
 
 .menu-list a {
     display: block;
-    padding: var(--amplify-space-xs) var(--amplify-space-medium);
-    color: var(--amplify-colors-font-primary);
+    padding: var(--amplify-space-small) var(--amplify-space-medium);
+    color: var(--amplify-colors-font-inverse);
     text-decoration: none;
-    transition: all var(--amplify-time-short) ease;
+    transition: background-color var(--amplify-time-medium);
 }
 
 .menu-list a:hover {
-    background-color: var(--amplify-colors-background-tertiary);
-    color: var(--amplify-colors-font-secondary);
-}
-
-.menu-list.hidden {
-    display: none;
+    background-color: var(--amplify-colors-primary-80);
+    color: var(--amplify-colors-font-inverse);
 }
 
 .menu-list.visible {
     display: block;
-}
-
-/* Componentes adicionais para compatibilidade com Amplify UI */
-:root {
-    /* Cores */
-    --amplify-colors-red-80: #d13212;
-    --amplify-colors-green-80: #037f0c;
-    --amplify-colors-background-primary: #ffffff;
-    --amplify-colors-background-secondary: #f5f5f5;
-    --amplify-colors-background-tertiary: #e5e5e5;
-    --amplify-colors-font-primary: #232f3e;
-    --amplify-colors-font-secondary: #545b64;
-    --amplify-colors-border-primary: #d1d1d1;
-    --amplify-colors-border-secondary: #a1a1a1;
-    --amplify-colors-border-tertiary: #e1e1e1;
-    --amplify-colors-border-focus: #0073bb;
-    
-    /* Espaçamentos */
-    --amplify-space-xs: 0.25rem;
-    --amplify-space-small: 0.5rem;
-    --amplify-space-medium: 1rem;
-    --amplify-space-large: 1.5rem;
-    --amplify-space-xl: 2rem;
-    
-    /* Tipografia */
-    --amplify-font-sizes-small: 0.875rem;
-    --amplify-font-sizes-medium: 1rem;
-    --amplify-font-sizes-large: 1.25rem;
-    --amplify-font-sizes-xl: 1.5rem;
-    --amplify-font-weights-normal: 400;
-    --amplify-font-weights-semibold: 600;
-    --amplify-font-weights-bold: 700;
-    
-    /* Bordas */
-    --amplify-border-widths-small: 1px;
-    --amplify-border-widths-medium: 2px;
-    --amplify-radii-small: 4px;
-    --amplify-radii-medium: 8px;
-    
-    /* Sombras */
-    --amplify-shadows-small: 0 1px 3px rgba(0,0,0,0.12);
-    --amplify-shadows-medium: 0 4px 6px rgba(0,0,0,0.1);
-    
-    /* Transições */
-    --amplify-time-short: 0.15s;
-    
-    /* Outros */
-    --amplify-outline-offsets-medium: 2px;
-    --amplify-line-heights-medium: 1.5;
-}
-
-@supports (font-variation-settings: normal) {
-    body {
-        font-family: var(--amplify-fonts-default-variable);
-    }
 }
