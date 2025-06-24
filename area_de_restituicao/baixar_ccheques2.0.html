@@ -42,7 +42,7 @@
             min-height: 100vh;
         }
 
-        /* Painel de Controle Lateral (mantido do design novo) */
+        /* Painel de Controle Lateral */
         .config-panel {
             width: 320px;
             background-color: var(--cor-branco);
@@ -54,7 +54,7 @@
             top: 0;
         }
 
-        /* Estilos para os elementos DENTRO do painel lateral (baseado na estrutura antiga) */
+        /* Estilos para os elementos dentro do painel */
         .config-panel h1, .config-panel h2, .config-panel h3 {
             color: var(--cor-primaria);
             border-bottom: 1px solid var(--cor-borda);
@@ -117,16 +117,16 @@
         .output-panel {
             flex-grow: 1;
             padding: 30px;
-            display: flex; /* Adicionado para o footer */
-            flex-direction: column; /* Adicionado para o footer */
+            display: flex;
+            flex-direction: column;
         }
         
-        /* Estilo SIMPLES para o container, como no original */
+        /* Container dos PDFs em coluna única */
         #pdfContainer {
             display: flex;
             flex-direction: column;
-            gap: 30px; /* Espaçamento vertical entre os contracheques */
-            flex-grow: 1; /* Ocupa o espaço disponível para o conteúdo */
+            gap: 30px; 
+            flex-grow: 1; 
         }
 
         .pdf-item {
@@ -143,7 +143,7 @@
         
         iframe {
             width: 100%;
-            height: 750px;
+            height: 750px; /* Altura que definimos */
             border: none;
             display: block;
         }
@@ -214,6 +214,6 @@
             </footer>
         </main>
     </div>
-
-    </body>
+    
+</body>
 </html>
