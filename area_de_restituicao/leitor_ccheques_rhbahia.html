@@ -1,3 +1,4 @@
+LEITOR DE CONTRACHEQUE
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -11,166 +12,365 @@
     <script src="javascript/leitor_ccheques_rhbahia.js" defer></script>
     <script src="../script.js" defer></script>
     <style>
-        body {
-            font-family: 'Segoe UI', Roboto, Arial, sans-serif;
-            margin: 20px;
-            line-height: 1.7;
-            color: #1a1a1a;
-            background: linear-gradient(to bottom right, #f0f4ff, #e6ecfa);
-        }
-        .container {
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-        textarea {
-            width: 100%;
-            height: 150px;
-            margin-bottom: 15px;
-            padding: 12px;
-            border: 1px solid #c3d4f7;
-            border-radius: 8px;
-            font-family: monospace;
-            background-color: #f9fbfe;
-            transition: border-color 0.3s;
-        }
-        textarea:focus {
-            border-color: #3056D3;
-            outline: none;
-        }
-        table {
-            width: 100%;
-            margin: 20px 0;
-            border-collapse: collapse;
-            background-color: white;
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-        }
-        th, td {
-            border: 1px solid #e0e6f1;
-            padding: 10px;
-            text-align: left;
-        }
-        th {
-            background-color: #ecf3ff;
-            color: #1a1a1a;
-        }
-        button {
-            padding: 10px 18px;
-            background: linear-gradient(45deg, #3056D3, #637DF1);
-            color: white;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-            margin-right: 10px;
-            margin-bottom: 10px; /* Ajustado */
-            transition: background 0.3s, transform 0.2s;
-            font-weight: 600;
-        }
-        button:hover {
-            background: linear-gradient(45deg, #637DF1, #3056D3);
-            transform: scale(1.03);
-        }
-        .button-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); /* Ajustado */
-            gap: 12px;
-        }
         
-        /* --- NOVOS ESTILOS ADICIONADOS --- */
-        .button-group {
-            background-color: #ffffff;
-            border-radius: 10px;
-            padding: 20px;
-            margin-top: 25px;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.07);
-            border: 1px solid #e0e6f1;
-        }
-        .button-group h3 {
-            margin-top: 0;
-            margin-bottom: 20px;
-            color: #3056D3;
-            border-bottom: 1px solid #e0e6f1;
-            padding-bottom: 10px;
-            font-size: 1.1em;
-        }
-        .button-danger {
-            background: linear-gradient(45deg, #e74c3c, #c0392b) !important;
-        }
-        .button-danger:hover {
-            background: linear-gradient(45deg, #c0392b, #e74c3c) !important;
-        }
-        .button-special {
-            background: white !important;
-            color: #c0392b !important;
-            border: 1px solid #c0392b !important;
-            font-weight: bold;
-        }
-        .button-special:hover {
-            background: #fff5f5 !important;
-            transform: scale(1.03);
-        }
-        /* --- FIM DOS NOVOS ESTILOS --- */
+body {
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    margin: 20px;
+    line-height: 1.7;
+    color: #1a1a1a;
+    background: linear-gradient(to bottom right, #f0f4ff, #e6ecfa);
+}
 
-        #result { margin-top: 20px; white-space: pre-wrap; }
-        #footer { text-align: right; margin-top: 20px; font-size: 0.9em; color: #555; }
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+textarea {
+    width: 100%;
+    height: 150px;
+    margin-bottom: 15px;
+    padding: 12px;
+    border: 1px solid #c3d4f7;
+    border-radius: 8px;
+    font-family: monospace;
+    background-color: #f9fbfe;
+    transition: border-color 0.3s;
+}
+
+textarea:focus {
+    border-color: #3056D3;
+    outline: none;
+}
+
+table {
+    width: 100%;
+    margin: 20px 0;
+    border-collapse: collapse;
+    background-color: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+th, td {
+    border: 1px solid #e0e6f1;
+    padding: 10px;
+    text-align: left;
+}
+
+th {
+    background-color: #ecf3ff;
+    color: #1a1a1a;
+}
+
+#result {
+    margin-top: 20px;
+    white-space: pre-wrap;
+}
+
+#footer {
+    text-align: right;
+    margin-top: 20px;
+    font-size: 0.9em;
+    color: #555;
+}
+
+.no-copy {
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+}
+
+button {
+    padding: 10px 18px;
+    background: linear-gradient(45deg, #3056D3, #637DF1);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-right: 10px;
+    margin-bottom: 15px;
+    transition: background 0.3s, transform 0.2s;
+    font-weight: 600;
+}
+
+button:hover {
+    background: linear-gradient(45deg, #637DF1, #3056D3);
+    transform: scale(1.03);
+}
+
+.button-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.button-grid button {
+    font-size: 1em;
+    padding: 12px;
+}
+
+/* Cartões de resumo */
+.summary-card, .rubrica-card {
+    background-color: #ffffff;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+.rubrica-card {
+    border-left: 4px solid #3056D3;
+}
+
+.rubrica-title {
+    font-size: 18px;
+    font-weight: bold;
+    color: #3056D3;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.rubrica-period {
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.active-period {
+    color: #2ecc71;
+    font-weight: bold;
+}
+
+.inactive-period {
+    color: #e74c3c;
+}
+
+.missing-months {
+    background-color: #fff4d9;
+    padding: 8px;
+    border-radius: 6px;
+    font-size: 14px;
+    margin-top: 6px;
+}
+
+.remuneracao-bruta {
+    font-size: 18px;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #e0e0e0;
+}
+
+.highlight {
+    font-weight: bold;
+    color: #3056D3;
+}
+
+.timeline {
+    display: flex;
+    overflow-x: auto;
+    margin: 15px 0;
+    padding: 5px 0;
+}
+
+.month-indicator {
+    min-width: 60px;
+    text-align: center;
+    padding: 6px;
+    margin-right: 6px;
+    border-radius: 4px;
+    font-size: 12px;
+    position: relative;
+    background-color: #ecf0f1;
+    color: #1a1a1a;
+}
+
+.present {
+    background-color: #2ecc71;
+    color: white;
+}
+
+.absent {
+    background-color: #e74c3c;
+    color: white;
+}
+
+.neutral {
+    background-color: #dfe6f0;
+}
+
+h2 {
+    color: #3056D3;
+    border-bottom: 2px solid #637DF1;
+    padding-bottom: 6px;
+    margin-top: 30px;
+}
+
+.people-count {
+    background-color: #637DF1;
+    color: white;
+    border-radius: 12px;
+    padding: 2px 8px;
+    font-size: 14px;
+    margin-left: 10px;
+}
+
+.people-count.error {
+    background-color: #e74c3c !important;
+    cursor: help;
+}
+
+.valor-detalhe {
+    font-size: 14px;
+    color: #7f8c8d;
+    margin-top: 5px;
+}
+
+.valor-multiplo {
+    color: #e67e22;
+    font-weight: bold;
+}
+
+.tooltip {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #333;
+    color: white;
+    padding: 6px;
+    border-radius: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.3s;
+    z-index: 1;
+    margin-bottom: 5px;
+}
+
+.month-indicator:hover .tooltip {
+    visibility: visible;
+    opacity: 1;
+}
+
+.rubrica-unica {
+    border-left-color: #2ecc71;
+}
+
+.rubrica-multipla {
+    border-left-color: #e67e22;
+}
+
+.info-icon {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    background-color: #3056D3;
+    color: white;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 16px;
+    font-size: 12px;
+    margin-left: 5px;
+    cursor: help;
+}
+
+/* Tabela de análise detalhada */
+.tabela-analise-aprofundada {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    font-size: 14px;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.tabela-analise-aprofundada th,
+.tabela-analise-aprofundada td {
+    border: 1px solid #e0e6f1;
+    padding: 8px;
+    text-align: center;
+}
+
+.tabela-analise-aprofundada th {
+    background-color: #ecf3ff;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+}
+
+.tabela-analise-aprofundada tr:nth-child(even) {
+    background-color: #f9fbff;
+}
+
+.tabela-analise-aprofundada tr:hover {
+    background-color: #f1f6ff;
+}
+
+
     </style>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7166056342958503"
      crossorigin="anonymous"></script>
 </head>
 <body>
- <div class="button-group">
-    <h3>Ações Principais</h3>
-    <button onclick="buscarRubricas()">Buscar Dados do Texto</button>
-    <button onclick="buscarRubricas(); gerarTabelaGeral()" class="button-danger">Gerar Tabela GERAL</button>
-</div>
+    <h1> <img src="../imagens/rh_bahia.png" width="50" height="35"> Filtro de Rubricas e Isolamento de Valores</h1>
+    <textarea id="inputText" placeholder="Insira a lista bruta aqui..."></textarea><br>
 
-<div class="button-group">
-    <h3>Tabelas de Mensalidades Planserv</h3>
-    <div class="button-grid">
-        <button onclick="buscarRubricas()">Proventos por Data</button>
-        <button onclick="buscarRubricas(); gerarTabelaMensalidades7033()">TITULAR</button>
-        <button onclick="buscarRubricas(); gerarTabelaMensalidades7035()">CÔNJUGE</button>
-        <button onclick="buscarRubricas(); gerarTabelaMensalidades7038()">AGREGADO JOVEM</button>
-        <button onclick="buscarRubricas(); gerarTabelaMensalidades7039()">AGREGADO MAIOR</button>
-        <button onclick="buscarRubricas(); gerarTabelaMensalidades7034()">DEPENDENTE</button>
-        <button onclick="buscarRubricas(); gerarTabelaMensalidades7037()">ACOMODAÇÃO</button>
-        <button onclick="buscarRubricas(); gerarTabelaMensalidades7040()">CO-PARTICIPÇÃO</button>
-        <button onclick="buscarRubricas(); gerarTabelaMensalidades7088()">PARC. RISCO TITULAR</button>
-        <button onclick="buscarRubricas(); gerarTabelaMensalidades7090()">PARC. RISCO CÔNJUGE</button>
-        <button onclick="buscarRubricas(); gerarTabelaMensalidades7089()">PARC. RISCO DEPENDENTE</button>
-        <button onclick="buscarRubricas(); gerarTabelaMensalidades7091()">PARC. RISCO AGREGADO</button>
+    <!-- BOTÕES -->
+    <button onclick="buscarRubricas()">Buscar</button>
+    <br>
+    <br>
+    <button onclick="gerarTabelaGeral()" style="background: red; border: 1px solid red;"><strong>Gerar Tabela GERAL</strong></button>
+    <br>
+<div class="button-grid">
+    <button onclick="buscarRubricas()">Tabela de Proventos por Data</button>
+    <!-- <button onclick="gerarTabelaProventosPorData()">Gerar Tabela de Proventos por Data</button> -->
+    <button onclick="gerarTabelaMensalidades7033()">Tabela TITULAR</button>
+    <button onclick="gerarTabelaMensalidades7035()">Tabela CÔNJUGE</button>
+    <button onclick="gerarTabelaMensalidades7038()">Tabela AGREGADO JOVEM</button>
+    <button onclick="gerarTabelaMensalidades7039()">Tabela AGREGADO MAIOR</button>
+    <button onclick="gerarTabelaMensalidades7034()">Tabela DEPENDENTE</button>
+    <button onclick="gerarTabelaMensalidades7037()">Tabela ACOMODAÇÃO</button>
+    <button onclick="gerarTabelaMensalidades7040()">Tabela CO-PARTICIPÇÃO</button>
+    <button onclick="gerarTabelaMensalidades7088()">Tabela PARC. RISCO TITULAR</button>
+    <button onclick="gerarTabelaMensalidades7090()">Tabela PARC. RISCO CÔNJUGE</button>
+    <button onclick="gerarTabelaMensalidades7089()">Tabela PARC. RISCO DEPENDENTE</button>
+    <button onclick="gerarTabelaMensalidades7091()">Tabela PARC. RISCO AGREGADO</button><br>
     </div>
-</div>
-
-<div class="button-group">
-    <h3>Tabelas de Verificação</h3>
-    <button onclick="buscarRubricas(); gerarTabelaMensalidades7049()" class="button-special">Tabela RETROATIVO</button>
-    <button onclick="buscarRubricas(); gerarTabelaMensalidades7044()" class="button-special">Tabela RESTITUIÇÕES</button>
-</div>
-
-<div class="button-group">
-    <h3>Análise de Dados</h3>
-    <button onclick="buscarRubricas(); analisarMultiplasCobrancas()" class="button-danger">Analisar Descontos Planserv</button>
-    <button onclick="buscarRubricas(); gerarTabelaAnaliseAprofundada()">Tabela de Análise Aprofundada</button>
-</div>
-        <div class="menu-container">
-            <button class="menu-toggle">☰ Material de Apoio</button>
+    <button onclick="gerarTabelaMensalidades7049()" style="color: black; border: 1px solid red;"><strong>Tabela RETROATIVO</strong></button>
+    <button onclick="gerarTabelaMensalidades7044()" style="color: black; border: 1px solid red;"><strong>Tabela RESTITUIÇÕES</strong></button>
+    <br>
+    <button onclick="analisarMultiplasCobrancas()" style="background: red; border: 1px solid red;">Analisar Descontos Planserv</button>
+    <br>
+    <button onclick="gerarTabelaAnaliseAprofundada()">Tabela de Análise Aprofundada</button>
+    <br>
+	<br>
+	
+    <!-- Incluso um menu minimizavei para indormações e materiais de apoio -->
+    <div class="menu-container">
+        <button class="menu-toggle">☰ Material de Apoio</button>
             <ul class="menu-list hidden">
-                <li><a href="https://docs.google.com/spreadsheets/d/1f1g1hFI_tSsJfbYtDmC4qBdgnSqBzRe6/edit?gid=960815878#gid=960815878" target="_blank"> <img src="../imagens/planilha_financeira2.png" width="100" height="100"> Modelo de Planilha Financeira - Restituição (faça uma copia). </a></li>
-                <li><a href="https://docs.google.com/spreadsheets/d/11dmscCzv1GtW4BGlGpRJotJ0NCNBHNa5/edit?usp=sharing&rtpof=true&sd=true" target="_blank"> <img src="../imagens/planilha_financeira2.png" width="100" height="100"> Planilha Financeira - Facultativo x Consignado (faça uma copia). </a></li>
-                <li><a href="https://docs.google.com/document/d/1mJAWaJzSm85sELak7Q4720VhnOi-7gXf/edit" target="_blank"> <img src="../imagens/despacho.png" width="100" height="100"> Modelo de Despacho Deferimento - Restituição (faça uma copia).</a></li>
-                <li><a href="https://docs.google.com/document/d/1J57DQGl-2y4GrlweRitUjF3dqBS0Vbm9PluCs0p3odE/edit?tab=t.0" target="_blank"> <img src="../imagens/despacho.png" width="100" height="100"> Modelo de Despacho Indeferimento - Restituição (faça uma copia).</a></li>
-                <li><a href="https://docs.google.com/spreadsheets/d/1r8sLF3AV3oBv4li8KFUHgbCdpHTzx2GsWtLkXF4yCL4/edit?gid=632666607#gid=632666607" target="_blank"> <img src="../imagens/calculadora.png" width="100" height="100"> Planilha de Cálculo - Restituição (faça uma copia).</a></li>
+              <li><a href="https://docs.google.com/spreadsheets/d/1f1g1hFI_tSsJfbYtDmC4qBdgnSqBzRe6/edit?gid=960815878#gid=960815878" target="_blank"> <img src="../imagens/planilha_financeira2.png" width="100" height="100"> Modelo de Planilha Financeira - Restituição (faça uma copia). </a></li>
+              <li><a href="https://docs.google.com/spreadsheets/d/11dmscCzv1GtW4BGlGpRJotJ0NCNBHNa5/edit?usp=sharing&rtpof=true&sd=true" target="_blank"> <img src="../imagens/planilha_financeira2.png" width="100" height="100"> Planilha Financeira - Facultativo x Consignado (faça uma copia). </a></li>
+              <li><a href="https://docs.google.com/document/d/1mJAWaJzSm85sELak7Q4720VhnOi-7gXf/edit" target="_blank"> <img src="../imagens/despacho.png" width="100" height="100"> Modelo de Despacho Deferimento - Restituição (faça uma copia).</a></li>
+              <li><a href="https://docs.google.com/document/d/1J57DQGl-2y4GrlweRitUjF3dqBS0Vbm9PluCs0p3odE/edit?tab=t.0" target="_blank"> <img src="../imagens/despacho.png" width="100" height="100"> Modelo de Despacho Indeferimento - Restituição (faça uma copia).</a></li>
+              <li><a href="https://docs.google.com/spreadsheets/d/1r8sLF3AV3oBv4li8KFUHgbCdpHTzx2GsWtLkXF4yCL4/edit?gid=632666607#gid=632666607" target="_blank"> <img src="../imagens/calculadora.png" width="100" height="100"> Planilha de Cálculo - Restituição (faça uma copia).</a></li>
             </ul>
-        </div>
-        
-        <h2>⚠️ ATENÇÃO</h2>
-        <p>Sempre verifique se não há restituições ou retroativos nos contracheques. Basta clicar nos botões "Gerar Tabela RESTITUIÇÕES" e "Gerar Tabela RETROATIVO"</p>
-        <p>Necessario verificar as RUBRICAS que incidem somente apartir de JUNHO 2024 <strong class="destaque_vermelho">para REDAs</strong></p>
-        <div id="topTables"></div>
-        <div id="result"></div>
-        <div id="footer">Criado por Marcos Oliveira</div>
-    </div>
+  </div>
+    
+    <!-- INFORMATIVOS -->    
+    <br>
+    <h2>⚠️ ATENÇÃO</h2>
+    <p>Sempre verifique se não há restituições ou retroativos nos contracheques. Basta clicar nos botões "Gerar Tabela RESTITUIÇÕES" e "Gerar Tabela RETROATIVO"</p>
+    <p>Necessario verificar as RUBRICAS que incidem somente apartir de JUNHO 2024 <strong class="destaque_vermelho">para REDAs</strong></p>
+    <div id="topTables"></div> <!-- Adiciona o container onde as tabelas serão exibidas -->
+    <div id="result"></div>
+    <div id="footer">Criado por Marcos Oliveira</div>
 </body>
 </html>
