@@ -161,7 +161,8 @@
         /* --- ALTERAÇÃO PARA COLUNA ÚNICA --- */
         #pdfContainer {
             display: grid;
-            grid-template-columns: 1fr !important;
+            justify-content: center;
+            grid-template-columns: minmax(0, 700px);
             gap: 30px;
         }
 
