@@ -5,11 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Calculadora de Planilhas</title>
     <link rel="icon" href="../imagens/icon.png" type="image/png">
-
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
-    
     <link rel="stylesheet" type="text/css" href="../style.css">
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7166056342958503" crossorigin="anonymous"></script>
 
@@ -23,8 +21,12 @@
             --cor-texto-claro: #555;
             --cor-branco: #ffffff;
             --sombra-padrao: 0 4px 12px rgba(0, 0, 0, 0.08);
+            /* Cores das tabelas */
+            --cor-tabela1: #a6d5f7;
+            --cor-tabela2: #b7e1a1;
+            --cor-tabela3: #f6b26b;
+            --cor-tabela-auto: #e6e6e6;
         }
-
         body {
             font-family: 'Poppins', sans-serif;
             background-color: var(--cor-fundo);
@@ -32,7 +34,6 @@
             margin: 0;
             padding: 20px;
         }
-
         .container {
             max-width: 900px;
             margin: 20px auto;
@@ -40,22 +41,20 @@
             padding: 30px 40px;
             border-radius: 12px;
             box-shadow: var(--sombra-padrao);
+            transition: border-top 0.3s ease;
         }
-
         h1, h2 {
             color: var(--cor-primaria);
             border-bottom: 2px solid var(--cor-borda);
             padding-bottom: 10px;
             margin-bottom: 25px;
         }
-
         label {
             display: block;
             font-weight: 600;
             margin-bottom: 8px;
             color: var(--cor-texto);
         }
-
         textarea, select {
             width: 100%;
             padding: 12px;
@@ -68,26 +67,18 @@
             box-sizing: border-box;
             transition: border-color 0.3s, box-shadow 0.3s;
         }
-
         textarea:focus, select:focus {
             outline: none;
             border-color: var(--cor-primaria);
             box-shadow: 0 0 0 3px rgba(48, 86, 211, 0.15);
         }
-        
-        textarea {
-            font-family: monospace;
-            height: 150px;
-            line-height: 1.5;
-        }
-
+        textarea { font-family: monospace; height: 150px; line-height: 1.5; }
         .actions-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
             gap: 12px;
             margin-top: 15px;
         }
-
         button {
             padding: 12px 20px;
             background: linear-gradient(45deg, var(--cor-primaria), var(--cor-primaria-clara));
@@ -100,12 +91,10 @@
             font-family: 'Poppins', sans-serif;
             font-size: 1em;
         }
-
         button:hover {
             transform: translateY(-2px);
             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
         }
-
         table {
             width: 100%;
             border-collapse: separate;
@@ -113,46 +102,41 @@
             margin-top: 20px;
             border: 1px solid var(--cor-borda);
             border-radius: 8px;
-            overflow: hidden; /* Garante que o border-radius funcione nas células */
+            overflow: hidden;
         }
-        
         th, td {
             padding: 12px 15px;
             text-align: left;
             border-bottom: 1px solid var(--cor-borda);
         }
-
         th {
             background-color: #ecf3ff;
             font-weight: 600;
         }
+        tr:last-child td { border-bottom: none; }
+        tr:nth-child(even) { background-color: #f9fbff; }
 
-        tr:last-child td {
-            border-bottom: none; /* Remove a borda da última linha */
-        }
+        /* --- INÍCIO DAS REGRAS DE COR --- */
+        .container.tabela1 { border-top: 5px solid var(--cor-tabela1); }
+        .container.tabela2 { border-top: 5px solid var(--cor-tabela2); }
+        .container.tabela3 { border-top: 5px solid var(--cor-tabela3); }
+        .container.auto-tabela { border-top: 5px solid var(--cor-tabela-auto); }
 
-        tr:nth-child(even) {
-            background-color: #f9fbff; /* Cor suave para linhas pares */
-        }
+        td.tabela1 { border-left: 5px solid var(--cor-tabela1); }
+        td.tabela2 { border-left: 5px solid var(--cor-tabela2); }
+        td.tabela3 { border-left: 5px solid var(--cor-tabela3); }
+        /* --- FIM DAS REGRAS DE COR --- */
 
-        /* Indicador de tabela sutil na borda superior do container */
-        .container.tabela1 { border-top: 5px solid #a6d5f7; }
-        .container.tabela2 { border-top: 5px solid #b7e1a1; }
-        .container.tabela3 { border-top: 5px solid #f6b26b; }
-        .container.auto-tabela { border-top: 5px solid #e6e6e6; }
-        
         .nao-copiavel {
             user-select: none;
             color: var(--cor-texto-claro);
             font-style: italic;
         }
-
     </style>
-    </head>
+</head>
 <body>
-
     <div class="container" id="main-container">
-        <h1>Calculadora de Planilhas</h1>
+        <h1 id="titulo">Calculadora de Planilhas</h1>
 
         <div class="config-section">
             <label for="tabela">Selecione a Legislação de Referência:</label>
@@ -163,12 +147,10 @@
                 <option value="3" selected>LEI Nº 14.570 (a partir de 06/2023 - ATUAL)</option>
             </select>
         </div>
-
         <div class="input-section">
             <label for="valores">Cole os valores (com ou sem datas):</label>
             <textarea id="valores" placeholder="Exemplo com datas:&#10;06/2023	19482,85&#10;07/2023	18472,69&#10;&#10;Exemplo sem datas:&#10;19482,85&#10;18472,69"></textarea>
         </div>
-
         <div class="actions-grid">
             <button onclick="calcular('titular')">Titular</button>
             <button onclick="calcular('conjuge')">Cônjuge</button>
@@ -186,13 +168,11 @@
                     <th>Valor Calculado</th>
                 </tr>
             </thead>
-            <tbody>
-                </tbody>
+            <tbody></tbody>
         </table>
     </div>
 
     <script>
-        // Tabela 1: LEI Nº 13.450 DE 26 DE OUTUBRO DE 2015 - Finaliza em 12/2021
         const limitesTitular1 = [350, 450, 550, 650, 750, 850, 950, 1050, 1150, 1250, 1350, 1450, 1550, 1650, 1750, 1850, 1950, 2050, 2150, 2250, 2350, 2450, 2550, 2650, 2750, 2850, 2950, 3050, 3150, 3250, 3750, 4250, 4750, 5250, 5750, 6250, 6750, 7250, 7750, 8250, 8750, 9250, 9750, 10250, 10750, 11250, 11750, 12250, 12750, 13250, 13750, 14250, 14750, 15250, 15750, 16250, 16750, 17250, 17750, 18250, 18750, 19250, 19750, 20250, 20750, 21250, 21750, 22250];
         const valoresTitular1 = [26.00, 36.00, 46.00, 50.70, 59.80, 68.90, 78.00, 87.10, 96.20, 105.30, 114.40, 123.50, 132.60, 141.70, 150.80, 159.90, 169.00, 178.10, 187.20, 196.30, 205.40, 214.50, 223.60, 232.70, 241.80, 250.90, 260.00, 269.10, 278.20, 287.30, 296.40, 305.50, 314.60, 323.70, 332.80, 341.90, 351.00, 360.10, 369.20, 378.30, 387.40, 396.50, 405.60, 414.70, 423.80, 432.90, 442.00, 451.10, 460.20, 469.30, 478.40, 487.50, 496.60, 505.70, 514.80, 523.90, 533.00, 542.10, 551.20, 560.30, 569.40, 578.50, 587.60, 596.70, 605.80, 614.90, 624.00, 633.10, 642.20];
         const limitesConjuge1 = [350, 450, 550, 650, 750, 850, 950, 1050, 1150, 1250, 1350, 1450, 1550, 1650, 1750, 1850, 1950, 2050, 2150, 2250, 2350, 2450, 2550, 2650, 2750, 2850, 2950, 3050, 3150, 3250, 3750, 4250, 4750, 5250, 5750, 6250, 6750, 7250, 7750, 8250, 8750, 9250, 9750, 10250, 10750, 11250, 11750, 12250, 12750, 13250, 13750, 14250, 14750, 15250, 15750, 16250, 16750, 17250, 17750, 18250, 18750, 19250, 19750, 20250, 20750, 21250, 21750, 22250];
@@ -217,31 +197,29 @@
         let valoresConjugeAtual = valoresConjuge3;
         let limitesDependenteAtual = limitesDependente3;
         let valoresDependenteAtual = valoresDependente3;
-        let valorAgregadoJovemAtual = 75.91; 
+        let valorAgregadoJovemAtual = 75.91;
 
         function determinarTabelaPelaData(data) {
-            if (!data) return '3'; 
+            if (!data) return '3';
             const [mes, ano] = data.split('/').map(Number);
             const dataComparacao = new Date(ano, mes - 1);
-            const fimTabela1 = new Date(2021, 11); 
-            const inicioTabela2 = new Date(2022, 0); 
-            const fimTabela2 = new Date(2023, 4); 
-            const inicioTabela3 = new Date(2023, 5);
-            if (dataComparacao < inicioTabela2) {
+            const fimTabela1 = new Date(2021, 11, 31); // Corrigido para final de Dezembro
+            const fimTabela2 = new Date(2023, 4, 31); // Corrigido para final de Maio
+            
+            if (dataComparacao <= fimTabela1) {
                 return '1';
-            } else if (dataComparacao >= inicioTabela2 && dataComparacao < inicioTabela3) {
+            } else if (dataComparacao <= fimTabela2) {
                 return '2';
-            } else if (dataComparacao >= inicioTabela3) {
+            } else {
                 return '3';
             }
-            return '3';
         }
 
         function mudarTabela() {
             const tabelaSelecionada = document.getElementById('tabela').value;
-            const container = document.getElementById('main-container'); 
+            const container = document.getElementById('main-container');
             const titulo = document.getElementById('titulo');
-            
+
             container.className = 'container'; 
 
             if (tabelaSelecionada === '1') {
@@ -393,6 +371,10 @@
                 let tabelaUsar = tabelaSelecionada;
                 if (tabelaSelecionada === 'auto' && contemData) {
                     tabelaUsar = determinarTabelaPelaData(data);
+                } else if (tabelaSelecionada !== 'auto') {
+                    tabelaUsar = tabelaSelecionada;
+                } else {
+                    tabelaUsar = '3'; // Padrão para modo auto sem data
                 }
 
                 let resultado = 0;
@@ -432,8 +414,7 @@
                 resultados.push({
                     data: dataExibicao,
                     valor: resultado,
-                    tabela: tabelaUsar === '1' ? 'tabela1' :
-                            tabelaUsar === '2' ? 'tabela2' : 'tabela3'
+                    tabela: `tabela${tabelaUsar}`
                 });
             });
 
@@ -449,16 +430,22 @@
 
             resultados.forEach(resultado => {
                 const row = document.createElement('tr');
+                let cellHTML = '';
+
                 if (contemData) {
-                    row.innerHTML = `
-                        <td class="nao-copiavel">${resultado.data}</td>
-                        <td>${resultado.valor.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
-                    `;
+                    cellHTML = `<td class="nao-copiavel">${resultado.data}</td>
+                                <td>${resultado.valor.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>`;
                 } else {
-                    row.innerHTML = `
-                        <td>${resultado.valor.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
-                    `;
+                    cellHTML = `<td>${resultado.valor.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>`;
                 }
+                
+                row.innerHTML = cellHTML;
+                
+                const primeiraCelula = row.querySelector('td');
+                if (primeiraCelula) {
+                    primeiraCelula.classList.add(resultado.tabela);
+                }
+
                 tbody.appendChild(row);
             });
         }
