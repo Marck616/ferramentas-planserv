@@ -193,14 +193,16 @@
                 <button onclick="abrirMes(12)">12</button>
             </div>
             
+            <h3>Controle de Zoom:</h3>
+            <input type="range" id="zoomSlider" min="200" max="1500" value="750" step="25" />
+            <label for="zoomSlider">Tamanho: <span id="zoomValue">750px</span></label>
+
+            
             <h3>Busca de Rubricas</h3>
             <input type="text" id="search" placeholder="Digite a rubrica">
             <button onclick="search()">Buscar</button>
             <p id="result"></p>
 
-            <h3>Controle de Zoom:</h3>
-            <input type="range" id="zoomSlider" min="200" max="1500" value="750" step="25" />
-            <label for="zoomSlider">Tamanho: <span id="zoomValue">750px</span></label>
         </aside>
 
         <main class="output-panel">
