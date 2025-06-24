@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Módulo de Restituição</title>
+  
   <style>
     body {
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -71,28 +72,41 @@
       padding: 1.2rem;
       transition: all 0.2s ease-in-out;
       border: 1px solid #e0e0e0;
+      text-decoration: none;
     }
 
     .card:hover {
       box-shadow: 0 4px 10px rgba(0,0,0,0.12);
       transform: translateY(-2px);
+      background-color: #0042d4;
+    }
+
+    .card:hover h4,
+    .card:hover p,
+    .card:hover .icon {
+      color: white; 
     }
 
     .card h4 {
       margin: 0;
       font-size: 1rem;
-      color: #1d4ed8;
+      color: #555; 
       display: flex;
       align-items: center;
+    }
+   
+    .card .icon {
+      color: #1d4ed8;
+      margin-right: 0.5rem; 
     }
 
     .card p {
       margin-top: 0.5rem;
       font-size: 0.9rem;
-      color: #555;
+      color: #000000;
     }
   </style>
-</head>
+  </head>
 <body>
   <header>
     <div class="logo">Ⓜ️ Módulo de Restituição</div>
@@ -105,68 +119,43 @@
 
     <div class="section-title">Serviços disponíveis</div>
 
-
-
-
-
-
-
     <div class="grid">
 
+      <a href="baixar_ccheques1.0.html" class="card">
+        <h4><span class="icon">⇩</span> Downloader de Contracheques 1.0</h4>
+        <p>Trabalhe com contracheques em multiplas abas</p>
+      </a>
 
+      <a href="baixar_ccheques2.0.html" class="card">
+        <h4><span class="icon">⇩</span> Downloader de Contracheques 2.0</h4>
+        <p>Trabalhe com contracheques em lotes</p>
+      </a>
 
+      <a href="leitor_ccheques_rhbahia.html" class="card">
+        <h4><span class="icon">◉</span> Leitor de Contracheques RH BAHIA</h4>
+        <p>Analise contracheques do poder executivo</p>
+      </a>
 
+      <a href="leitor_contracheque_tjba.html" class="card">
+        <h4><span class="icon">◉</span> Leitor de Contracheques TJBA</h4>
+        <p>Analise contracheques do Tribunal de Justiça</p>
+      </a>
 
-  <a href="baixar_ccheques1.0.html" class="card">
-    <h4>⇩ Downloader de Contracheques 1.0</h4>
-    <p>Trabalhe com contracheques em multiplas abas</p>
-  </a>
+      <a href="calculadora_mensalidade.html" class="card">
+        <h4><span class="icon">▦</span> Caluladora de Mensalidade</h4>
+        <p>Produza o "devido" de sua "Planilha Devido X Pago"</p>
+      </a>
 
+      <a href="analise.html" class="card">
+        <h4><span class="icon">⌬</span> Analytics</h4>
+        <p>Confira rapidamente a quantidade de descontos nos contracheques</p>
+      </a>
 
-
-  <a href="baixar_ccheques2.0.html" class="card">
-    <h4>⇩ Downloader de Contracheques 2.0</h4>
-    <p>Trabalhe com contracheques em lotes</p>
-  </a>
-
-
-
-    <a href="leitor_ccheques_rhbahia.html" class="card">
-    <h4>◉ Leitor de Contracheques RH BAHIA</h4>
-    <p>Analise contracheques do poder executivo</p>
-  </a>
-
-
-
-    <a href="leitor_contracheque_tjba.html" class="card">
-    <h4>◉ Leitor de Contracheques TJBA</h4>
-    <p>Analise contracheques do Tribunal de Justiça</p>
-  </a>
-
-
-
-    <a href="calculadora_mensalidade.html" class="card">
-    <h4>▦ Caluladora de Mensalidade</h4>
-    <p>Produza o "devido" de sua "Planilha Devido X Pago"</p>
-  </a>
-
-
-
-    <a href="analise.html" class="card">
-    <h4>⌬ Analytics</h4>
-    <p>Confira rapidamente a quantidade de descontos nos contracheques</p>
-  </a>
-
-
-
-    <a href="" class="card">
-    <h4>Área de Testes 1</h4>
-    <p>Baixe e trabalhe com contracheques</p>
-  </a>
-
-
+      <a href="" class="card">
+        <h4><span class="icon"></span>Área de Testes 1</h4>
+        <p>Baixe e trabalhe com contracheques</p>
+      </a>
       </div>
-    </div>
   </div>
 </body>
 </html>
