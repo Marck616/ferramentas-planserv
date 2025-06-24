@@ -43,7 +43,7 @@
         }
 
         .config-panel {
-            width: 350px;
+            width: 300px;
             background-color: var(--cor-branco);
             padding: 25px;
             box-shadow: 5px 0 15px rgba(0,0,0,0.05);
@@ -158,11 +158,10 @@
         ol { padding-left: 20px; font-size: 0.9em; }
         li { margin-bottom: 8px; }
         
-        /* --- ALTERAÇÃO PARA COLUNA ÚNICA --- */
         #pdfContainer {
             display: grid;
             justify-content: center;
-            grid-template-columns: minmax(0, 700px);
+            grid-template-columns: minmax(0, 700px); 
             gap: 30px;
         }
 
@@ -173,6 +172,7 @@
             background-color: var(--cor-branco);
             box-shadow: var(--sombra-padrao);
             transition: all 0.2s ease-in-out;
+            width: 100%;
         }
         
         .pdf-item:hover, .pdf-item.interacted {
@@ -265,7 +265,7 @@
                 <button onclick="search()"><i class="fa-solid fa-magnifying-glass"></i> Buscar</button>
                 <p id="result" style="font-size: 0.9em; word-wrap: break-word;"></p>
                 <br>
-                <label for="zoomSlider">Controle de Zoom: <span id="zoomValue">400px</span></label>
+                <label for="zoomSlider">Controle de Zoom: <span id="zoomValue">750px</span></label>
                 <input type="range" id="zoomSlider" min="200" max="1500" value="750" step="25">
             </div>
         </aside>
@@ -274,67 +274,44 @@
                 <h2>Contracheques Gerados</h2>
             </div>
             <div class="pdf-container" id="pdfContainer">
-                </div>
+            </div>
             <footer>
                 <p>Criado por Marcos Oliveira</p>
             </footer>
         </main>
     </div>
-
-     <script>
-
+    
+    <script>
+        // --- VIGIA 1: ORDENADOR DE CONTRACHEQUES ---
         function ordenarContracheques() {
-          
-            if (observer) {
-                observer.disconnect();
-            }
-
+            if (pdfObserver) pdfObserver.disconnect();
             const container = document.getElementById('pdfContainer');
             if (!container) return;
-
             const contracheques = Array.from(container.querySelectorAll('.pdf-item'));
-
             contracheques.sort((a, b) => {
                 const tituloAEl = a.querySelector('.pdf-header-title');
                 const tituloBEl = b.querySelector('.pdf-header-title');
-
                 if (!tituloAEl || !tituloBEl) return 0;
-                
                 const tituloA = tituloAEl.textContent;
                 const tituloB = tituloBEl.textContent;
-
                 const dataStrA = tituloA.includes(' - ') ? tituloA.split(' - ')[1] : null;
                 const dataStrB = tituloB.includes(' - ') ? tituloB.split(' - ')[1] : null;
-
                 if (!dataStrA || !dataStrB) return 0;
-
                 const [mesA, anoA] = dataStrA.split('/');
                 const [mesB, anoB] = dataStrB.split('/');
-                
                 if (!mesA || !anoA || !mesB || !anoB) return 0;
-
                 const dataA = new Date(anoA, mesA - 1);
                 const dataB = new Date(anoB, mesB - 1);
-
                 return dataA - dataB;
             });
-
-     
-            container.innerHTML = '';
             contracheques.forEach(cc => container.appendChild(cc));
-
-           
-            if (observer) {
-                observer.observe(document.getElementById('pdfContainer'), { childList: true });
-            }
+            if (pdfObserver) pdfObserver.observe(document.getElementById('pdfContainer'), { childList: true });
         }
 
-              let observer; 
+        let pdfObserver; 
         const pdfContainerNode = document.getElementById('pdfContainer');
-
         if (pdfContainerNode) {
-          
-            observer = new MutationObserver((mutationsList) => {
+            pdfObserver = new MutationObserver((mutationsList) => {
                 for(const mutation of mutationsList) {
                     if (mutation.type === 'childList' && mutation.addedNodes.length > 0) {
                         ordenarContracheques();
@@ -342,10 +319,55 @@
                     }
                 }
             });
-
-           
-            observer.observe(pdfContainerNode, { childList: true });
+            pdfObserver.observe(pdfContainerNode, { childList: true });
         }
+
+        // --- INÍCIO DO NOVO VIGIA 2: ORDENADOR DA BUSCA DE RUBRICAS ---
+        function ordenarResultadosDeBusca() {
+            if(searchObserver) searchObserver.disconnect();
+            const resultNode = document.getElementById('result');
+            if (!resultNode || !resultNode.innerHTML.includes('<br>')) return;
+
+            // Pega as linhas de resultado, filtra as vazias
+            let linhas = resultNode.innerHTML.split('<br>').filter(line => line.trim() !== '');
+            
+            // Regex para extrair a data MM/YYYY de forma segura
+            const regexData = /(\d{2})\/(\d{4})/;
+
+            linhas.sort((a, b) => {
+                const matchA = a.match(regexData);
+                const matchB = b.match(regexData);
+
+                if (!matchA || !matchB) return 0; // Se não encontrar data, não ordena
+
+                const dataA = new Date(matchA[2], matchA[1] - 1); // ano, mes
+                const dataB = new Date(matchB[2], matchB[1] - 1); // ano, mes
+                
+                return dataA - dataB;
+            });
+            
+            // Remonta o HTML e atualiza na tela
+            resultNode.innerHTML = linhas.join('<br>');
+
+            if(searchObserver) searchObserver.observe(resultNode, { childList: true, characterData: true, subtree: true });
+        }
+        
+        let searchObserver;
+        const searchResultNode = document.getElementById('result');
+        if (searchResultNode) {
+            searchObserver = new MutationObserver((mutationsList) => {
+                for(const mutation of mutationsList) {
+                    // Observa quando o conteúdo do parágrafo é alterado
+                    if (mutation.type === 'childList' || mutation.type === 'characterData') {
+                        ordenarResultadosDeBusca();
+                        break;
+                    }
+                }
+            });
+            // Observa o nó e seus descendentes para qualquer mudança
+            searchObserver.observe(searchResultNode, { childList: true, characterData: true, subtree: true });
+        }
+        // --- FIM DO NOVO VIGIA ---
     </script>
-    </body>
+</body>
 </html>
