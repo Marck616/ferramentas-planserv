@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta name="google-adsense-account" content="ca-pub-7166056342958503">
+    <link rel="stylesheet" type="text/css" href="../style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Filtro de Rubricas e Isolamento de Valores</title>
+    <link rel="icon" href="../imagens/icon.png" type="image/png">
+    <script src="../mia.js"></script>
+    <script src="javascript/leitor_ccheques_rhbahia.js" defer></script>
+    <script src="../script.js" defer></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+            margin: 0 auto; /* Centraliza o conteúdo */
+            padding: 20px;
+            max-width: 1000px; /* Define uma largura máxima */
+            line-height: 1.7;
+            color: #1a1a1a;
+            background: #f8f9fb;
+        }
+        .container {
+            width: 100%;
+        }
+        textarea {
+            width: 100%;
+            box-sizing: border-box; /* Garante que padding não afete a largura total */
+            height: 150px;
+            margin-bottom: 15px;
+            padding: 12px;
+            border: 1px solid #c3d4f7;
+            border-radius: 8px;
+            font-family: monospace;
+            background-color: #f9fbfe;
+            transition: border-color 0.3s;
+        }
+        textarea:focus {
+            border-color: #3056D3;
+            outline: none;
+        }
+        button {
+            padding: 10px 18px;
+            background: linear-gradient(45deg, #3056D3, #637DF1);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            transition: background 0.3s, transform 0.2s;
+            font-weight: 600;
+        }
+        button:hover {
+            background: linear-gradient(45deg, #637DF1, #3056D3);
+            transform: scale(1.03);
+        }
+        .button-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+            margin-top: 10px; /* Adiciona um espaço depois do título */
+        }
+
+        /* --- NOVO ESTILO PARA ORGANIZAÇÃO VISUAL --- */
+        .section-header {
+            margin-top: 30px; /* Espaçamento entre as seções de botões */
+            margin-bottom: 15px;
+            color: #1e3a8a;
+            border-bottom: 2px solid #637DF1;
+            padding-bottom: 8px;
+            font-size: 1.2em;
+        }
+
+        /* Classes para botões especiais, para remover o style="..." do HTML */
+        .button-danger {
+            background: linear-gradient(45deg, #e74c3c, #c0392b);
+        }
+        .button-danger:hover {
+            background: linear-gradient(45deg, #c0392b, #e74c3c);
+        }
+        .button-special {
+            background: white;
+            color: #c0392b;
+            border: 1px solid #c0392b;
+            font-weight: bold;
+        }
+        .button-special:hover {
+            background: #fff5f5;
+        }
+        /* --- FIM DOS NOVOS ESTILOS --- */
+
+        /* Estilos restantes da sua página */
+        table { width: 100%; margin: 20px 0; border-collapse: collapse; background-color: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        th, td { border: 1px solid #e0e6f1; padding: 10px; text-align: left; }
+        th { background-color: #ecf3ff; color: #1a1a1a; }
+        #result { margin-top: 20px; white-space: pre-wrap; }
+        #footer { text-align: right; margin-top: 20px; font-size: 0.9em; color: #555; }
+
+    </style>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7166056342958503"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="container">
+        <h1> <img src="../imagens/rh_bahia.png" width="50" height="35"> Filtro de Rubricas e Isolamento de Valores</h1>
+        <textarea id="inputText" placeholder="Insira a lista bruta aqui..."></textarea>
+
+        <h3 class="section-header">Ações Principais</h3>
+        <button onclick="buscarRubricas()">Buscar</button>
+        <button onclick="gerarTabelaGeral()" class="button-danger"><strong>Gerar Tabela GERAL</strong></button>
+
+        <h3 class="section-header">Tabelas de Mensalidades Planserv</h3>
+        <div class="button-grid">
+            <button onclick="buscarRubricas()">Tabela de Proventos por Data</button>
+            <button onclick="gerarTabelaMensalidades7033()">Tabela TITULAR</button>
+            <button onclick="gerarTabelaMensalidades7035()">Tabela CÔNJUGE</button>
+            <button onclick="gerarTabelaMensalidades7038()">Tabela AGREGADO JOVEM</button>
+            <button onclick="gerarTabelaMensalidades7039()">Tabela AGREGADO MAIOR</button>
+            <button onclick="gerarTabelaMensalidades7034()">Tabela DEPENDENTE</button>
+            <button onclick="gerarTabelaMensalidades7037()">Tabela ACOMODAÇÃO</button>
+            <button onclick="gerarTabelaMensalidades7040()">Tabela CO-PARTICIPÇÃO</button>
+            <button onclick="gerarTabelaMensalidades7088()">Tabela PARC. RISCO TITULAR</button>
+            <button onclick="gerarTabelaMensalidades7090()">Tabela PARC. RISCO CÔNJUGE</button>
+            <button onclick="gerarTabelaMensalidades7089()">Tabela PARC. RISCO DEPENDENTE</button>
+            <button onclick="gerarTabelaMensalidades7091()">Tabela PARC. RISCO AGREGADO</button>
+        </div>
+        
+        <h3 class="section-header">Tabelas de Verificação</h3>
+        <button onclick="gerarTabelaMensalidades7049()" class="button-special"><strong>Tabela RETROATIVO</strong></button>
+        <button onclick="gerarTabelaMensalidades7044()" class="button-special"><strong>Tabela RESTITUIÇÕES</strong></button>
+
+        <h3 class="section-header">Análise de Dados</h3>
+        <button onclick="analisarMultiplasCobrancas()" class="button-danger">Analisar Descontos Planserv</button>
+        <button onclick="gerarTabelaAnaliseAprofundada()">Tabela de Análise Aprofundada</button>
+        
+        <br><br>
+        <div class="menu-container">
+            </div>
+        
+        <h2>⚠️ ATENÇÃO</h2>
+        <p>Sempre verifique se não há restituições ou retroativos nos contracheques...</p>
+        <div id="topTables"></div>
+        <div id="result"></div>
+        <div id="footer">Criado por Marcos Oliveira</div>
+    </div>
+</body>
+</html>
