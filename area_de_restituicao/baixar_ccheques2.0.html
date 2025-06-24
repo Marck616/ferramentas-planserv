@@ -211,7 +211,6 @@
             color: var(--cor-texto-claro);
             box-sizing: border-box;
         }
-
     </style>
 </head>
 <body>
@@ -281,106 +280,5 @@
         </main>
     </div>
     
-    Entendido! Excelente descrição do problema. Você está certíssimo, essa "dança" do scroll é muito irritante e passa uma sensação de instabilidade e de "bug", mesmo que o resultado final esteja correto.
-
-A causa é exatamente o que você percebeu: nossa função de ordenar está sendo chamada várias vezes, uma para cada contracheque que carrega. O navegador se perde tentando acompanhar essa reorganização constante e acaba rolando a página para baixo.
-
-Vamos resolver isso com uma abordagem mais inteligente e definitiva.
-
-O Plano de Ação
-Parar a Ordenação Repetitiva (Debounce): Em vez de ordenar a cada contracheque adicionado, vamos instruir o script a esperar um pequeno momento de "silêncio" (ex: meio segundo sem que novos contracheques cheguem). Apenas quando tiver certeza de que todos carregaram, ele fará a ordenação uma única vez. A técnica para isso se chama Debounce.
-Controlar o Scroll: Após a ordenação final ser executada, vamos dar uma ordem explícita para que o navegador role a tela suavemente para o topo da lista de resultados, parando no contracheque mais antigo (01/2019, por exemplo).
-Isso resultará em uma experiência muito mais suave: os contracheques vão carregar, a lista será ordenada uma única vez no final, e a tela irá para a posição correta que você deseja.
-
-A Solução: Ajustando o Script de Ordenação
-Vamos substituir todo o bloco <script> que adicionamos no final do seu arquivo por esta nova versão, mais inteligente. Ela já contém a lógica de Debounce e o controle de scroll.
-
-Onde alterar: Localize o bloco <script> no final do seu arquivo <body> e substitua-o inteiramente pelo código abaixo.
-
-JavaScript
-
-    <script>
-
-        let debounceTimer; 
-
-        function ordenarEscrollar() {
-            if (pdfObserver) pdfObserver.disconnect();
-
-            const container = document.getElementById('pdfContainer');
-            if (!container) return;
-
-            const contracheques = Array.from(container.querySelectorAll('.pdf-item'));
-
-            contracheques.sort((a, b) => {
-                const tituloAEl = a.querySelector('.pdf-header-title');
-                const tituloBEl = b.querySelector('.pdf-header-title');
-                if (!tituloAEl || !tituloBEl) return 0;
-                const tituloA = tituloAEl.textContent;
-                const tituloB = tituloBEl.textContent;
-                const dataStrA = tituloA.includes(' - ') ? tituloA.split(' - ')[1] : null;
-                const dataStrB = tituloB.includes(' - ') ? tituloB.split(' - ')[1] : null;
-                if (!dataStrA || !dataStrB) return 0;
-                const [mesA, anoA] = dataStrA.split('/');
-                const [mesB, anoB] = dataStrB.split('/');
-                if (!mesA || !anoA || !mesB || !anoB) return 0;
-                const dataA = new Date(anoA, mesA - 1);
-                const dataB = new Date(anoB, mesB - 1);
-                return dataA - dataB;
-            });
-
-            contracheques.forEach(cc => container.appendChild(cc));
-            
-            container.scrollIntoView({ behavior: 'smooth', block: 'start' });
-
-            if (pdfObserver) pdfObserver.observe(pdfContainerNode, { childList: true });
-        }
-
-        let pdfObserver; 
-        const pdfContainerNode = document.getElementById('pdfContainer');
-        if (pdfContainerNode) {
-            pdfObserver = new MutationObserver(() => {
-                clearTimeout(debounceTimer); 
-              
-                debounceTimer = setTimeout(ordenarEscrollar, 500); 
-            });
-            pdfObserver.observe(pdfContainerNode, { childList: true });
-        }
-
-     
-        function ordenarResultadosDeBusca() {
-            if(searchObserver) searchObserver.disconnect();
-            const resultNode = document.getElementById('result');
-            if (!resultNode || !resultNode.innerHTML.includes('<br>')) {
-                if(searchObserver) searchObserver.observe(resultNode, { childList: true, characterData: true, subtree: true });
-                return;
-            };
-            let linhas = resultNode.innerHTML.split('<br>').filter(line => line.trim() !== '');
-            const regexData = /(\d{2})\/(\d{4})/;
-            linhas.sort((a, b) => {
-                const matchA = a.match(regexData);
-                const matchB = b.match(regexData);
-                if (!matchA || !matchB) return 0;
-                const dataA = new Date(matchA[2], matchA[1] - 1);
-                const dataB = new Date(matchB[2], matchB[1] - 1);
-                return dataA - dataB;
-            });
-            resultNode.innerHTML = linhas.join('<br>');
-            if(searchObserver) searchObserver.observe(resultNode, { childList: true, characterData: true, subtree: true });
-        }
-        
-        let searchObserver;
-        const searchResultNode = document.getElementById('result');
-        if (searchResultNode) {
-            searchObserver = new MutationObserver((mutationsList) => {
-                for(const mutation of mutationsList) {
-                    if (mutation.type === 'childList' || mutation.type === 'characterData') {
-                        ordenarResultadosDeBusca();
-                        break;
-                    }
-                }
-            });
-            searchObserver.observe(searchResultNode, { childList: true, characterData: true, subtree: true });
-        }
-    </script>
-</body>
+    </body>
 </html>
