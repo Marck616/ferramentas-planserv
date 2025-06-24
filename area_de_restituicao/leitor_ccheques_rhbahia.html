@@ -119,45 +119,41 @@
      crossorigin="anonymous"></script>
 </head>
 <body>
-    <div class="container">
-        <h1> <img src="../imagens/rh_bahia.png" width="50" height="35"> Filtro de Rubricas e Isolamento de Valores</h1>
-        <textarea id="inputText" placeholder="Insira a lista bruta aqui..."></textarea>
+ <div class="button-group">
+    <h3>Ações Principais</h3>
+    <button onclick="buscarRubricas()">Buscar Dados do Texto</button>
+    <button onclick="buscarRubricas(); gerarTabelaGeral()" class="button-danger">Gerar Tabela GERAL</button>
+</div>
 
-        <div class="button-group">
-            <h3>Ações Principais</h3>
-            <button onclick="buscarRubricas()">Buscar Dados do Texto</button>
-            <button onclick="gerarTabelaGeral()" class="button-danger">Gerar Tabela GERAL</button>
-        </div>
+<div class="button-group">
+    <h3>Tabelas de Mensalidades Planserv</h3>
+    <div class="button-grid">
+        <button onclick="buscarRubricas()">Proventos por Data</button>
+        <button onclick="buscarRubricas(); gerarTabelaMensalidades7033()">TITULAR</button>
+        <button onclick="buscarRubricas(); gerarTabelaMensalidades7035()">CÔNJUGE</button>
+        <button onclick="buscarRubricas(); gerarTabelaMensalidades7038()">AGREGADO JOVEM</button>
+        <button onclick="buscarRubricas(); gerarTabelaMensalidades7039()">AGREGADO MAIOR</button>
+        <button onclick="buscarRubricas(); gerarTabelaMensalidades7034()">DEPENDENTE</button>
+        <button onclick="buscarRubricas(); gerarTabelaMensalidades7037()">ACOMODAÇÃO</button>
+        <button onclick="buscarRubricas(); gerarTabelaMensalidades7040()">CO-PARTICIPÇÃO</button>
+        <button onclick="buscarRubricas(); gerarTabelaMensalidades7088()">PARC. RISCO TITULAR</button>
+        <button onclick="buscarRubricas(); gerarTabelaMensalidades7090()">PARC. RISCO CÔNJUGE</button>
+        <button onclick="buscarRubricas(); gerarTabelaMensalidades7089()">PARC. RISCO DEPENDENTE</button>
+        <button onclick="buscarRubricas(); gerarTabelaMensalidades7091()">PARC. RISCO AGREGADO</button>
+    </div>
+</div>
 
-        <div class="button-group">
-            <h3>Tabelas de Mensalidades Planserv</h3>
-            <div class="button-grid">
-                <button onclick="buscarRubricas()">Proventos por Data</button>
-                <button onclick="gerarTabelaMensalidades7033()">TITULAR</button>
-                <button onclick="gerarTabelaMensalidades7035()">CÔNJUGE</button>
-                <button onclick="gerarTabelaMensalidades7038()">AGREGADO JOVEM</button>
-                <button onclick="gerarTabelaMensalidades7039()">AGREGADO MAIOR</button>
-                <button onclick="gerarTabelaMensalidades7034()">DEPENDENTE</button>
-                <button onclick="gerarTabelaMensalidades7037()">ACOMODAÇÃO</button>
-                <button onclick="gerarTabelaMensalidades7040()">CO-PARTICIPÇÃO</button>
-                <button onclick="gerarTabelaMensalidades7088()">PARC. RISCO TITULAR</button>
-                <button onclick="gerarTabelaMensalidades7090()">PARC. RISCO CÔNJUGE</button>
-                <button onclick="gerarTabelaMensalidades7089()">PARC. RISCO DEPENDENTE</button>
-                <button onclick="gerarTabelaMensalidades7091()">PARC. RISCO AGREGADO</button>
-            </div>
-        </div>
+<div class="button-group">
+    <h3>Tabelas de Verificação</h3>
+    <button onclick="buscarRubricas(); gerarTabelaMensalidades7049()" class="button-special">Tabela RETROATIVO</button>
+    <button onclick="buscarRubricas(); gerarTabelaMensalidades7044()" class="button-special">Tabela RESTITUIÇÕES</button>
+</div>
 
-        <div class="button-group">
-            <h3>Tabelas de Verificação</h3>
-            <button onclick="gerarTabelaMensalidades7049()" class="button-special">Tabela RETROATIVO</button>
-            <button onclick="gerarTabelaMensalidades7044()" class="button-special">Tabela RESTITUIÇÕES</button>
-        </div>
-
-        <div class="button-group">
-            <h3>Análise de Dados</h3>
-            <button onclick="analisarMultiplasCobrancas()" class="button-danger">Analisar Descontos Planserv</button>
-            <button onclick="gerarTabelaAnaliseAprofundada()">Tabela de Análise Aprofundada</button>
-        </div>
+<div class="button-group">
+    <h3>Análise de Dados</h3>
+    <button onclick="buscarRubricas(); analisarMultiplasCobrancas()" class="button-danger">Analisar Descontos Planserv</button>
+    <button onclick="buscarRubricas(); gerarTabelaAnaliseAprofundada()">Tabela de Análise Aprofundada</button>
+</div>
         <div class="menu-container">
             <button class="menu-toggle">☰ Material de Apoio</button>
             <ul class="menu-list hidden">
