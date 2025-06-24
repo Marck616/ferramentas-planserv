@@ -1,234 +1,233 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta name="google-adsense-account" content="ca-pub-7166056342958503">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" type="text/css" href="../style.css">
-    <link rel="icon" href="../imagens/icon.png" type="image/png">
     <title>Calculadora de Planilhas</title>
+    <link rel="icon" href="../imagens/icon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="../style.css">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7166056342958503" crossorigin="anonymous"></script>
+
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 20px;
-            transition: background-color 0.3s ease;
-            color: black;
+        :root {
+            --cor-primaria: #3056D3;
+            --cor-primaria-clara: #637DF1;
+            --cor-fundo: #f8f9fb;
+            --cor-borda: #dfe6f0;
+            --cor-texto: #333;
+            --cor-texto-claro: #555;
+            --cor-branco: #ffffff;
+            --sombra-padrao: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --cor-tabela1: #a6d5f7;
+            --cor-tabela2: #b7e1a1;
+            --cor-tabela3: #f6b26b;
+            --cor-tabela-auto: #e6e6e6;
         }
-        textarea {
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            background-color: var(--cor-branco);
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: var(--sombra-padrao);
+            transition: border-top 0.3s ease;
+        }
+        h1, h2 {
+            color: var(--cor-primaria);
+            border-bottom: 2px solid var(--cor-borda);
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+        }
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--cor-texto);
+        }
+        textarea, select {
             width: 100%;
-            height: 100px;
-            margin-bottom: 20px;
+            padding: 12px;
+            margin-bottom: 25px;
+            border: 1px solid var(--cor-borda);
+            border-radius: 8px;
+            background-color: #fcfdff;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1em;
+            box-sizing: border-box;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--cor-primaria);
+            box-shadow: 0 0 0 3px rgba(48, 86, 211, 0.15);
+        }
+        textarea { font-family: monospace; height: 150px; line-height: 1.5; }
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            margin-top: 15px;
+        }
+        button {
+            padding: 12px 20px;
+            background: linear-gradient(45deg, var(--cor-primaria), var(--cor-primaria-clara));
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1em;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
         }
         table {
             width: 100%;
-            border-collapse: collapse;
+            border-collapse: separate;
+            border-spacing: 0;
             margin-top: 20px;
-        }
-        table, th, td {
-            border: 1px solid #ccc;
+            border: 1px solid var(--cor-borda);
+            border-radius: 8px;
+            overflow: hidden;
         }
         th, td {
-            padding: 10px;
+            padding: 12px 15px;
             text-align: left;
+            border-bottom: 1px solid var(--cor-borda);
         }
         th {
-            background-color: #f2f2f2;
+            background-color: #ecf3ff;
+            font-weight: 600;
         }
-        button {
-            margin-right: 10px;
-            margin-bottom: 10px;
-        }
+        tr:last-child td { border-bottom: none; }
+        tr:nth-child(even) { background-color: #f9fbff; }
+        .container.tabela1 { border-top: 5px solid var(--cor-tabela1); }
+        .container.tabela2 { border-top: 5px solid var(--cor-tabela2); }
+        .container.tabela3 { border-top: 5px solid var(--cor-tabela3); }
+        .container.auto-tabela { border-top: 5px solid var(--cor-tabela-auto); }
+        td.tabela1 { border-left: 5px solid var(--cor-tabela1); }
+        td.tabela2 { border-left: 5px solid var(--cor-tabela2); }
+        td.tabela3 { border-left: 5px solid var(--cor-tabela3); }
         .nao-copiavel {
             user-select: none;
-            pointer-events: none;
-            color: #999;
-        }
-        /* Classe para aplicar um fundo azul claro (usada na Tabela 1) */
-        .tabela1 {
-            background: #a6d5f7 !important; /* Azul claro */
-            background-size: auto !important; /* Remove o tamanho do gradiente */
-            animation: none !important; /* Remove a animação */
-        }
-
-        /* Classe para aplicar um fundo verde claro (usada na Tabela 2) */
-        .tabela2 {
-            background: #b7e1a1 !important; /* Verde claro */
-            background-size: auto !important; /* Remove o tamanho do gradiente */
-            animation: none !important; /* Remove a animação */
-        }
-
-        /* Classe para aplicar um fundo laranja claro (usada na Tabela 3) */
-        .tabela3 {
-            background: #f6b26b !important; /* Laranja claro */
-            background-size: auto !important; /* Remove o tamanho do gradiente */
-            animation: none !important; /* Remove a animação */
-        }
-        
-        .auto-tabela {
-            background: #e6e6e6 !important;
+            color: var(--cor-texto-claro);
+            font-style: italic;
         }
     </style>
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7166056342958503"
-     crossorigin="anonymous"></script>
 </head>
-<body id="body">
-    <h1 id="titulo">Calculadora de Planilhas</h1>
-    <label for="tabela">Selecione a tabela:</label>
-    <select id="tabela" onchange="mudarTabela()">
-        <option value="auto">Automático (baseado na data) (Somente RH BAHIA)</option>
-        <option value="1">LEI Nº 13.450 DE 26 DE OUTUBRO DE 2015 - Finaliza em 12/2021</option>
-        <option value="2">LEI Nº 14.405 DE 22 DE DEZEMBRO DE 2021 - Tabela de 01/2022 a 05/2023</option>
-        <option value="3" selected>LEI Nº 14.570 DE 23 DE MAIO DE 2023 - Tabela de 06/2023 - ATUAL</option>
-    </select>
-
-    <label for="valores">Cole os valores (com ou sem datas):</label>
-    <textarea id="valores" placeholder="Exemplo com datas:
-06/2023	19482,85
-07/2023	18472,69
-08/2023	20833,63
-
-Exemplo sem datas:
-19482,85
-18472,69
-20833,63"></textarea>
-
-    <button onclick="calcular('titular')">Calcular Titular</button>
-    <button onclick="calcular('conjuge')">Calcular Cônjuge</button>
-    <button onclick="calcular('dependente')">Calcular Dependente</button>
-    <button onclick="calcular('agregado-jovem')">Calcular Agregado Jovem</button>
-    <button onclick="calcular('plano-especial')">Calcular Plano Especial</button>
-    <button onclick="calcular('patronal')">Calcular Patronal</button>
-
-    <h2>Resultados</h2>
-    <table id="resultados">
-        <thead>
-            <tr>
-                <th>Data</th>
-                <th>Valor</th>
-            </tr>
-        </thead>
-        <tbody>
-            <!-- Resultados serão exibidos aqui -->
-        </tbody>
-    </table>
+<body>
+    <div class="container" id="main-container">
+        <h1 id="titulo">Calculadora de Planilhas</h1>
+        <div class="config-section">
+            <label for="tabela">Selecione a Legislação de Referência:</label>
+            <select id="tabela" onchange="mudarTabela()">
+                <option value="auto">Automático (baseado na data) (Somente RH BAHIA)</option>
+                <option value="1">LEI Nº 13.450 (até 12/2021)</option>
+                <option value="2">LEI Nº 14.405 (de 01/2022 a 05/2023)</option>
+                <option value="3" selected>LEI Nº 14.570 (a partir de 06/2023 - ATUAL)</option>
+            </select>
+        </div>
+        <div class="input-section">
+            <label for="valores">Cole os valores (com ou sem datas):</label>
+            <textarea id="valores" placeholder="Exemplo com datas:&#10;06/2023	19482,85&#10;07/2023	18472,69&#10;&#10;Exemplo sem datas:&#10;19482,85&#10;18472,69"></textarea>
+        </div>
+        <div class="actions-grid">
+            <button onclick="calcular('titular')">Titular</button>
+            <button onclick="calcular('conjuge')">Cônjuge</button>
+            <button onclick="calcular('dependente')">Dependente</button>
+            <button onclick="calcular('agregado-jovem')">Agregado Jovem</button>
+            <button onclick="calcular('plano-especial')">Plano Especial</button>
+            <button onclick="calcular('patronal')">Patronal</button>
+        </div>
+        <h2>Resultados</h2>
+        <table id="resultados">
+            <thead>
+                <tr>
+                    <th>Data</th>
+                    <th>Valor Calculado</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
 
     <script>
-        // Tabela 1: LEI Nº 13.450 DE 26 DE OUTUBRO DE 2015 - Finaliza em 12/2021
-        const limitesTitular1 = [350, 450, 550, 650, 750, 850, 950, 1050, 1150, 1250, 1350, 1450, 1550, 1650, 1750, 1850, 1950, 2050, 2150, 2250, 2350, 2450, 2550, 2650, 2750, 2850, 2950, 3050, 3150, 3250, 3750, 4250, 4750, 5250, 5750, 6250, 6750, 7250, 7750, 8250, 8750, 9250, 9750, 10250, 10750, 11250, 11750, 12250, 12750, 13250, 13750, 14250, 14750, 15250, 15750, 16250, 16750, 17250, 17750, 18250, 18750, 19250, 19750, 20250, 20750, 21250, 21750, 22250];
-        const valoresTitular1 = [26.00, 36.00, 46.00, 50.70, 59.80, 68.90, 78.00, 87.10, 96.20, 105.30, 114.40, 123.50, 132.60, 141.70, 150.80, 159.90, 169.00, 178.10, 187.20, 196.30, 205.40, 214.50, 223.60, 232.70, 241.80, 250.90, 260.00, 269.10, 278.20, 287.30, 296.40, 305.50, 314.60, 323.70, 332.80, 341.90, 351.00, 360.10, 369.20, 378.30, 387.40, 396.50, 405.60, 414.70, 423.80, 432.90, 442.00, 451.10, 460.20, 469.30, 478.40, 487.50, 496.60, 505.70, 514.80, 523.90, 533.00, 542.10, 551.20, 560.30, 569.40, 578.50, 587.60, 596.70, 605.80, 614.90, 624.00, 633.10, 642.20];
-
-        //Conjuge incluida 1
-        const limitesConjuge1 = [350, 450, 550, 650, 750, 850, 950, 1050, 1150, 1250, 1350, 1450, 1550, 1650, 1750, 1850, 1950, 2050, 2150, 2250, 2350, 2450, 2550, 2650, 2750, 2850, 2950, 3050, 3150, 3250, 3750, 4250, 4750, 5250, 5750, 6250, 6750, 7250, 7750, 8250, 8750, 9250, 9750, 10250, 10750, 11250, 11750, 12250, 12750, 13250, 13750, 14250, 14750, 15250, 15750, 16250, 16750, 17250, 17750, 18250, 18750, 19250, 19750, 20250, 20750, 21250, 21750, 22250];
-        const valoresConjuge1 = [13.00, 18.00, 23.00, 25.35, 29.90, 34.45, 39.00, 43.55, 48.10, 52.65, 57.20, 61.75, 66.30, 70.85, 75.40, 79.95, 84.50, 89.05, 93.60, 98.15, 102.70, 107.25, 111.80, 116.35, 120.90, 125.45, 130.00, 134.55, 139.10, 143.65, 148.20, 152.75, 157.30, 161.85, 166.40, 170.95, 175.50, 180.05, 184.60, 189.15, 193.70, 198.25, 202.80, 207.35, 211.90, 216.45, 221.00, 225.55, 230.10, 234.65, 239.20, 243.75, 248.30, 252.85, 257.40, 261.95, 266.50, 271.05, 275.60, 280.15, 284.70, 289.25, 293.80, 298.35, 302.90, 307.45, 312.00, 316.55, 321.10];
+        const limitesTitular1=[350,450,550,650,750,850,950,1050,1150,1250,1350,1450,1550,1650,1750,1850,1950,2050,2150,2250,2350,2450,2550,2650,2750,2850,2950,3050,3150,3250,3750,4250,4750,5250,5750,6250,6750,7250,7750,8250,8750,9250,9750,10250,10750,11250,11750,12250,12750,13250,13750,14250,14750,15250,15750,16250,16750,17250,17750,18250,18750,19250,19750,20250,20750,21250,21750,22250];
+        const valoresTitular1=[26,36,46,50.7,59.8,68.9,78,87.1,96.2,105.3,114.4,123.5,132.6,141.7,150.8,159.9,169,178.1,187.2,196.3,205.4,214.5,223.6,232.7,241.8,250.9,260,269.1,278.2,287.3,296.4,305.5,314.6,323.7,332.8,341.9,351,360.1,369.2,378.3,387.4,396.5,405.6,414.7,423.8,432.9,442,451.1,460.2,469.3,478.4,487.5,496.6,505.7,514.8,523.9,533,542.1,551.2,560.3,569.4,578.5,587.6,596.7,605.8,614.9,624,633.1,642.2];
+        const limitesConjuge1=[350,450,550,650,750,850,950,1050,1150,1250,1350,1450,1550,1650,1750,1850,1950,2050,2150,2250,2350,2450,2550,2650,2750,2850,2950,3050,3150,3250,3750,4250,4750,5250,5750,6250,6750,7250,7750,8250,8750,9250,9750,10250,10750,11250,11750,12250,12750,13250,13750,14250,14750,15250,15750,16250,16750,17250,17750,18250,18750,19250,19750,20250,20750,21250,21750,22250];
+        const valoresConjuge1=[13,18,23,25.35,29.9,34.45,39,43.55,48.1,52.65,57.2,61.75,66.3,70.85,75.4,79.95,84.5,89.05,93.6,98.15,102.7,107.25,111.8,116.35,120.9,125.45,130,134.55,139.1,143.65,148.2,152.75,157.3,161.85,166.4,170.95,175.5,180.05,184.6,189.15,193.7,198.25,202.8,207.35,211.9,216.45,221,225.55,230.1,234.65,239.2,243.75,248.3,252.85,257.4,261.95,266.5,271.05,275.6,280.15,284.7,289.25,293.8,298.35,302.9,307.45,312,316.55,321.1];
+        const limitesDependente1=[350,450,550,650,750,850,950,1050,1150,1250,1350,1450,1550,1650,1750,1850,1950,2050,2150,2250,2350,2450,2550,2650,2750,2850,2950,3050,3150,3250,3750,4250,4750,5250,5750,6250,6750,7250,7750,8250,8750,9250,9750,10250,10750,11250,11750,12250,12750,13250,13750,14250,14750,15250,15750,16250,16750,17250,17750,18250,18750,19250,19750,20250,20750,21250,21750,22250];
+        const valoresDependente1=[5.72,7.92,10.12,11.15,13.16,15.16,17.16,19.16,21.16,23.17,25.17,27.17,29.17,31.17,33.18,35.18,37.18,39.18,41.18,43.19,45.19,47.19,49.19,51.19,53.2,55.2,57.2,59.2,61.2,63.21,65.21,67.21,69.21,71.21,73.22,75.22,77.22,79.22,81.22,83.23,85.23,87.23,89.23,91.23,93.24,95.24,97.24,99.24,101.24,103.25,105.25,107.25,109.25,111.25,113.26,115.26,117.26,119.26,121.26,123.27,125.27,127.27,129.27,131.27,133.28,135.28,137.28,139.28,141.28];
+        const limitesTitular2=[350,450,550,650,750,850,950,1050,1150,1250,1350,1450,1550,1650,1750,1850,1950,2050,2150,2250,2350,2450,2550,2650,2750,2850,2950,3050,3150,3250,3750,4250,4750,5250,5750,6250,6750,7250,7750,8250,8750,9250,9750,10250,10750,11250,11750,12250,12750,13250,13750,14250,14750,15250,15750,16250,16750,17250,17750,18250,18750,19250,19750,20250,20750,21250,21750,22250];
+        const valoresTitular2=[27.04,37.44,47.84,52.73,62.19,71.66,81.12,90.58,100.05,109.51,118.98,128.44,137.9,147.37,156.83,166.3,175.76,185.22,194.69,204.15,213.62,223.08,232.54,242.01,251.47,260.94,270.4,279.86,289.33,298.79,308.26,317.72,327.18,336.65,346.11,355.58,365.04,374.5,383.97,393.43,402.9,412.36,421.82,431.29,440.75,450.22,459.68,469.14,478.61,488.07,497.54,507,516.46,525.93,535.39,544.86,554.32,563.78,573.25,582.71,592.18,601.64,611.1,620.57,630.03,639.5,648.96,658.42,667.89];
+        const limitesConjuge2=[350,450,550,650,750,850,950,1050,1150,1250,1350,1450,1550,1650,1750,1850,1950,2050,2150,2250,2350,2450,2550,2650,2750,2850,2950,3050,3150,3250,3750,4250,4750,5250,5750,6250,6750,7250,7750,8250,8750,9250,9750,10250,10750,11250,11750,12250,12750,13250,13750,14250,14750,15250,15750,16250,16750,17250,17750,18250,18750,19250,19750,20250,20750,21250,21750,22250];
+        const valoresConjuge2=[13.52,18.72,23.92,26.36,31.1,35.83,40.56,45.29,50.02,54.76,59.49,64.22,68.95,73.68,78.42,83.15,87.88,92.61,97.34,102.08,106.81,111.54,116.27,121,125.74,130.47,135.2,139.93,144.66,149.4,154.13,158.86,163.59,168.32,173.06,177.79,182.52,187.25,191.98,196.72,201.45,206.18,210.91,215.64,220.38,225.11,229.84,234.57,239.3,244.04,248.77,253.5,258.23,262.96,267.7,272.43,277.16,281.89,286.62,291.36,296.09,300.82,305.55,310.28,315.02,319.75,324.48,329.21,333.94];
+        const limitesDependente2=[350,450,550,650,750,850,950,1050,1150,1250,1350,1450,1550,1650,1750,1850,1950,2050,2150,2250,2350,2450,2550,2650,2750,2850,2950,3050,3150,3250,3750,4250,4750,5250,5750,6250,6750,7250,7750,8250,8750,9250,9750,10250,10750,11250,11750,12250,12750,13250,13750,14250,14750,15250,15750,16250,16750,17250,17750,18250,18750,19250,19750,20250,20750,21250,21750,22250];
+        const valoresDependente2=[5.95,8.24,10.52,11.6,13.69,15.77,17.85,19.93,22.01,24.1,26.18,28.26,30.34,32.42,34.51,36.59,38.67,40.75,42.83,44.92,47,49.08,51.16,53.24,55.33,57.41,59.49,61.57,63.65,65.74,67.82,69.9,71.98,74.06,76.15,78.23,80.31,82.39,84.47,86.56,88.64,90.72,92.8,94.88,96.97,99.05,101.13,103.21,105.29,107.38,109.46,111.54,113.62,115.7,117.79,119.87,121.95,124.03,126.11,128.2,130.28,132.36,134.44,136.52,138.61,140.69,142.77,144.85,146.93];
+        const limitesTitular3=[350,450,550,650,750,850,950,1050,1150,1250,1350,1450,1550,1650,1750,1850,1950,2050,2150,2250,2350,2450,2550,2650,2750,2850,2950,3050,3150,3250,3750,4250,4750,5250,5750,6250,6750,7250,7750,8250,8750,9250,9750,10250,10750,11250,11750,12250,12750,13250,13750,14250,14750,15250,15750,16250,16750,17250,17750,18250,18750,19250,19750,20250,20750,21250,21750,22250,22750];
+        const valoresTitular3=[28.12,38.94,49.75,54.84,64.68,74.52,84.36,94.21,104.05,113.89,123.74,133.58,143.42,153.26,163.11,172.95,182.79,192.63,202.48,212.32,222.16,232,241.85,251.69,261.53,271.37,281.22,291.06,300.9,310.74,320.59,330.43,340.27,350.11,359.96,369.8,379.64,389.48,399.33,409.17,419.01,428.85,438.7,465.79,476.01,486.23,496.45,506.68,516.9,527.12,537.34,547.56,557.78,568,578.22,588.44,598.67,608.89,619.11,629.33,639.55,649.77,659.99,670.21,680.43,690.66,700.88,711.1,721.32];
+        const limitesConjuge3=[350,450,550,650,750,850,950,1050,1150,1250,1350,1450,1550,1650,1750,1850,1950,2050,2150,2250,2350,2450,2550,2650,2750,2850,2950,3050,3150,3250,3750,4250,4750,5250,5750,6250,6750,7250,7750,8250,8750,9250,9750,10250,10750,11250,11750,12250,12750,13250,13750,14250,14750,15250,15750,16250,16750,17250,17750,18250,18750,19250,19750,20250,20750,21250,21750,22250,22750];
+        const valoresConjuge3=[14.06,19.47,24.88,27.42,32.34,37.26,42.18,47.1,52.02,56.95,61.87,66.79,71.71,76.63,81.55,86.47,91.4,96.32,101.24,106.16,111.08,116,120.92,125.84,130.77,135.69,140.61,145.53,150.45,155.37,160.29,165.21,170.14,175.06,179.98,184.9,189.82,194.74,199.66,204.58,209.51,214.43,219.35,232.9,238.01,234.11,248.23,253.34,258.45,263.56,268.67,273.78,278.89,284,289.11,294.22,299.33,304.44,309.55,314.66,319.78,324.89,330,335.11,340.22,345.33,350.44,355.55,360.66];
+        const limitesDependente3=[350,450,550,650,750,850,950,1050,1150,1250,1350,1450,1550,1650,1750,1850,1950,2050,2150,2250,2350,2450,2550,2650,2750,2850,2950,3050,3150,3250,3750,4250,4750,5250,5750,6250,6750,7250,7750,8250,8750,9250,9750,10250,10750,11250,11750,12250,12750,13250,13750,14250,14750,15250,15750,16250,16750,17250,17750,18250,18750,19250,19750,20250,20750,21250,21750,22250,22750];
+        const valoresDependente3=[6.19,8.57,10.95,12.06,14.23,16.4,18.56,20.72,22.89,25.06,27.22,29.39,31.55,33.71,35.89,38.05,40.21,42.38,44.54,46.71,48.88,51.04,53.2,55.37,57.54,59.7,61.87,64.03,66.19,68.37,70.53,72.69,74.86,77.02,79.19,81.36,83.52,85.68,87.85,90.02,92.18,94.35,96.51,102.47,104.73,103.01,109.22,111.47,113.71,115.97,118.22,120.46,122.71,124.96,127.21,129.46,131.71,133.95,136.2,138.46,140.7,142.95,145.2,147.44,149.7,151.95,154.19,156.44,158.69];
         
-        const limitesDependente1 = [350, 450, 550, 650, 750, 850, 950, 1050, 1150, 1250, 1350, 1450, 1550, 1650, 1750, 1850, 1950, 2050, 2150, 2250, 2350, 2450, 2550, 2650, 2750, 2850, 2950, 3050, 3150, 3250, 3750, 4250, 4750, 5250, 5750, 6250, 6750, 7250, 7750, 8250, 8750, 9250, 9750, 10250, 10750, 11250, 11750, 12250, 12750, 13250, 13750, 14250, 14750, 15250, 15750, 16250, 16750, 17250, 17750, 18250, 18750, 19250, 19750, 20250, 20750, 21250, 21750, 22250];
-        const valoresDependente1 = [5.72, 7.92, 10.12, 11.15, 13.16, 15.16, 17.16, 19.16, 21.16, 23.17, 25.17, 27.17, 29.17, 31.17, 33.18, 35.18, 37.18, 39.18, 41.18, 43.19, 45.19, 47.19, 49.19, 51.19, 53.20, 55.20, 57.20, 59.20, 61.20, 63.21, 65.21, 67.21, 69.21, 71.21, 73.22, 75.22, 77.22, 79.22, 81.22, 83.23, 85.23, 87.23, 89.23, 91.23, 93.24, 95.24, 97.24, 99.24, 101.24, 103.25, 105.25, 107.25, 109.25, 111.25, 113.26, 115.26, 117.26, 119.26, 121.26, 123.27, 125.27, 127.27, 129.27, 131.27, 133.28, 135.28, 137.28, 139.28, 141.28];
-
-        // Tabela 2: LEI Nº 14.405 DE 22 DE DEZEMBRO DE 2021 - Tabela de 01/2022 a 05/2023
-        const limitesTitular2 = [350, 450, 550, 650, 750, 850, 950, 1050, 1150, 1250, 1350, 1450, 1550, 1650, 1750, 1850, 1950, 2050, 2150, 2250, 2350, 2450, 2550, 2650, 2750, 2850, 2950, 3050, 3150, 3250, 3750, 4250, 4750, 5250, 5750, 6250, 6750, 7250, 7750, 8250, 8750, 9250, 9750, 10250, 10750, 11250, 11750, 12250, 12750, 13250, 13750, 14250, 14750, 15250, 15750, 16250, 16750, 17250, 17750, 18250, 18750, 19250, 19750, 20250, 20750, 21250, 21750, 22250];
-        const valoresTitular2 = [27.04, 37.44, 47.84, 52.73, 62.19, 71.66, 81.12, 90.58, 100.05, 109.51, 118.98, 128.44, 137.90, 147.37, 156.83, 166.30, 175.76, 185.22, 194.69, 204.15, 213.62, 223.08, 232.54, 242.01, 251.47, 260.94, 270.40, 279.86, 289.33, 298.79, 308.26, 317.72, 327.18, 336.65, 346.11, 355.58, 365.04, 374.50, 383.97, 393.43, 402.90, 412.36, 421.82, 431.29, 440.75, 450.22, 459.68, 469.14, 478.61, 488.07, 497.54, 507.00, 516.46, 525.93, 535.39, 544.86, 554.32, 563.78, 573.25, 582.71, 592.18, 601.64, 611.10, 620.57, 630.03, 639.50, 648.96, 658.42, 667.89];
-
-        //Conjuge incluida 2
-        const limitesConjuge2 = [350, 450, 550, 650, 750, 850, 950, 1050, 1150, 1250, 1350, 1450, 1550, 1650, 1750, 1850, 1950, 2050, 2150, 2250, 2350, 2450, 2550, 2650, 2750, 2850, 2950, 3050, 3150, 3250, 3750, 4250, 4750, 5250, 5750, 6250, 6750, 7250, 7750, 8250, 8750, 9250, 9750, 10250, 10750, 11250, 11750, 12250, 12750, 13250, 13750, 14250, 14750, 15250, 15750, 16250, 16750, 17250, 17750, 18250, 18750, 19250, 19750, 20250, 20750, 21250, 21750, 22250];
-        const valoresConjuge2 = [
-    13.52, 18.72, 23.92, 26.36, 31.10, 35.83, 40.56, 45.29, 50.02, 54.76,
-    59.49, 64.22, 68.95, 73.68, 78.42, 83.15, 87.88, 92.61, 97.34, 102.08,
-    106.81, 111.54, 116.27, 121.00, 125.74, 130.47, 135.20, 139.93, 144.66,
-    149.40, 154.13, 158.86, 163.59, 168.32, 173.06, 177.79, 182.52, 187.25,
-    191.98, 196.72, 201.45, 206.18, 210.91, 215.64, 220.38, 225.11, 229.84,
-    234.57, 239.30, 244.04, 248.77, 253.50, 258.23, 262.96, 267.70, 272.43,
-    277.16, 281.89, 286.62, 291.36, 296.09, 300.82, 305.55, 310.28, 315.02,
-    319.75, 324.48, 329.21, 333.94
-];
-        
-        
-        const limitesDependente2 = [350, 450, 550, 650, 750, 850, 950, 1050, 1150, 1250, 1350, 1450, 1550, 1650, 1750, 1850, 1950, 2050, 2150, 2250, 2350, 2450, 2550, 2650, 2750, 2850, 2950, 3050, 3150, 3250, 3750, 4250, 4750, 5250, 5750, 6250, 6750, 7250, 7750, 8250, 8750, 9250, 9750, 10250, 10750, 11250, 11750, 12250, 12750, 13250, 13750, 14250, 14750, 15250, 15750, 16250, 16750, 17250, 17750, 18250, 18750, 19250, 19750, 20250, 20750, 21250, 21750, 22250];
-        const valoresDependente2 = [5.95, 8.24, 10.52, 11.60, 13.69, 15.77, 17.85, 19.93, 22.01, 24.10, 26.18, 28.26, 30.34, 32.42, 34.51, 36.59, 38.67, 40.75, 42.83, 44.92, 47.00, 49.08, 51.16, 53.24, 55.33, 57.41, 59.49, 61.57, 63.65, 65.74, 67.82, 69.90, 71.98, 74.06, 76.15, 78.23, 80.31, 82.39, 84.47, 86.56, 88.64, 90.72, 92.80, 94.88, 96.97, 99.05, 101.13, 103.21, 105.29, 107.38, 109.46, 111.54, 113.62, 115.70, 117.79, 119.87, 121.95, 124.03, 126.11, 128.20, 130.28, 132.36, 134.44, 136.52, 138.61, 140.69, 142.77, 144.85, 146.93];
-
-        // Tabela 3: LEI Nº 14.570 DE 23 DE MAIO DE 2023 - Tabela de 06/2023 - ATUAL (já existente)
-        const limitesTitular3 = [350, 450, 550, 650, 750, 850, 950, 1050, 1150, 1250, 1350, 1450, 1550, 1650, 1750, 1850, 1950, 2050, 2150, 2250, 2350, 2450, 2550, 2650, 2750, 2850, 2950, 3050, 3150, 3250, 3750, 4250, 4750, 5250, 5750, 6250, 6750, 7250, 7750, 8250, 8750, 9250, 9750, 10250, 10750, 11250, 11750, 12250, 12750, 13250, 13750, 14250, 14750, 15250, 15750, 16250, 16750, 17250, 17750, 18250, 18750, 19250, 19750, 20250, 20750, 21250, 21750, 22250, 22750];
-        const valoresTitular3 = [28.12, 38.94, 49.75, 54.84, 64.68, 74.52, 84.36, 94.21, 104.05, 113.89, 123.74, 133.58, 143.42, 153.26, 163.11, 172.95, 182.79, 192.63, 202.48, 212.32, 222.16, 232.00, 241.85, 251.69, 261.53, 271.37, 281.22, 291.06, 300.90, 310.74, 320.59, 330.43, 340.27, 350.11, 359.96, 369.80, 379.64, 389.48, 399.33, 409.17, 419.01, 428.85, 438.70, 465.79, 476.01, 486.23, 496.45, 506.68, 516.90, 527.12, 537.34, 547.56, 557.78, 568.00, 578.22, 588.44, 598.67, 608.89, 619.11, 629.33, 639.55, 649.77, 659.99, 670.21, 680.43, 690.66, 700.88, 711.10, 721.32];
-
-        //Conjuge incluida 3
-        const limitesConjuge3 = [
-    350, 450, 550, 650, 750, 850, 950, 1050, 1150, 1250, 1350, 1450, 1550, 1650, 1750, 1850, 1950, 2050, 2150, 2250,
-    2350, 2450, 2550, 2650, 2750, 2850, 2950, 3050, 3150, 3250, 3750, 4250, 4750, 5250, 5750, 6250, 6750, 7250, 7750,
-    8250, 8750, 9250, 9750, 10250, 10750, 11250, 11750, 12250, 12750, 13250, 13750, 14250, 14750, 15250, 15750, 16250,
-    16750, 17250, 17750, 18250, 18750, 19250, 19750, 20250, 20750, 21250, 21750, 22250, 22750];
-        const valoresConjuge3 = [
-    14.06, 19.47, 24.88, 27.42, 32.34, 37.26, 42.18, 47.10, 52.02, 56.95,
-    61.87, 66.79, 71.71, 76.63, 81.55, 86.47, 91.40, 96.32, 101.24, 106.16,
-    111.08, 116.00, 120.92, 125.84, 130.77, 135.69, 140.61, 145.53, 150.45,
-    155.37, 160.29, 165.21, 170.14, 175.06, 179.98, 184.90, 189.82, 194.74,
-    199.66, 204.58, 209.51, 214.43, 219.35, 232.90, 238.01, 234.11, 248.23,
-    253.34, 258.45, 263.56, 268.67, 273.78, 278.89, 284.00, 289.11, 294.22,
-    299.33, 304.44, 309.55, 314.66, 319.78, 324.89, 330.00, 335.11, 340.22,
-    345.33, 350.44, 355.55, 360.66
-];
-        
-        const limitesDependente3 = [350, 450, 550, 650, 750, 850, 950, 1050, 1150, 1250, 1350, 1450, 1550, 1650, 1750, 1850, 1950, 2050, 2150, 2250, 2350, 2450, 2550, 2650, 2750, 2850, 2950, 3050, 3150, 3250, 3750, 4250, 4750, 5250, 5750, 6250, 6750, 7250, 7750, 8250, 8750, 9250, 9750, 10250, 10750, 11250, 11750, 12250, 12750, 13250, 13750, 14250, 14750, 15250, 15750, 16250, 16750, 17250, 17750, 18250, 18750, 19250, 19750, 20250, 20750, 21250, 21750, 22250, 22750];
-        const valoresDependente3 = [6.19, 8.57, 10.95, 12.06, 14.23, 16.40, 18.56, 20.72, 22.89, 25.06, 27.22, 29.39, 31.55, 33.71, 35.89, 38.05, 40.21, 42.38, 44.54, 46.71, 48.88, 51.04, 53.20, 55.37, 57.54, 59.70, 61.87, 64.03, 66.19, 68.37, 70.53, 72.69, 74.86, 77.02, 79.19, 81.36, 83.52, 85.68, 87.85, 90.02, 92.18, 94.35, 96.51, 102.47, 104.73, 103.01, 109.22, 111.47, 113.71, 115.97, 118.22, 120.46, 122.71, 124.96, 127.21, 129.46, 131.71, 133.95, 136.20, 138.46, 140.70, 142.95, 145.20, 147.44, 149.70, 151.95, 154.19, 156.44, 158.69];
-
-        // Variáveis globais para armazenar a tabela selecionada
         let limitesTitularAtual = limitesTitular3;
         let valoresTitularAtual = valoresTitular3;
-        
-        //Conjuge incluida
         let limitesConjugeAtual = limitesConjuge3;
         let valoresConjugeAtual = valoresConjuge3;
-        
         let limitesDependenteAtual = limitesDependente3;
         let valoresDependenteAtual = valoresDependente3;
-        
-        let valorAgregadoJovemAtual = 75.91; // Valor inicial para a Tabela 3
+        let valorAgregadoJovemAtual = 75.91;
 
-        // Função para determinar qual tabela usar com base na data
         function determinarTabelaPelaData(data) {
-            if (!data) return '3'; // Se não houver data, usa a tabela atual (3)
-            
+            if (!data) return '3';
             const [mes, ano] = data.split('/').map(Number);
-            
-            // Cria uma data no primeiro dia do mês para comparação
             const dataComparacao = new Date(ano, mes - 1);
-            
-            // Define os limites das tabelas
-            const fimTabela1 = new Date(2021, 10); // Dezembro 2021
-            const inicioTabela2 = new Date(2021, 11); // Janeiro 2022
-            const fimTabela2 = new Date(2023, 3); // Maio 2023
-            const inicioTabela3 = new Date(2023, 4); // Junho 2023
-            
+            const fimTabela1 = new Date(2021, 11);
+            const fimTabela2 = new Date(2023, 4); 
             if (dataComparacao <= fimTabela1) {
                 return '1';
-            } else if (dataComparacao >= inicioTabela2 && dataComparacao <= fimTabela2) {
+            } else if (dataComparacao <= fimTabela2) {
                 return '2';
-            } else if (dataComparacao >= inicioTabela3) {
+            } else {
                 return '3';
             }
-            
-            return '3'; // Padrão para a tabela 3 se não se encaixar em nenhuma
         }
 
-        // Função para mudar a tabela selecionada
         function mudarTabela() {
             const tabelaSelecionada = document.getElementById('tabela').value;
-            const body = document.getElementById('body');
+            const container = document.getElementById('main-container');
             const titulo = document.getElementById('titulo');
+            container.className = 'container';
 
             if (tabelaSelecionada === '1') {
                 aplicarTabela1();
-                body.className = 'tabela1';
-                titulo.textContent = 'LEI Nº 13.450 DE 26 DE OUTUBRO DE 2015 - Finaliza em 12/2021';
+                container.classList.add('tabela1');
+                titulo.textContent = 'LEI Nº 13.450 (até 12/2021)';
             } else if (tabelaSelecionada === '2') {
                 aplicarTabela2();
-                body.className = 'tabela2';
-                titulo.textContent = 'LEI Nº 14.405 DE 22 DE DEZEMBRO DE 2021 - Tabela de 01/2022 a 05/2023';
+                container.classList.add('tabela2');
+                titulo.textContent = 'LEI Nº 14.405 (de 01/2022 a 05/2023)';
             } else if (tabelaSelecionada === '3') {
                 aplicarTabela3();
-                body.className = 'tabela3';
-                titulo.textContent = 'LEI Nº 14.570 DE 23 DE MAIO DE 2023 - Tabela de 06/2023 - ATUAL';
+                container.classList.add('tabela3');
+                titulo.textContent = 'LEI Nº 14.570 (a partir de 06/2023 - ATUAL)';
             } else if (tabelaSelecionada === 'auto') {
-                body.className = 'auto-tabela';
-                titulo.textContent = 'Calculadora de Planilhas - Modo Automático (Somente RH BAHIA)';
+                container.classList.add('auto-tabela');
+                titulo.textContent = 'Calculadora de Planilhas - Modo Automático';
             }
         }
 
@@ -262,15 +261,12 @@ Exemplo sem datas:
             valorAgregadoJovemAtual = 75.91;
         }
 
-        // Função para converter o valor do formato brasileiro para número
         function converterValor(valor) {
             return parseFloat(valor.replace(/\./g, '').replace(',', '.'));
         }
 
-        // Função para calcular o valor do Titular
         function calcularTitular(valor, tabela) {
             let limites, valores;
-            
             if (tabela === '1') {
                 limites = limitesTitular1;
                 valores = valoresTitular1;
@@ -281,7 +277,6 @@ Exemplo sem datas:
                 limites = limitesTitular3;
                 valores = valoresTitular3;
             }
-            
             for (let i = 0; i < limites.length; i++) {
                 if (valor <= limites[i]) {
                     return valores[i];
@@ -290,10 +285,8 @@ Exemplo sem datas:
             return valores[valores.length - 1];
         }
 
-        // Função para calcular o valor do Cônjuge
         function calcularConjuge(valor, tabela) {
             let limites, valores;
-            
             if (tabela === '1') {
                 limites = limitesConjuge1;
                 valores = valoresConjuge1;
@@ -304,7 +297,6 @@ Exemplo sem datas:
                 limites = limitesConjuge3;
                 valores = valoresConjuge3;
             }
-            
             for (let i = 0; i < limites.length; i++) {
                 if (valor <= limites[i]) {
                     return valores[i];
@@ -313,10 +305,8 @@ Exemplo sem datas:
             return valores[valores.length - 1];
         }
 
-        // Função para calcular o valor do Dependente
         function calcularDependente(valor, tabela) {
             let limites, valores;
-            
             if (tabela === '1') {
                 limites = limitesDependente1;
                 valores = valoresDependente1;
@@ -327,7 +317,6 @@ Exemplo sem datas:
                 limites = limitesDependente3;
                 valores = valoresDependente3;
             }
-            
             for (let i = 0; i < limites.length; i++) {
                 if (valor <= limites[i]) {
                     return valores[i];
@@ -336,62 +325,52 @@ Exemplo sem datas:
             return valores[valores.length - 1];
         }
 
-        // Função para calcular o valor do Agregado Jovem (depende da tabela selecionada)
         function calcularAgregadoJovem(tabela) {
             if (tabela === '1') return 70.18;
             if (tabela === '2') return 72.99;
-            return 75.91; // Padrão para tabela 3
+            return 75.91;
         }
 
-        // Função para calcular o valor do Plano Especial (sempre 65,00)
         function calcularPlanoEspecial() {
             return 65.00;
         }
 
-        // Função para calcular o valor do Patronal (5% do valor incluso)
         function calcularPatronal(valor) {
             return valor * 0.05;
         }
 
-        // Função para calcular os resultados
         function calcular(tipo) {
             const valoresInput = document.getElementById('valores').value.trim();
             const linhas = valoresInput.split('\n');
             const resultados = [];
             const tabelaSelecionada = document.getElementById('tabela').value;
+            const contemData = linhas.length > 0 && linhas[0].includes('/');
 
-            // Verifica se a primeira linha contém uma data
-            const contemData = linhas[0].includes('/');
-
-            // Processa cada linha
             linhas.forEach(linha => {
-                if (!linha.trim()) return; // Ignora linhas vazias
-                
+                if (!linha.trim()) return;
                 let data = null;
                 let valor = null;
-
                 if (contemData) {
-                    // Separa a data e o valor
-                    const partes = linha.split('\t');
+                    const partes = linha.split(/[\t\s]+/);
                     data = partes[0].trim();
                     valor = partes[1] ? partes[1].trim() : '';
                 } else {
-                    // Apenas o valor
                     valor = linha.trim();
                 }
-
-                if (!valor) return; // Ignora se não houver valor
-
-                // Converte o valor para número
+                if (!valor) return;
                 const valorNumerico = converterValor(valor);
-
-                // Determina qual tabela usar
-                let tabelaUsar = tabelaSelecionada;
-                if (tabelaSelecionada === 'auto' && contemData) {
-                    tabelaUsar = determinarTabelaPelaData(data);
+                
+                let tabelaUsar;
+                if (tabelaSelecionada === 'auto') {
+                    if (contemData) {
+                        tabelaUsar = determinarTabelaPelaData(data);
+                    } else {
+                        tabelaUsar = '3';
+                    }
+                } else {
+                    tabelaUsar = tabelaSelecionada;
                 }
 
-                // Calcula o resultado com base no tipo
                 let resultado = 0;
                 switch (tipo) {
                     case 'titular':
@@ -415,59 +394,67 @@ Exemplo sem datas:
                     default:
                         resultado = 0;
                 }
-
-                // Se houver data, desloca um mês à frente
+                
+                let dataExibicao = data;
                 if (contemData) {
                     const [mes, ano] = data.split('/');
-                    const dataObj = new Date(ano, mes - 1); // Mês começa em 0 no JavaScript
-                    dataObj.setMonth(dataObj.getMonth() + 1); // Adiciona um mês
+                    const dataObj = new Date(ano, mes - 1);
+                    dataObj.setMonth(dataObj.getMonth() + 1);
                     const novoMes = String(dataObj.getMonth() + 1).padStart(2, '0');
                     const novoAno = dataObj.getFullYear();
-                    data = `${novoMes}/${novoAno}`;
+                    dataExibicao = `${novoMes}/${novoAno}`;
                 }
 
-                // Adiciona o resultado ao array
-                resultados.push({ 
-                    data, 
+                resultados.push({
+                    data: dataExibicao,
                     valor: resultado,
-                    tabela: tabelaUsar === '1' ? 'Tabela 1' : 
-                           tabelaUsar === '2' ? 'Tabela 2' : 'Tabela 3'
+                    tabela: `tabela${tabelaUsar}`
                 });
             });
+            
+            if (contemData) {
+                resultados.sort((a, b) => {
+                    const [mesA, anoA] = a.data.split('/').map(Number);
+                    const [mesB, anoB] = b.data.split('/').map(Number);
+                    const dataA = new Date(anoA, mesA - 1);
+                    const dataB = new Date(anoB, mesB - 1);
+                    return dataA - dataB;
+                });
+            }
 
-            // Exibe os resultados na tabela
             const tbody = document.querySelector('#resultados tbody');
-            tbody.innerHTML = ''; // Limpa o conteúdo anterior
+            const thead = document.querySelector('#resultados thead tr');
+            tbody.innerHTML = ''; 
+
+            if (contemData) {
+                thead.innerHTML = '<th>Data</th><th>Valor Calculado</th>';
+            } else {
+                thead.innerHTML = '<th>Valor Calculado</th>';
+            }
 
             resultados.forEach(resultado => {
                 const row = document.createElement('tr');
-                
-                // Adiciona classe baseada na tabela usada
-                if (resultado.tabela === 'Tabela 1') row.classList.add('tabela1');
-                else if (resultado.tabela === 'Tabela 2') row.classList.add('tabela2');
-                else if (resultado.tabela === 'Tabela 3') row.classList.add('tabela3');
-                
+                let cellHTML = '';
+
                 if (contemData) {
-                    row.innerHTML = `
-                        <td class="nao-copiavel">${resultado.data}</td>
-                        <td>${resultado.valor.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
-                    `;
+                    cellHTML = `<td class="nao-copiavel">${resultado.data}</td>
+                                <td>${resultado.valor.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>`;
                 } else {
-                    row.innerHTML = `
-                        <td>${resultado.valor.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
-                    `;
+                    cellHTML = `<td>${resultado.valor.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>`;
                 }
+                
+                row.innerHTML = cellHTML;
+                
+                const primeiraCelula = row.querySelector('td');
+                if (primeiraCelula) {
+                    primeiraCelula.classList.add(resultado.tabela);
+                }
+
                 tbody.appendChild(row);
             });
-
-            // Previne a cópia da coluna de data
-            const colunasData = document.querySelectorAll('.nao-copiavel');
-            colunasData.forEach(coluna => {
-                coluna.addEventListener('copy', (e) => {
-                    e.preventDefault(); // Impede a cópia
-                });
-            });
         }
+        
+        window.onload = mudarTabela;
     </script>
 </body>
 </html>
