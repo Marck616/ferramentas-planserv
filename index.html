@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Área Contas a Receber</title>
 <style>
-  
   body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background-color: #f8f9fb;
@@ -81,21 +80,22 @@
     background-color: #0042d4;
   }
 
+  /* --- INÍCIO DA CORREÇÃO --- */
   .card:hover h4,
-  .card:hover p 
-  .card:hover .icon {
+  .card:hover p,
+  .card:hover .icon { /* Adicionamos o seletor do ícone aqui */
     color: white; 
   }
+  /* --- FIM DA CORREÇÃO --- */
 
-   .card h4 {
+  .card h4 {
     margin: 0;
     font-size: 1rem;
     color: #555; 
     display: flex;
     align-items: center;
   }
-  
-
+ 
   .card .icon {
     color: #1d4ed8;
     margin-right: 0.5rem; 
@@ -106,8 +106,6 @@
     font-size: 0.9rem;
     color: #000000;
   }
-
-
 </style>
 </head>
 <body>
