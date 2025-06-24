@@ -280,21 +280,23 @@
         </main>
     </div>
 
-    <script>
-        // Função para ordenar os contracheques que já estão na tela
+     <script>
+
         function ordenarContracheques() {
+          
+            if (observer) {
+                observer.disconnect();
+            }
+
             const container = document.getElementById('pdfContainer');
             if (!container) return;
 
-            // Pega todos os '.pdf-item' que estão dentro do container
             const contracheques = Array.from(container.querySelectorAll('.pdf-item'));
 
-            // Ordena o array de contracheques
             contracheques.sort((a, b) => {
                 const tituloAEl = a.querySelector('.pdf-header-title');
                 const tituloBEl = b.querySelector('.pdf-header-title');
 
-                // Se algum item não tiver o título esperado, não faz nada
                 if (!tituloAEl || !tituloBEl) return 0;
                 
                 const tituloA = tituloAEl.textContent;
@@ -308,7 +310,6 @@
                 const [mesA, anoA] = dataStrA.split('/');
                 const [mesB, anoB] = dataStrB.split('/');
                 
-                // Validação simples para evitar erros com datas malformadas
                 if (!mesA || !anoA || !mesB || !anoB) return 0;
 
                 const dataA = new Date(anoA, mesA - 1);
@@ -317,26 +318,31 @@
                 return dataA - dataB;
             });
 
-            // Limpa o container e adiciona os contracheques de volta, agora na ordem correta
+     
+            container.innerHTML = '';
             contracheques.forEach(cc => container.appendChild(cc));
+
+           
+            if (observer) {
+                observer.observe(document.getElementById('pdfContainer'), { childList: true });
+            }
         }
 
-        // Cria o "vigia" (MutationObserver) para a área de PDFs
+              let observer; 
         const pdfContainerNode = document.getElementById('pdfContainer');
+
         if (pdfContainerNode) {
-            const observer = new MutationObserver((mutationsList) => {
-                // Para cada "mutação" (mudança)...
+          
+            observer = new MutationObserver((mutationsList) => {
                 for(const mutation of mutationsList) {
-                    // Se nós adicionamos novos nós (novos contracheques)...
                     if (mutation.type === 'childList' && mutation.addedNodes.length > 0) {
-                        // ...chamamos a nossa função para ordenar tudo.
                         ordenarContracheques();
-                        break; // Só precisamos rodar uma vez por lote de mudanças
+                        break; 
                     }
                 }
             });
 
-            // Configura o vigia para observar adições/remoções de filhos
+           
             observer.observe(pdfContainerNode, { childList: true });
         }
     </script>
