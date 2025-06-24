@@ -9,64 +9,119 @@
     <link rel="icon" href="../imagens/icon.png" type="image/png">
     <title>Calculadora de Planilhas</title>
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 20px;
-            transition: background-color 0.3s ease;
-            color: black;
+        :root {
+            --cor-primaria: #3056D3;
+            --cor-primaria-clara: #637DF1;
+            --cor-fundo: #f8f9fb;
+            --cor-borda: #dfe6f0;
+            --cor-texto: #333;
+            --cor-texto-claro: #555;
+            --cor-branco: #ffffff;
+            --sombra-padrao: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --cor-tabela1: #a6d5f7;
+            --cor-tabela2: #b7e1a1;
+            --cor-tabela3: #f6b26b;
+            --cor-tabela-auto: #e6e6e6;
         }
-        textarea {
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            background-color: var(--cor-branco);
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: var(--sombra-padrao);
+            transition: border-top 0.3s ease;
+        }
+        h1, h2 {
+            color: var(--cor-primaria);
+            border-bottom: 2px solid var(--cor-borda);
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+        }
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--cor-texto);
+        }
+        textarea, select {
             width: 100%;
-            height: 100px;
-            margin-bottom: 20px;
+            padding: 12px;
+            margin-bottom: 25px;
+            border: 1px solid var(--cor-borda);
+            border-radius: 8px;
+            background-color: #fcfdff;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1em;
+            box-sizing: border-box;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--cor-primaria);
+            box-shadow: 0 0 0 3px rgba(48, 86, 211, 0.15);
+        }
+        textarea { font-family: monospace; height: 150px; line-height: 1.5; }
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            margin-top: 15px;
+        }
+        button {
+            padding: 12px 20px;
+            background: linear-gradient(45deg, var(--cor-primaria), var(--cor-primaria-clara));
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1em;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
         }
         table {
             width: 100%;
-            border-collapse: collapse;
+            border-collapse: separate;
+            border-spacing: 0;
             margin-top: 20px;
-        }
-        table, th, td {
-            border: 1px solid #ccc;
+            border: 1px solid var(--cor-borda);
+            border-radius: 8px;
+            overflow: hidden;
         }
         th, td {
-            padding: 10px;
+            padding: 12px 15px;
             text-align: left;
+            border-bottom: 1px solid var(--cor-borda);
         }
         th {
-            background-color: #f2f2f2;
+            background-color: #ecf3ff;
+            font-weight: 600;
         }
-        button {
-            margin-right: 10px;
-            margin-bottom: 10px;
-        }
+        tr:last-child td { border-bottom: none; }
+        tr:nth-child(even) { background-color: #f9fbff; }
+        .container.tabela1 { border-top: 5px solid var(--cor-tabela1); }
+        .container.tabela2 { border-top: 5px solid var(--cor-tabela2); }
+        .container.tabela3 { border-top: 5px solid var(--cor-tabela3); }
+        .container.auto-tabela { border-top: 5px solid var(--cor-tabela-auto); }
+        td.tabela1 { border-left: 20px solid var(--cor-tabela1); }
+        td.tabela2 { border-left: 20px solid var(--cor-tabela2); }
+        td.tabela3 { border-left: 20px solid var(--cor-tabela3); }
         .nao-copiavel {
             user-select: none;
-            pointer-events: none;
-            color: #999;
-        }
-        /* Classe para aplicar um fundo azul claro (usada na Tabela 1) */
-        .tabela1 {
-            background: #a6d5f7 !important; /* Azul claro */
-            background-size: auto !important; /* Remove o tamanho do gradiente */
-            animation: none !important; /* Remove a animação */
-        }
-
-        /* Classe para aplicar um fundo verde claro (usada na Tabela 2) */
-        .tabela2 {
-            background: #b7e1a1 !important; /* Verde claro */
-            background-size: auto !important; /* Remove o tamanho do gradiente */
-            animation: none !important; /* Remove a animação */
-        }
-
-        /* Classe para aplicar um fundo laranja claro (usada na Tabela 3) */
-        .tabela3 {
-            background: #f6b26b !important; /* Laranja claro */
-            background-size: auto !important; /* Remove o tamanho do gradiente */
-            animation: none !important; /* Remove a animação */
-        }
-        
-        .auto-tabela {
-            background: #e6e6e6 !important;
+            color: var(--cor-texto-claro);
+            font-style: italic;
         }
     </style>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7166056342958503"
