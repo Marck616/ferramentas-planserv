@@ -1,108 +1,84 @@
-//CONTROLE DE ZOOM DOS IFRAMES DOS PDFS///
-//CONTROLE DE ZOOM DOS IFRAMES DOS PDFS///
-//CONTROLE DE ZOOM DOS IFRAMES DOS PDFS///
+// CONTROLE DE ZOOM DOS IFRAMES DOS PDFS
+const zoomSlider = document.getElementById('zoomSlider');
+const zoomValue = document.getElementById('zoomValue');
 
-        // Atualiza o valor do zoom quando o controle deslizante é ajustado
-        const zoomSlider = document.getElementById('zoomSlider');
-        const zoomValue = document.getElementById('zoomValue');
+zoomSlider.addEventListener('input', () => {
+    zoomValue.textContent = `${zoomSlider.value}px`;
+    ajustarTamanhoPDFs(zoomSlider.value);
+});
 
-        zoomSlider.addEventListener('input', () => {
-            zoomValue.textContent = `${zoomSlider.value}px`;
-            ajustarTamanhoPDFs(zoomSlider.value);
-        });
+function ajustarTamanhoPDFs(tamanho) {
+    const iframes = document.querySelectorAll('.pdf-item iframe');
+    iframes.forEach(iframe => {
+        iframe.style.height = `${tamanho}px`;
+    });
+}
 
-        // Ajusta o tamanho dos PDFs exibidos
-        function ajustarTamanhoPDFs(tamanho) {
-            const iframes = document.querySelectorAll('.pdf-item iframe');
-            iframes.forEach(iframe => {
-                iframe.style.width = `${tamanho}px`;
-                iframe.style.height = `${tamanho}px`;
-            });
-        }
+let pdfCounter = 0;
 
-//CONTROLE DE ZOOM DOS IFRAMES DOS PDFS///
-//CONTROLE DE ZOOM DOS IFRAMES DOS PDFS///
-//CONTROLE DE ZOOM DOS IFRAMES DOS PDFS///        
+function gerarPDFs() {
+    const matricula = document.getElementById('matricula').value;
+    const anoInicio = parseInt(document.getElementById('anoInicio').value);
+    const mesInicio = parseInt(document.getElementById('mesInicio').value);
+    const anoFim = parseInt(document.getElementById('anoFim').value);
+    const mesFim = parseInt(document.getElementById('mesFim').value);
 
+    const pdfContainer = document.getElementById('pdfContainer');
+    pdfContainer.innerHTML = ''; // Limpa PDFs anteriores
+    pdfCounter = 0; // Reseta o contador
 
-        
-        let pdfCounter = 0;
+    if (!matricula || isNaN(anoInicio) || isNaN(mesInicio) || isNaN(anoFim) || isNaN(mesFim)) {
+        alert("Por favor, preencha todos os campos corretamente.");
+        return;
+    }
 
-        function gerarPDFs() {
-            const matricula = document.getElementById('matricula').value;
-            const anoInicio = parseInt(document.getElementById('anoInicio').value);
-            const mesInicio = parseInt(document.getElementById('mesInicio').value);
-            const anoFim = parseInt(document.getElementById('anoFim').value);
-            const mesFim = parseInt(document.getElementById('mesFim').value);
+    for (let ano = anoInicio; ano <= anoFim; ano++) {
+        const mesInicioCorrigido = ano === anoInicio ? mesInicio : 1;
+        const mesFimCorrigido = ano === anoFim ? mesFim : 12;
 
-            const pdfContainer = document.getElementById('pdfContainer');
-            pdfContainer.innerHTML = ''; // Limpa PDFs anteriores
-
-            if (!matricula || isNaN(anoInicio) || isNaN(mesInicio) || isNaN(anoFim) || isNaN(mesFim)) {
-                alert("Por favor, preencha todos os campos corretamente.");
-                return;
-            }
-
-            for (let ano = anoInicio; ano <= anoFim; ano++) {
-                const mesInicioCorrigido = ano === anoInicio ? mesInicio : 1;
-                const mesFimCorrigido = ano === anoFim ? mesFim : 12;
-
-                for (let mes = mesInicioCorrigido; mes <= mesFimCorrigido; mes++) {
-                    const link = `https://rhbahia.ba.gov.br/auditor/contracheque/file/pdf/${ano}/${mes}/1/${matricula}`;
-                    criarIframe(link);
-                }
-            }
-        }
-
-
-        // Abertura por mês:
-        function abrirMes(mes) {
-            const matricula = document.getElementById('matricula').value;
-            const ano = document.getElementById('anoInicio').value;
-
-            if (!matricula || !ano) {
-                alert("Por favor, preencha a matrícula e o ano de início.");
-                return;
-            }
-
+        for (let mes = mesInicioCorrigido; mes <= mesFimCorrigido; mes++) {
             const link = `https://rhbahia.ba.gov.br/auditor/contracheque/file/pdf/${ano}/${mes}/1/${matricula}`;
-            criarIframe(link);
+            criarIframe(link, mes, ano);
         }
+    }
+}
 
-        function criarIframe(link) {
-            pdfCounter++;
-            const pdfContainer = document.getElementById('pdfContainer');
-            
-            const pdfItem = document.createElement('div');
-            pdfItem.className = 'pdf-item';
-            
-            const pdfInfo = document.createElement('div');
-            pdfInfo.className = 'pdf-info';
-            pdfInfo.innerText = `PDF ${pdfCounter}`;
-            
-            const checkboxContainer = document.createElement('div');
-            checkboxContainer.className = 'checkbox-container';
-            const checkbox = document.createElement('input');
-            checkbox.type = 'checkbox';
-            checkbox.id = `checkbox-${pdfCounter}`;
-            const checkboxLabel = document.createElement('label');
-            checkboxLabel.htmlFor = `checkbox-${pdfCounter}`;
-            checkboxLabel.innerText = "Visto";
+function abrirMes(mes) {
+    const matricula = document.getElementById('matricula').value;
+    const ano = document.getElementById('anoInicio').value;
 
-            checkboxContainer.appendChild(checkbox);
-            checkboxContainer.appendChild(checkboxLabel);
+    if (!matricula || !ano) {
+        alert("Por favor, preencha a matrícula e o ano de início.");
+        return;
+    }
 
-            const iframe = document.createElement('iframe');
-            iframe.src = link;
-            iframe.title = "Visualizador de PDF";
+    const link = `https://rhbahia.ba.gov.br/auditor/contracheque/file/pdf/${ano}/${mes}/1/${matricula}`;
+    criarIframe(link, mes, ano);
+}
 
-            iframe.addEventListener('mouseenter', () => {
-                pdfItem.classList.add('interacted');
-            });
+function criarIframe(link, mes, ano) {
+    const container = document.getElementById('pdfContainer');
+    const scrollTop = container.scrollTop; // Salva posição do scroll
+    
+    pdfCounter++;
+    
+    const pdfItem = document.createElement('div');
+    pdfItem.className = 'pdf-item scroll-lock';
+    
+    const iframe = document.createElement('iframe');
+    iframe.src = link;
+    iframe.title = `Contracheque ${mes}/${ano}`;
+    iframe.style.height = `${zoomSlider.value}px`;
+    
+    iframe.addEventListener('mouseenter', () => {
+        pdfItem.classList.add('interacted');
+    });
 
-            pdfItem.appendChild(pdfInfo);
-            pdfItem.appendChild(iframe);
-            pdfItem.appendChild(checkboxContainer);
-            pdfContainer.appendChild(pdfItem);
-        }
-
+    pdfItem.appendChild(iframe);
+    
+    // Insere no início do container
+    container.insertBefore(pdfItem, container.firstChild);
+    
+    // Restaura a posição do scroll
+    container.scrollTop = scrollTop;
+}
