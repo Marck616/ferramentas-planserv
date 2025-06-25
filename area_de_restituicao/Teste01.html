@@ -222,6 +222,28 @@ footer {
     font-size: 0.9em;                 /* Tamanho de fonte reduzido */
     color: var(--cor-texto-claro);    /* Cor suave para texto secundário */
 }
+
+
+        
+
+
+/* Container para agrupar inputs lado a lado */
+.input-group {
+    display: flex;
+    gap: 8px; /* Espaço entre os inputs */
+    margin-bottom: 8px;
+}
+
+/* Ajuste para os inputs dentro do grupo */
+.input-group input[type="number"] {
+    width: 50%; /* Cada input ocupa metade do espaço */
+    flex: 1; /* Distribui o espaço igualmente */
+    margin-bottom: 0; /* Remove a margem inferior individual */
+}
+
+        
+
+        
     </style>
 </head>
 <body>
