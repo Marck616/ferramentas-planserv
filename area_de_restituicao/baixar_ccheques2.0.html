@@ -183,10 +183,12 @@ button:hover {
  * Organiza os documentos em coluna vertical
  */
 #pdfContainer {
-    display: flex;                     /* Usa flexbox para layout */
-    flex-direction: column;            /* Empilha os itens verticalmente */
-    gap: 30px;                         /* Espaço uniforme entre os documentos */
-    align-items: center;               /* Centraliza os itens */
+    width: 100%;                   /* Ocupa toda largura disponível */
+    max-width: 900px;              /* Largura máxima para melhor leitura */
+    display: flex;
+    flex-direction: column;
+    align-items: center;           /* Centraliza os itens */
+    gap: 20px;                     /* Espaço entre PDFs reduzido */
 }
 
 /* 
