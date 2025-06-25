@@ -9,7 +9,7 @@
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
     <style>
@@ -22,51 +22,56 @@
             --cor-texto-claro: #6c757d;
             --cor-branco: #ffffff;
             --cor-sucesso: #28a745;
-            --sombra-padrao: 0 5px 15px rgba(0, 0, 0, 0.07);
+            --sombra-padrao: 0 2px 8px rgba(0, 0, 0, 0.05);
         }
 
         body {
             font-family: 'Poppins', sans-serif;
-            margin: 20px;
             background-color: var(--cor-fundo);
             color: var(--cor-texto);
-            max-width: 900px;
+            max-width: 800px;
             margin: 0 auto;
-            padding: 20px;
+            padding: 15px;
+            line-height: 1.4;
+            font-size: 14px;
         }
 
         h1, h2, h3 {
             color: var(--cor-primaria);
             border-bottom: 1px solid var(--cor-borda);
-            padding-bottom: 8px;
+            padding-bottom: 6px;
+            margin-top: 15px;
+            margin-bottom: 10px;
         }
 
         h1 {
-            font-size: 1.8em;
-            margin-top: 0;
+            font-size: 1.5em;
+            margin-top: 5px;
         }
 
         h2 {
-            font-size: 1.4em;
+            font-size: 1.2em;
         }
 
         h3 {
-            font-size: 1.1em;
+            font-size: 1em;
         }
 
         ol {
-            padding-left: 20px;
+            padding-left: 18px;
             color: var(--cor-texto-claro);
+            margin-top: 5px;
+            margin-bottom: 15px;
         }
 
         li {
-            margin-bottom: 8px;
-            line-height: 1.5;
+            margin-bottom: 6px;
         }
 
         a {
             color: var(--cor-primaria);
             text-decoration: none;
+            font-weight: 500;
         }
 
         a:hover {
@@ -75,53 +80,52 @@
 
         input[type="text"], input[type="number"], textarea {
             width: 100%;
-            padding: 10px;
+            padding: 8px;
             border: 1px solid var(--cor-borda);
-            border-radius: 6px;
+            border-radius: 4px;
             box-sizing: border-box;
-            margin-bottom: 15px;
+            margin-bottom: 10px;
             font-family: 'Poppins', sans-serif;
+            font-size: 13px;
         }
 
         button {
-            padding: 8px 16px;
+            padding: 6px 12px;
             background: linear-gradient(45deg, var(--cor-primaria), var(--cor-primaria-clara));
             color: white;
             border: none;
-            border-radius: 8px;
+            border-radius: 5px;
             cursor: pointer;
-            transition: all 0.2s ease-in-out;
-            font-weight: 600;
+            transition: all 0.2s ease;
+            font-weight: 500;
             font-family: 'Poppins', sans-serif;
-            font-size: 0.9em;
-            margin-right: 10px;
-            margin-bottom: 10px;
+            font-size: 13px;
+            margin-right: 8px;
+            margin-bottom: 8px;
         }
 
         button:hover {
-            transform: translateY(-2px);
+            transform: translateY(-1px);
             box-shadow: var(--sombra-padrao);
         }
 
         #teclado {
             display: grid;
             grid-template-columns: repeat(6, 1fr);
-            gap: 8px;
-            margin-bottom: 20px;
+            gap: 6px;
+            margin-bottom: 15px;
         }
 
         #teclado button {
-            padding: 8px;
-            font-size: 0.9em;
+            padding: 6px;
+            font-size: 12px;
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
-            margin-top: 20px;
-            box-shadow: var(--sombra-padrao);
-            border-radius: 8px;
-            overflow: hidden;
+            margin-top: 15px;
+            font-size: 13px;
         }
 
         table, th, td {
@@ -129,23 +133,20 @@
         }
 
         th, td {
-            padding: 12px;
+            padding: 8px;
             text-align: left;
         }
 
         th {
             background-color: var(--cor-primaria);
             color: white;
-        }
-
-        tr:nth-child(even) {
-            background-color: rgba(48, 86, 211, 0.05);
+            font-size: 12px;
         }
 
         .input-group {
             display: flex;
-            gap: 10px;
-            margin-bottom: 15px;
+            gap: 8px;
+            margin-bottom: 10px;
         }
 
         .input-group input[type="number"] {
@@ -155,9 +156,9 @@
         }
 
         footer {
-            margin-top: 40px;
+            margin-top: 20px;
             text-align: right;
-            font-size: 0.8em;
+            font-size: 0.75em;
             color: var(--cor-texto-claro);
         }
     </style>
@@ -181,19 +182,18 @@
     
     <h3>Abertura avançada:</h3>
     <div class="input-group">
-        <input type="number" id="anoInicio" placeholder="Ano de início (ex: 2019)" min="2019" max="2025">
-        <input type="number" id="mesInicio" placeholder="Mês de início (ex: 1 para Janeiro)" min="1" max="12">
+        <input type="number" id="anoInicio" placeholder="Ano início" min="2019" max="2025">
+        <input type="number" id="mesInicio" placeholder="Mês início" min="1" max="12">
     </div>
     <div class="input-group">
-        <input type="number" id="anoFim" placeholder="Ano de fim (ex: 2025)" min="2019" max="2025">
-        <input type="number" id="mesFim" placeholder="Mês de fim (ex: 12 para Dezembro)" min="1" max="12">
+        <input type="number" id="anoFim" placeholder="Ano fim" min="2019" max="2025">
+        <input type="number" id="mesFim" placeholder="Mês fim" min="1" max="12">
     </div>
     
     <button onclick="abrirLinks()">Abrir Links</button>
     
-    <h3>Selecione o mês:</h3>
+    <h3>Seletor por mês:</h3>
     <div id="teclado">
-        <!-- Botões para cada mês -->
         <button onclick="abrirMes(1)">01</button>
         <button onclick="abrirMes(2)">02</button>
         <button onclick="abrirMes(3)">03</button>
