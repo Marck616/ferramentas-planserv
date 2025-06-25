@@ -172,10 +172,11 @@ button:hover {
  */
 .output-panel {
     flex-grow: 1;                   /* Ocupa todo espaço restante */
-    padding: 30px;                     /* Espaçamento interno generoso */
-    align-items: center;           /* Centraliza horizontalmente */
     display: flex;                  /* Ativa flexbox */
     flex-direction: column;         /* Alinha os itens verticalmente */
+    align-items: center;           /* Centraliza horizontalmente */
+    padding: 20px;                 /* Espaçamento interno reduzido */
+    overflow-y: auto;              /* Permite rolagem se necessário */
 }
 
 /* 
@@ -196,11 +197,13 @@ button:hover {
  * Cria um card visualmente atraente
  */
 .pdf-item {
-    border: 5px solid var(--cor-borda);/* Borda sutil */
-    border-radius: 10px;               /* Cantos arredondados */
-    overflow: hidden;                  /* Garante que nada ultrapasse os limites */
-    background-color: var(--cor-branco);/* Fundo branco para contraste */
-    box-shadow: var(--sombra-padrao);  /* Sombra sutil para profundidade */
+    width: 100%;                   /* Ocupa toda largura do container */
+    max-width: 800px;              /* Largura máxima controlada */
+    border: 1px solid var(--cor-borda); /* Borda mais fina */
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: var(--cor-branco);
+    box-shadow: var(--sombra-padrao);
 }
 
 /* 
@@ -216,8 +219,9 @@ button:hover {
  * Configuração básica para exibição limpa
  */
 iframe {
-    border: none;                      /* Remove borda padrão */
-    display: block;                    /* Garante comportamento de bloco */
+    width: 100%;
+    min-height: 600px;             /* Altura mínima garantida */
+    border: none;
 }
 
 /* 
