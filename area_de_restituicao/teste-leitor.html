@@ -39,12 +39,17 @@
             margin: 0;
             padding: 20px;
             line-height: 1.5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
         }
 
-        .container {
-            max-width: 100%;
-            margin: 0 auto;
-            padding: 0;
+        .main-content {
+            width: 100%;
+            max-width: 1200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
         }
 
         h1, h2 {
@@ -53,12 +58,15 @@
             padding-bottom: 8px;
             margin-top: 25px;
             margin-bottom: 15px;
+            width: 100%;
+            text-align: center;
         }
 
         h1 {
             font-size: 1.8em;
             display: flex;
             align-items: center;
+            justify-content: center;
             gap: 10px;
         }
 
@@ -68,6 +76,7 @@
 
         textarea {
             width: 100%;
+            max-width: 800px;
             height: 150px;
             padding: 12px;
             margin-bottom: 15px;
@@ -85,6 +94,14 @@
             box-shadow: 0 0 0 3px rgba(48, 86, 211, 0.15);
         }
 
+        .button-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 1200px;
+        }
+
         button {
             padding: 10px 16px;
             background: linear-gradient(45deg, var(--cor-primaria), var(--cor-primaria-clara));
@@ -96,8 +113,7 @@
             font-weight: 600;
             font-family: 'Poppins', sans-serif;
             font-size: 0.9em;
-            margin-right: 8px;
-            margin-bottom: 10px;
+            margin: 0 8px 10px 8px;
         }
 
         button:hover {
@@ -110,10 +126,14 @@
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             gap: 10px;
             margin-top: 15px;
+            width: 100%;
+            max-width: 1200px;
+            justify-items: center;
         }
 
         .button-grid button {
             width: 100%;
+            max-width: 250px;
             padding: 12px;
         }
 
@@ -159,13 +179,17 @@
             padding: 15px;
             border-radius: 8px;
             border: 1px solid var(--cor-borda);
+            width: 100%;
+            max-width: 800px;
+            text-align: center;
         }
 
         #footer {
-            text-align: right;
+            text-align: center;
             margin-top: 30px;
             font-size: 0.8em;
             color: var(--cor-texto-claro);
+            width: 100%;
         }
 
         .no-copy {
@@ -192,6 +216,8 @@
             padding: 15px;
             margin-bottom: 15px;
             box-shadow: var(--sombra-padrao);
+            width: 100%;
+            max-width: 800px;
         }
 
         .rubrica-card {
@@ -243,6 +269,11 @@
         /* Menu de materiais */
         .menu-container {
             margin: 20px 0;
+            width: 100%;
+            max-width: 800px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
         }
 
         .menu-toggle {
@@ -255,6 +286,7 @@
             list-style: none;
             padding: 0;
             margin: 0;
+            width: 100%;
         }
 
         .menu-list a {
@@ -280,6 +312,13 @@
             display: block;
         }
 
+        .attention-box {
+            width: 100%;
+            max-width: 800px;
+            text-align: center;
+            margin: 15px 0;
+        }
+
         /* Responsividade */
         @media (max-width: 768px) {
             .button-grid {
@@ -292,7 +331,13 @@
             
             button {
                 width: 100%;
-                margin-right: 0;
+                max-width: 300px;
+                margin: 0 0 10px 0;
+            }
+            
+            .menu-list a {
+                flex-direction: column;
+                text-align: center;
             }
         }
     </style>
@@ -300,36 +345,42 @@
      crossorigin="anonymous"></script>
 </head>
 <body>
-    <div class="container">
+    <div class="main-content">
         <h1><img src="../imagens/rh_bahia.png" width="50" height="35"> Filtro de Rubricas e Isolamento de Valores</h1>
         
         <textarea id="inputText" placeholder="Insira a lista bruta aqui..."></textarea>
         
-        <!-- BOTÕES PRINCIPAIS -->
-        <button onclick="buscarRubricas()">Buscar</button>
-        
-        <!-- GRID DE BOTÕES -->
-        <div class="button-grid">
-            <button onclick="gerarTabelaGeral()" class="btn-important">Gerar Tabela GERAL</button>
-            <button onclick="buscarRubricas()">Tabela de Proventos por Data</button>
-            <button onclick="gerarTabelaMensalidades7033()">Tabela TITULAR</button>
-            <button onclick="gerarTabelaMensalidades7035()">Tabela CÔNJUGE</button>
-            <button onclick="gerarTabelaMensalidades7038()">Tabela AGREGADO JOVEM</button>
-            <button onclick="gerarTabelaMensalidades7039()">Tabela AGREGADO MAIOR</button>
-            <button onclick="gerarTabelaMensalidades7034()">Tabela DEPENDENTE</button>
-            <button onclick="gerarTabelaMensalidades7037()">Tabela ACOMODAÇÃO</button>
-            <button onclick="gerarTabelaMensalidades7040()">Tabela CO-PARTICIPÇÃO</button>
-            <button onclick="gerarTabelaMensalidades7088()">Tabela PARC. RISCO TITULAR</button>
-            <button onclick="gerarTabelaMensalidades7090()">Tabela PARC. RISCO CÔNJUGE</button>
-            <button onclick="gerarTabelaMensalidades7089()">Tabela PARC. RISCO DEPENDENTE</button>
-            <button onclick="gerarTabelaMensalidades7091()">Tabela PARC. RISCO AGREGADO</button>
+        <div class="button-container">
+            <!-- BOTÕES PRINCIPAIS -->
+            <div>
+                <button onclick="buscarRubricas()">Buscar</button>
+                <button onclick="gerarTabelaGeral()" class="btn-important">Gerar Tabela GERAL</button>
+            </div>
+            
+            <!-- GRID DE BOTÕES -->
+            <div class="button-grid">
+                <button onclick="buscarRubricas()">Tabela de Proventos por Data</button>
+                <button onclick="gerarTabelaMensalidades7033()">Tabela TITULAR</button>
+                <button onclick="gerarTabelaMensalidades7035()">Tabela CÔNJUGE</button>
+                <button onclick="gerarTabelaMensalidades7038()">Tabela AGREGADO JOVEM</button>
+                <button onclick="gerarTabelaMensalidades7039()">Tabela AGREGADO MAIOR</button>
+                <button onclick="gerarTabelaMensalidades7034()">Tabela DEPENDENTE</button>
+                <button onclick="gerarTabelaMensalidades7037()">Tabela ACOMODAÇÃO</button>
+                <button onclick="gerarTabelaMensalidades7040()">Tabela CO-PARTICIPÇÃO</button>
+                <button onclick="gerarTabelaMensalidades7088()">Tabela PARC. RISCO TITULAR</button>
+                <button onclick="gerarTabelaMensalidades7090()">Tabela PARC. RISCO CÔNJUGE</button>
+                <button onclick="gerarTabelaMensalidades7089()">Tabela PARC. RISCO DEPENDENTE</button>
+                <button onclick="gerarTabelaMensalidades7091()">Tabela PARC. RISCO AGREGADO</button>
+            </div>
+            
+            <!-- BOTÕES ESPECIAIS -->
+            <div>
+                <button onclick="gerarTabelaMensalidades7049()" class="btn-alert">Tabela RETROATIVO</button>
+                <button onclick="gerarTabelaMensalidades7044()" class="btn-alert">Tabela RESTITUIÇÕES</button>
+                <!--<button onclick="analisarMultiplasCobrancas()" class="btn-important">Analisar Descontos Planserv</button>
+                <button onclick="gerarTabelaAnaliseAprofundada()">Tabela de Análise Aprofundada</button>-->
+            </div>
         </div>
-        
-        <!-- BOTÕES ESPECIAIS -->
-        <button onclick="gerarTabelaMensalidades7049()" class="btn-alert">Tabela RETROATIVO</button>
-        <button onclick="gerarTabelaMensalidades7044()" class="btn-alert">Tabela RESTITUIÇÕES</button>
-        <!--<button onclick="analisarMultiplasCobrancas()" class="btn-important">Analisar Descontos Planserv</button>-->
-        <!--<button onclick="gerarTabelaAnaliseAprofundada()">Tabela de Análise Aprofundada</button>-->
         
         <!-- MENU DE MATERIAIS -->
         <div class="menu-container">
@@ -344,12 +395,14 @@
         </div>
         
         <!-- INFORMATIVOS -->
-        <h2>⚠️ ATENÇÃO</h2>
-        <p>Sempre verifique se não há restituições ou retroativos nos contracheques. Basta clicar nos botões "Gerar Tabela RESTITUIÇÕES" e "Gerar Tabela RETROATIVO"</p>
-        <p>Necessário verificar as RUBRICAS que incidem somente a partir de JUNHO 2024 <strong class="destaque_vermelho">para REDAs</strong></p>
+        <div class="attention-box">
+            <h2>⚠️ ATENÇÃO</h2>
+            <p>Sempre verifique se não há restituições ou retroativos nos contracheques. Basta clicar nos botões "Gerar Tabela RESTITUIÇÕES" e "Gerar Tabela RETROATIVO"</p>
+            <p>Necessário verificar as RUBRICAS que incidem somente a partir de JUNHO 2024 <strong class="destaque_vermelho">para REDAs</strong></p>
+        </div>
         
         <!-- ÁREA DE RESULTADOS -->
-        <div id="topTables"></div>
+        <div id="topTables" style="width: 100%;"></div>
         <div id="result" class="no-copy"></div>
         <div id="footer">Criado por Marcos Oliveira</div>
     </div>
