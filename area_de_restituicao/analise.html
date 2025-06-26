@@ -282,275 +282,180 @@
             return 0;
         }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-        
-function determinarQuantidadePessoas(rubrica, valor) {
-    if (rubricasUnicas.includes(rubrica)) {
-        return 1; // Rubricas que são sempre individuais
-    }
-
-    if (rubrica === "7039") {
-        // Lógica específica para Planserv Agregado Maior
-        // Obtém o valor do titular (7033) no mesmo mês (precisamos passar esse valor para a função)
-        // Como não temos acesso direto aqui, precisamos modificar a chamada desta função
-        // para incluir o valor do titular quando for rubrica 7039
-        // Esta é uma limitação da estrutura atual - precisaríamos modificar a função analisarDescontos()
-        // para passar o valor do titular quando chamar determinarQuantidadePessoas() para rubrica 7039
-        
-        // Solução temporária: assumir que o valor do titular está em valoresReferencia["7033"]
-        // Mas isso não é ideal, pois o valor do titular pode variar por mês
-        const valorTitular = valoresReferencia["7033"] ? valoresReferencia["7033"][0] : 0;
-        if (valorTitular > 0) {
-            return Math.round(valor / valorTitular);
-        }
-        return 1;
-    }
-
-    const valoresRef = valoresReferencia[rubrica];
-    if (!valoresRef) return 1;
-
-    // Restante da função permanece igual...
-    // Lógica especial para Planserv/Dependente (7034) - valores exatos
-    if (rubrica === "7034") {
-        // Verifica se o valor é exatamente igual a algum valor de referência
-        if (valoresRef.includes(valor)) {
-            return 1;
-        }
-        
-        // Verifica se é múltiplo exato de algum valor de referência
-        for (const ref of valoresRef) {
-            if (valor % ref === 0) {
-                return valor / ref;
+        function determinarQuantidadePessoas(rubrica, valor) {
+            if (rubricasUnicas.includes(rubrica)) {
+                return 1; // Rubricas que são sempre individuais
             }
+
+            const valoresRef = valoresReferencia[rubrica];
+            if (!valoresRef) return 1;
+
+            // Lógica especial para Planserv/Dependente (7034) - valores exatos
+            if (rubrica === "7034") {
+                // Verifica se o valor é exatamente igual a algum valor de referência
+                if (valoresRef.includes(valor)) {
+                    return 1;
+                }
+                
+                // Verifica se é múltiplo exato de algum valor de referência
+                for (const ref of valoresRef) {
+                    if (valor % ref === 0) {
+                        return valor / ref;
+                    }
+                }
+                
+                // Se não encontrou correspondência exata, retorna "???"
+                return "???";
+            }
+
+            // Lógica padrão para outras rubricas
+            let menorDiferenca = Infinity;
+            let valorRef = valoresRef[0];
+
+            for (const ref of valoresRef) {
+                const diferenca = Math.abs(valor - ref);
+                if (diferenca < menorDiferenca) {
+                    menorDiferenca = diferenca;
+                    valorRef = ref;
+                }
+            }
+
+            const quantidade = Math.round(valor / valorRef);
+            return quantidade > 0 ? quantidade : 1;
         }
-        
-        // Se não encontrou correspondência exata, retorna "X"
-        return "X";
-    }
-
-    // Lógica padrão para outras rubricas
-    let menorDiferenca = Infinity;
-    let valorRef = valoresRef[0];
-
-    for (const ref of valoresRef) {
-        const diferenca = Math.abs(valor - ref);
-        if (diferenca < menorDiferenca) {
-            menorDiferenca = diferenca;
-            valorRef = ref;
-        }
-    }
-
-    const quantidade = Math.round(valor / valorRef);
-    return quantidade > 0 ? quantidade : 1;
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-        
 
         function formatarMoeda(valor) {
             return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
         }
 
+        function analisarDescontos() {
+            const inputText = document.getElementById('inputText').value;
+            const sections = {};
 
-
-
-
-
-
-
-
-
-
-
-        
-function analisarDescontos() {
-    const inputText = document.getElementById('inputText').value;
-    const sections = {};
-
-    // Divide o texto em seções por mês/ano
-    mesesAnos.forEach(mesAno => {
-        const regex = new RegExp(`${mesAno}(.*?)((?=${mesesAnos.join('|')})|$)`, 's');
-        const match = inputText.match(regex);
-        if (match) {
-            sections[mesAno] = match[1].trim();
-        }
-    });
-
-    const container = document.getElementById('result');
-    container.innerHTML = ''; // Limpa resultados anteriores
-
-    // Objetos para armazenar dados
-    const presencaRubricas = {};
-    const valoresRubricas = {};
-    const pessoasPorRubrica = {};
-    const valoresEsperadosRubrica = {}; // Novo objeto para armazenar valores esperados
-    const remuneracaoBrutaPorMes = {};
-
-    // Inicializa os objetos
-    Object.keys(rubricasPlanserv).forEach(rubrica => {
-        presencaRubricas[rubrica] = {};
-        valoresRubricas[rubrica] = {};
-        pessoasPorRubrica[rubrica] = {};
-        valoresEsperadosRubrica[rubrica] = {};
-    });
-
-    // Processa cada mês
-    Object.entries(sections).forEach(([mesAno, data]) => {
-        const lines = data.split('\n');
-        let totalProventos = 0;
-
-        // Calcula remuneração bruta
-        lines.forEach(line => {
-            const rubrica = line.substring(0, 4);
-            if (['0001', '0002', '0041', '0042', '0043', '0046', '0047', '0048', '0051', '0052', '0053', '0055', '0056', '0057', '0058', '005P', '0060', '0061', '0062', '0063', '00P1', '00P4', '00P5', '00P6', '00P7', '015P', '01P0', '4025', '4026', '4028', '4033', '4035', '4057', '4058', '7013', '7082', '9913', '/T80', '0016', '0017', '0J79', '0J79', '1J27', '1J31', '1J33', '1J35', '1J36', '1J45', '1J46', '2305', '3035', '3036'].includes(rubrica)) {
-                const values = line.match(/\d{1,3}(?:\.\d{3})*,\d{2}/g);
-                if (values && values[0]) {
-                    totalProventos += parseFloat(values[0].replace(/\./g, '').replace(',', '.'));
+            // Divide o texto em seções por mês/ano
+            mesesAnos.forEach(mesAno => {
+                const regex = new RegExp(`${mesAno}(.*?)((?=${mesesAnos.join('|')})|$)`, 's');
+                const match = inputText.match(regex);
+                if (match) {
+                    sections[mesAno] = match[1].trim();
                 }
-            }
-        });
+            });
 
-        remuneracaoBrutaPorMes[mesAno] = totalProventos;
+            const container = document.getElementById('result');
+            container.innerHTML = ''; // Limpa resultados anteriores
 
-        // Verifica descontos do Planserv
-        Object.keys(rubricasPlanserv).forEach(rubrica => {
-            const valor = extrairValorRubrica(data, rubrica);
-            if (valor > 0) {
-                presencaRubricas[rubrica][mesAno] = true;
-                valoresRubricas[rubrica][mesAno] = valor;
-                
-                // Lógica especial para rubrica 7034 (Planserv/Dependente)
-                if (rubrica === "7034") {
-                    let encontrou = false;
-                    let valorEsperado = null;
-                    
-                    // Verifica se o valor é exatamente igual a algum valor de referência
-                    for (const ref of valoresReferencia[rubrica]) {
-                        if (Math.abs(valor - ref) < 0.01) { // Comparação com tolerância mínima para float
-                            pessoasPorRubrica[rubrica][mesAno] = 1;
-                            valoresEsperadosRubrica[rubrica][mesAno] = ref;
-                            encontrou = true;
-                            break;
+            // Objetos para armazenar dados
+            const presencaRubricas = {};
+            const valoresRubricas = {};
+            const pessoasPorRubrica = {};
+            const valoresEsperadosRubrica = {};
+            const remuneracaoBrutaPorMes = {};
+
+            // Inicializa os objetos
+            Object.keys(rubricasPlanserv).forEach(rubrica => {
+                presencaRubricas[rubrica] = {};
+                valoresRubricas[rubrica] = {};
+                pessoasPorRubrica[rubrica] = {};
+                valoresEsperadosRubrica[rubrica] = {};
+            });
+
+            // Processa cada mês
+            Object.entries(sections).forEach(([mesAno, data]) => {
+                const lines = data.split('\n');
+                let totalProventos = 0;
+
+                // Calcula remuneração bruta
+                lines.forEach(line => {
+                    const rubrica = line.substring(0, 4);
+                    if (['0001', '0002', '0041', '0042', '0043', '0046', '0047', '0048', '0051', '0052', '0053', '0055', '0056', '0057', '0058', '005P', '0060', '0061', '0062', '0063', '00P1', '00P4', '00P5', '00P6', '00P7', '015P', '01P0', '4025', '4026', '4028', '4033', '4035', '4057', '4058', '7013', '7082', '9913', '/T80', '0016', '0017', '0J79', '0J79', '1J27', '1J31', '1J33', '1J35', '1J36', '1J45', '1J46', '2305', '3035', '3036'].includes(rubrica)) {
+                        const values = line.match(/\d{1,3}(?:\.\d{3})*,\d{2}/g);
+                        if (values && values[0]) {
+                            totalProventos += parseFloat(values[0].replace(/\./g, '').replace(',', '.'));
                         }
                     }
-                    
-                    // Se não encontrou, verifica múltiplos exatos
-                    if (!encontrou) {
-                        for (const ref of valoresReferencia[rubrica]) {
-                            const multiplicador = Math.round(valor / ref);
-                            if (Math.abs(valor - (ref * multiplicador)) < 0.01) {
-                                pessoasPorRubrica[rubrica][mesAno] = multiplicador;
-                                valoresEsperadosRubrica[rubrica][mesAno] = ref * multiplicador;
-                                encontrou = true;
-                                break;
+                });
+
+                remuneracaoBrutaPorMes[mesAno] = totalProventos;
+
+                // Verifica descontos do Planserv
+                Object.keys(rubricasPlanserv).forEach(rubrica => {
+                    const valor = extrairValorRubrica(data, rubrica);
+                    if (valor > 0) {
+                        presencaRubricas[rubrica][mesAno] = true;
+                        valoresRubricas[rubrica][mesAno] = valor;
+                        
+                        if (rubrica === "7039") {
+                            // Lógica específica para Planserv Agregado Maior
+                            const valorTitular = valoresRubricas["7033"][mesAno] || 0;
+                            if (valorTitular > 0) {
+                                const quantidade = Math.round(valor / valorTitular);
+                                pessoasPorRubrica[rubrica][mesAno] = quantidade > 0 ? quantidade : "???";
+                            } else {
+                                pessoasPorRubrica[rubrica][mesAno] = "???";
                             }
+                        } else if (rubrica === "7034") {
+                            // Lógica especial para Planserv/Dependente
+                            let encontrou = false;
+                            
+                            for (const ref of valoresReferencia[rubrica]) {
+                                if (Math.abs(valor - ref) < 0.01) {
+                                    pessoasPorRubrica[rubrica][mesAno] = 1;
+                                    valoresEsperadosRubrica[rubrica][mesAno] = ref;
+                                    encontrou = true;
+                                    break;
+                                }
+                            }
+                            
+                            if (!encontrou) {
+                                for (const ref of valoresReferencia[rubrica]) {
+                                    const multiplicador = Math.round(valor / ref);
+                                    if (Math.abs(valor - (ref * multiplicador)) < 0.01) {
+                                        pessoasPorRubrica[rubrica][mesAno] = multiplicador;
+                                        valoresEsperadosRubrica[rubrica][mesAno] = ref * multiplicador;
+                                        encontrou = true;
+                                        break;
+                                    }
+                                }
+                            }
+                            
+                            if (!encontrou) {
+                                pessoasPorRubrica[rubrica][mesAno] = "???";
+                                valoresEsperadosRubrica[rubrica][mesAno] = "Valor não padrão";
+                            }
+                        } else {
+                            pessoasPorRubrica[rubrica][mesAno] = determinarQuantidadePessoas(rubrica, valor);
                         }
+                    } else {
+                        presencaRubricas[rubrica][mesAno] = false;
                     }
-                    
-                    // Se não encontrou correspondência exata
-                    if (!encontrou) {
-                        pessoasPorRubrica[rubrica][mesAno] = "X";
-                        valoresEsperadosRubrica[rubrica][mesAno] = "Valor não padrão";
-                    }
-                } else {
-                    // Lógica normal para outras rubricas
+                });
+            });
 
+            // Ordena os meses cronologicamente
+            const mesesOrdenados = Object.keys(sections).sort((a, b) => {
+                return converterParaDataNumerica(a) - converterParaDataNumerica(b);
+            });
 
-
-
-                    
-if (rubrica === "7039") {
-    // Obtém o valor do titular (7033) no mesmo mês
-    const valorTitular = valoresRubricas["7033"][mesAno] || 0;
-    pessoasPorRubrica[rubrica][mesAno] = valorTitular > 0 ? Math.round(valor / valorTitular) : 1;
-} else {
-    pessoasPorRubrica[rubrica][mesAno] = determinarQuantidadePessoas(rubrica, valor);
-}              
+            // Exibe resumo da remuneração bruta
+            if (mesesOrdenados.length > 0) {
+                const primeiraData = converterDataParaNumerico(mesesOrdenados[0]);
+                const ultimaData = converterDataParaNumerico(mesesOrdenados[mesesOrdenados.length - 1]);
                 
-                
-                
-                
-                
-                }
-            } else {
-                presencaRubricas[rubrica][mesAno] = false;
+                const summaryDiv = document.createElement('div');
+                summaryDiv.className = 'summary-card';
+                summaryDiv.innerHTML = `
+                    <h2>Resumo Financeiro</h2>
+                    <p>Período analisado: <span class="highlight">${primeiraData}</span> a <span class="highlight">${ultimaData}</span></p>
+                    <p>Total de meses processados: <span class="highlight">${mesesOrdenados.length}</span></p>
+                    <div class="remuneracao-bruta">
+                        <p>Remuneração bruta média no período: <span class="highlight">${formatarMoeda(calcularMedia(remuneracaoBrutaPorMes))}</span></p>
+                        <p>Maior remuneração: <span class="highlight">${formatarMoeda(encontrarMaiorValor(remuneracaoBrutaPorMes))}</span></p>
+                        <p>Menor remuneração: <span class="highlight">${formatarMoeda(encontrarMenorValor(remuneracaoBrutaPorMes))}</span></p>
+                    </div>
+                `;
+                container.appendChild(summaryDiv);
             }
-        });
-    });
 
-    // Ordena os meses cronologicamente
-    const mesesOrdenados = Object.keys(sections).sort((a, b) => {
-        return converterParaDataNumerica(a) - converterParaDataNumerica(b);
-    });
-
-    // Exibe resumo da remuneração bruta
-    if (mesesOrdenados.length > 0) {
-        const primeiraData = converterDataParaNumerico(mesesOrdenados[0]);
-        const ultimaData = converterDataParaNumerico(mesesOrdenados[mesesOrdenados.length - 1]);
-        
-        const summaryDiv = document.createElement('div');
-        summaryDiv.className = 'summary-card';
-        summaryDiv.innerHTML = `
-            <h2>Resumo Financeiro</h2>
-            <p>Período analisado: <span class="highlight">${primeiraData}</span> a <span class="highlight">${ultimaData}</span></p>
-            <p>Total de meses processados: <span class="highlight">${mesesOrdenados.length}</span></p>
-            <div class="remuneracao-bruta">
-                <p>Remuneração bruta média no período: <span class="highlight">${formatarMoeda(calcularMedia(remuneracaoBrutaPorMes))}</span></p>
-                <p>Maior remuneração: <span class="highlight">${formatarMoeda(encontrarMaiorValor(remuneracaoBrutaPorMes))}</span></p>
-                <p>Menor remuneração: <span class="highlight">${formatarMoeda(encontrarMenorValor(remuneracaoBrutaPorMes))}</span></p>
-            </div>
-        `;
-        container.appendChild(summaryDiv);
-    }
-
-
-
-
-
-
-
-            
             // Analisa cada rubrica
             Object.entries(rubricasPlanserv).forEach(([rubrica, descricao]) => {
                 const mesesComRubrica = mesesOrdenados.filter(mesAno => presencaRubricas[rubrica][mesAno]);
@@ -632,38 +537,22 @@ if (rubrica === "7039") {
                     const valor = valoresRubricas[rubrica][mesAno] || 0;
                     const pessoas = pessoasPorRubrica[rubrica][mesAno] || 0;
 
-
-
-
-
-
-
-
-                    
-rubricaHTML += `
-    <div class="month-indicator ${status}">
-        ${meses[mesAno.split('/')[0]].substring(0, 3)}/${mesAno.split('/')[1].substring(2)}
-        ${presente ? (
-            pessoas === "X" ? '<span class="people-count error" title="Valor não corresponde a múltiplos exatos">X</span>' :
-            pessoas > 1 ? `<span class="people-count">${pessoas}</span>` : ''
-        ) : ''}
-        <div class="tooltip">
-            ${converterDataParaNumerico(mesAno)}: ${presente ? formatarMoeda(valor) : 'Não cobrado'}
-            ${presente && pessoas !== "X" && pessoas > 1 ? ` (${pessoas} pessoa${pessoas > 1 ? 's' : ''})` : ''}
-            ${presente && pessoas === "X" ? '<br><span style="color:#e74c3c">Valor não corresponde a múltiplos exatos</span>' : ''}
-            ${rubrica === "7034" && presente && pessoas !== "X" ? `<br>Valor por pessoa: ${formatarMoeda(valor / pessoas)}` : ''}
-            ${rubrica === "7037" && presente ? `<br>Valor esperado: R$65,00` : ''}
-        </div>
-    </div>
-`;
-
-
-
-
-
-
-
-                    
+                    rubricaHTML += `
+                        <div class="month-indicator ${status}">
+                            ${meses[mesAno.split('/')[0]].substring(0, 3)}/${mesAno.split('/')[1].substring(2)}
+                            ${presente ? (
+                                pessoas === "???" ? '<span class="people-count error" title="Não foi possível determinar a quantidade">???</span>' :
+                                pessoas > 1 ? `<span class="people-count">${pessoas}</span>` : ''
+                            ) : ''}
+                            <div class="tooltip">
+                                ${converterDataParaNumerico(mesAno)}: ${presente ? formatarMoeda(valor) : 'Não cobrado'}
+                                ${presente && pessoas !== "???" && pessoas > 1 ? ` (${pessoas} pessoa${pessoas > 1 ? 's' : ''})` : ''}
+                                ${presente && pessoas === "???" ? '<br><span style="color:#e74c3c">Não foi possível determinar a quantidade</span>' : ''}
+                                ${rubrica === "7034" && presente && pessoas !== "???" ? `<br>Valor por pessoa: ${formatarMoeda(valor / pessoas)}` : ''}
+                                ${rubrica === "7037" && presente ? `<br>Valor esperado: R$65,00` : ''}
+                            </div>
+                        </div>
+                    `;
                 });
                 rubricaHTML += `</div>`;
 
@@ -673,13 +562,14 @@ rubricaHTML += `
                     let mesesComMultiplos = [];
                     
                     mesesComRubrica.forEach(mesAno => {
-                        if (pessoasPorRubrica[rubrica][mesAno] > maxPessoas) {
-                            maxPessoas = pessoasPorRubrica[rubrica][mesAno];
+                        const pessoas = pessoasPorRubrica[rubrica][mesAno];
+                        if (pessoas !== "???" && pessoas > maxPessoas) {
+                            maxPessoas = pessoas;
                         }
-                        if (pessoasPorRubrica[rubrica][mesAno] > 1) {
+                        if (pessoas !== "???" && pessoas > 1) {
                             mesesComMultiplos.push({
                                 mes: mesAno,
-                                pessoas: pessoasPorRubrica[rubrica][mesAno],
+                                pessoas: pessoas,
                                 valor: valoresRubricas[rubrica][mesAno]
                             });
                         }
