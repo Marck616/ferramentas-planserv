@@ -311,13 +311,25 @@ function determinarQuantidadePessoas(rubrica, valor) {
 
     if (rubrica === "7039") {
         // Lógica específica para Planserv Agregado Maior
-        const valorReferencia = valoresReferencia["7033"] || 0;
-        return valorReferencia > 0 ? Math.round(valor / valorReferencia) : 1;
+        // Obtém o valor do titular (7033) no mesmo mês (precisamos passar esse valor para a função)
+        // Como não temos acesso direto aqui, precisamos modificar a chamada desta função
+        // para incluir o valor do titular quando for rubrica 7039
+        // Esta é uma limitação da estrutura atual - precisaríamos modificar a função analisarDescontos()
+        // para passar o valor do titular quando chamar determinarQuantidadePessoas() para rubrica 7039
+        
+        // Solução temporária: assumir que o valor do titular está em valoresReferencia["7033"]
+        // Mas isso não é ideal, pois o valor do titular pode variar por mês
+        const valorTitular = valoresReferencia["7033"] ? valoresReferencia["7033"][0] : 0;
+        if (valorTitular > 0) {
+            return Math.round(valor / valorTitular);
+        }
+        return 1;
     }
 
     const valoresRef = valoresReferencia[rubrica];
     if (!valoresRef) return 1;
 
+    // Restante da função permanece igual...
     // Lógica especial para Planserv/Dependente (7034) - valores exatos
     if (rubrica === "7034") {
         // Verifica se o valor é exatamente igual a algum valor de referência
@@ -332,7 +344,7 @@ function determinarQuantidadePessoas(rubrica, valor) {
             }
         }
         
-        // Se não encontrou correspondência exata, retorna "X" (que será tratado depois)
+        // Se não encontrou correspondência exata, retorna "X"
         return "X";
     }
 
@@ -483,7 +495,23 @@ function analisarDescontos() {
                     }
                 } else {
                     // Lógica normal para outras rubricas
-                    pessoasPorRubrica[rubrica][mesAno] = determinarQuantidadePessoas(rubrica, valor);
+
+
+
+
+                    
+if (rubrica === "7039") {
+    // Obtém o valor do titular (7033) no mesmo mês
+    const valorTitular = valoresRubricas["7033"][mesAno] || 0;
+    pessoasPorRubrica[rubrica][mesAno] = valorTitular > 0 ? Math.round(valor / valorTitular) : 1;
+} else {
+    pessoasPorRubrica[rubrica][mesAno] = determinarQuantidadePessoas(rubrica, valor);
+}              
+                
+                
+                
+                
+                
                 }
             } else {
                 presencaRubricas[rubrica][mesAno] = false;
