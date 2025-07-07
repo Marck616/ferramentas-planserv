@@ -479,7 +479,7 @@ function analisarDescontos() {
                     if (!encontrou) {
                         for (const ref of valoresReferencia[rubrica]) {
                             const multiplicador = Math.round(valor / ref);
-                            if (Math.abs(valor - (ref * multiplicador)) < 0.01) {
+                            if (Math.abs(valor - (ref * multiplicador)) < 0.005) {
                                 pessoasPorRubrica[rubrica][mesAno] = multiplicador;
                                 valoresEsperadosRubrica[rubrica][mesAno] = ref * multiplicador;
                                 encontrou = true;
