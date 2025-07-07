@@ -467,7 +467,7 @@ function analisarDescontos() {
                     
                     // Verifica se o valor é exatamente igual a algum valor de referência
                     for (const ref of valoresReferencia[rubrica]) {
-                        if (Math.abs(valor - ref) < 0.01) { // Comparação com tolerância mínima para float
+                        if (Math.abs(valor - ref) < 0.005) { // Comparação com tolerância mínima para float
                             pessoasPorRubrica[rubrica][mesAno] = 1;
                             valoresEsperadosRubrica[rubrica][mesAno] = ref;
                             encontrou = true;
