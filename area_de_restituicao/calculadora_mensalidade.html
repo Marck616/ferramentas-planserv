@@ -475,29 +475,59 @@
             // Adicionar linhas de dados
             resultsData.forEach(rowData => {
                 const row = document.createElement('tr');
-                
-                // Adicionar célula de data se existir
-                if (hasDates) {
-                    const dateCell = document.createElement('td');
-                    dateCell.className = 'nao-copiavel';
-                    dateCell.textContent = rowData.data;
-                    row.appendChild(dateCell);
-                }
-                
-                // Adicionar células de valores
-                rowData.values.forEach((value, index) => {
-                    const valueCell = document.createElement('td');
-                    valueCell.textContent = value.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-                    if (index === 0) {
-                        valueCell.classList.add(`tabela${rowData.tabela}`);
-                    }
-                    row.appendChild(valueCell);
-                });
-                
-                tbody.appendChild(row);
-            });
-        }
 
+
+
+
+
+
+
+
+
+
+                
+
+
+                
+            // Adicionar célula de data se existir
+            if (hasDates) {
+                const dateCell = document.createElement('td');
+                dateCell.className = 'nao-copiavel';
+                dateCell.textContent = rowData.data;
+                
+                // Adicionar a barra colorida à célula de data
+                dateCell.classList.add(`tabela${rowData.tabela}`);
+                row.appendChild(dateCell);
+            }
+            
+            // Adicionar células de valores
+            rowData.values.forEach((value, index) => {
+                const valueCell = document.createElement('td');
+                valueCell.textContent = value.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                row.appendChild(valueCell);
+            });
+            
+            tbody.appendChild(row);
+        });
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
+
+
+        
         function calcular(tipo) {
             const valoresInput = document.getElementById('valores').value.trim();
             const linhas = valoresInput.split('\n');
