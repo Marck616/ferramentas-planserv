@@ -1,3 +1,30 @@
+
+
+
+    //CONTROLE DE ZOOM DOS IFRAMES DOS PDFS///
+
+        // Atualiza o valor do zoom quando o controle deslizante é ajustado
+        const zoomSlider = document.getElementById('zoomSlider');
+        const zoomValue = document.getElementById('zoomValue');
+
+        zoomSlider.addEventListener('input', () => {
+            zoomValue.textContent = `${zoomSlider.value}px`;
+            ajustarTamanhoPDFs(zoomSlider.value);
+        });
+
+        // Ajusta o tamanho dos PDFs exibidos
+        function ajustarTamanhoPDFs(tamanho) {
+            const iframes = document.querySelectorAll('.pdf-item iframe');
+            iframes.forEach(iframe => {
+                iframe.style.width = `${tamanho}px`;
+                iframe.style.height = `${tamanho}px`;
+            });
+        }
+
+    //CONTROLE DE ZOOM DOS IFRAMES DOS PDFS///
+
+
+
     let pdfCounter = 0;
     let pdfUrls = []; // Armazenará todas as URLs dos PDFs para junção posterior
 
