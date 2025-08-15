@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>PDFs Maida</title>
+    <script src="https://unpkg.com/pdf-lib@^1.16.0/dist/pdf-lib.min.js"></script>
+    <script src="https://unpkg.com/downloadjs@1.4.7"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.14.0/Sortable.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f4f8ff;
+            color: #333;
+            text-align: center;
+        }
+
+        header {
+            background: linear-gradient(90deg, #0062ff, #00a3ff);
+            color: white;
+            padding: 40px 20px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        header p {
+            margin-top: 10px;
+            font-size: 1.1rem;
+            max-width: none;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        main {
+            display: flex;
+            justify-content: center;
+            padding: 30px 20px;
+            gap: 20px;
+            position: relative;
+        }
+        
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: none;
+            flex-grow: 1;
+        }
+
+        .panel {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: left;
+        }
+
+        .panel h2 {
+            color: #0062ff;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        .custom-file-upload {
+            border: 2px dashed #00a3ff;
+            border-radius: 10px;
+            background: #e6f4ff;
+            cursor: pointer;
+            padding: 20px;
+            display: block;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .custom-file-upload:hover {
+            background-color: #d1eaff;
+        }
+
+        button {
+            background: linear-gradient(90deg, #0062ff, #00a3ff);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background: linear-gradient(90deg, #0050cc, #0080cc);
+            transform: scale(1.05);
+        }
+
+        .controls-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            min-width: 200px;
+            max-height: fit-content;
+            margin-top: 20px;
+        }
+
+        .controls-container button {
+            width: 100%;
+        }
+
+        #pdfList, #divResultList, #convertFileList {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .pdf-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            cursor: move;
+            position: relative;
+            transition: all 0.2s ease;
+            margin-top: 20px;
+        }
+
+        .pdf-item:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transform: translateY(-2px);
+        }
+
+        .pdf-preview-container {
+            position: relative;
+            width: 100%;
+            height: 0;
+            padding-bottom: 141.42%;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .pdf-preview-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: white;
+        }
+
+        .pdf-info {
+            width: 100%;
+            text-align: center;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        
+        .pdf-info .file-name {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .delete-btn {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: #ff4d4d;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            border: none;
+            padding: 0;
+            z-index: 2;
+        }
+
+        .delete-btn:hover {
+            background: #ff1a1a;
+            transform: scale(1.1);
+        }
+
+        footer {
+            margin-top: 40px;
+            background: #002e66;
+            color: white;
+            padding: 15px;
+            font-size: 0.9rem;
+            padding-left: 200px; /* Espaçamento esquerdo */
+            padding-right: 200px; /* Espaçamento direito */
+        }
+
+
+
+        /* Controles de Zoom */
+        .zoom-controls {
+            position: fixed;
+            right: 20px;
+            top: 85%;
+            transform: translateY(-50%);
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .zoom-controls button {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.0rem;
+        }
+
+        .zoom-value {
+            font-weight: bold;
+            color: #0062ff;
+        }
+
+        .zoom-slider {
+            writing-mode: bt-lr;
+            -webkit-appearance: slider-vertical;
+            width: 8px;
+            height: 100px;
+            padding: 0 5px;
+        }
+
+        .action-toggle-buttons {
+            display: flex;
+            flex-direction: column;  /* Muda a direção para coluna */
+            gap: 10px;
+            margin-bottom: 20px;
+            margin-top: 20px;            /* Espaço acima do container */
+
+        }
+
+        .action-toggle-buttons button {
+            padding: 10px 20px;
+            border-radius: 20px;
+            background-color: #e6f4ff;
+            color: #a5a6a6;
+            font-weight: bold;
+            width: 200px;           /* Largura fixa para uniformidade */
+
+        }
+
+        .action-toggle-buttons button.active {
+            background: linear-gradient(90deg, #0062ff, #00a3ff);
+            color: white;
+        }
+        
+        .image-preview {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        /* Estilo para dispositivos móveis */
+        @media (max-width: 768px) {
+            main {
+                flex-direction: column;
+            }
+            
+            .controls-container {
+                margin-top: 20px;
+                margin-bottom: 20px;  
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .controls-container button {
+                width: auto;
+                margin-top: 20px;
+            }
+            
+            .zoom-controls {
+                position: static;
+                transform: none;
+                flex-direction: row;
+                margin-top: 20px;
+                justify-content: center;
+            }
+            
+            .zoom-slider {
+                writing-mode: lr-tb;
+                width: 150px;
+                height: 8px;
+            }
+
+
+
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>PDFs Maida</h1>
+        <p>Combine, separe ou converta múltiplos arquivos para PDF diretamente no seu navegador, sem enviar nada para a internet.</p>
+    </header>
+
+    <main>
+
+            <div class="action-toggle-buttons">
+                <button id="toggleMergeBtn" class="active">Unir PDFs</button>
+                <button id="toggleSplitBtn">Separar PDFs</button>
+                <button id="toggleConvertBtn">Converter para PDF</button>
+            </div>
+
+        <div class="container">
+
+            <div id="mergeSection">
+                <div class="panel file-selection-panel">
+                    <h2>1. Selecione os PDFs para Unir</h2>
+                    <label for="pdfInput" class="custom-file-upload">
+                        Clique aqui ou arraste arquivos para começar
+                    </label>
+                    <input type="file" id="pdfInput" multiple accept=".pdf">
+                </div>
+
+                <div class="panel file-list-panel" style="display: none;">
+                    <h2>2. Visualização e Ordenação</h2>
+                     
+
+                    <div class="controls-container">
+                    <button id="mergeButton">Unir PDFs</button>
+                    <button id="addMoreFilesBtn">Adicionar mais arquivos</button>
+                    </div>
+
+
+                    <ul id="pdfList" class="sortable"></ul>
+                </div>
+            </div>
+
+            <div id="splitSection" style="display: none;">
+                <div class="panel div-selection-panel">
+                    <h2>1. Selecione um PDF para Separar</h2>
+                    <label for="divPdfInput" class="custom-file-upload">
+                        Clique aqui ou arraste o arquivo para começar
+                    </label>
+                    <input type="file" id="divPdfInput" accept=".pdf">
+                </div>
+
+                <div class="panel div-result-panel" style="display: none;">
+                    <h2>2. Visualização e Ordenação</h2>
+                    <p>O arquivo original foi separado em páginas individuais. Arraste para reordenar, clique no (x) para remover e use o botão para baixar.</p>
+
+
+                    <div class="controls-container">
+                    <button id="downloadAllSplitBtn">Baixar Todos</button>
+                    </div>
+
+                    <ul id="divResultList" class="sortable"></ul>
+                    <!--<button id="downloadAllSplitBtn" style="margin-top: 20px;">Baixar Todos</button>-->
+                </div>
+            </div>
+
+            <div id="convertSection" style="display: none;">
+                <div class="panel convert-selection-panel">
+                    <h2>1. Selecione os arquivos para Converter</h2>
+                    <label for="convertInput" class="custom-file-upload">
+                        Clique aqui ou arraste imagens e outros arquivos para começar
+                    </label>
+                    <input type="file" id="convertInput" multiple accept="image/*, .doc, .docx, .xls, .xlsx, .ppt, .pptx, .txt">
+                </div>
+                <div class="panel convert-list-panel" style="display: none;">
+                    <h2>2. Visualização e Ordenação</h2>
+
+                    <div class="controls-container">
+                    <button id="convertButton" style="margin-top: 20px;">Converter para PDF</button>
+                    </div>
+                    
+                    <ul id="convertFileList" class="sortable"></ul>
+
+                </div>
+            </div>
+
+        </div>
+        
+        <!--<div class="controls-container">
+            <button id="mergeButton">Unir PDFs</button>
+            <button id="addMoreFilesBtn">Adicionar mais arquivos</button>
+
+        </div>-->
+        
+        <div class="zoom-controls" style="display: none;">
+
+            <button id="zoomInBtn">+</button>
+            <input type="range" id="zoomSlider" class="zoom-slider" min="100" max="300" value="200">
+            <span id="zoomValue" class="zoom-value">200px</span>
+            <button id="zoomOutBtn">-</button>
+        </div>
+
+
+
+    </main>
+
+    <footer>
+
+
+            <h2>Sobre a Página</h2>
+            <p>Esta ferramenta foi criada pensando na segurança e privacidade da empresa, do seu pessoal e dos clientes. 
+               Todo o processo de união dos arquivos acontece <strong>inteiramente no seu computador</strong>, 
+               sem necessidade de upload para servidores externos. 
+               Isso significa que nenhum dado sensível sai da sua máquina.</p>
+            <p>Além disso, ela é simples, rápida e funciona diretamente no seu navegador, 
+               sem necessidade de instalar programas extras. Basta selecionar os arquivos PDF, 
+               clicar no botão e o download do PDF final será feito automaticamente.</p>
+            <p>✅ Segurança total<br>
+               ✅ Funciona somente na sua maquina<br>
+               ✅ Sem limites de uso</p>
+
+
+    </footer>
+
+
+    <script>
+        let pdfFiles = [];
+        let splitFile = null;
+        let separatedPdfBuffers = [];
+        let convertFiles = [];
+
+        // Elementos HTML
+        const mergeSection = document.getElementById('mergeSection');
+        const splitSection = document.getElementById('splitSection');
+        const convertSection = document.getElementById('convertSection');
+        const toggleMergeBtn = document.getElementById('toggleMergeBtn');
+        const toggleSplitBtn = document.getElementById('toggleSplitBtn');
+        const toggleConvertBtn = document.getElementById('toggleConvertBtn');
+        const mergeButton = document.getElementById('mergeButton');
+        const addMoreFilesBtn = document.getElementById('addMoreFilesBtn');
+        const pdfInput = document.getElementById('pdfInput');
+        const divPdfInput = document.getElementById('divPdfInput');
+        const convertInput = document.getElementById('convertInput');
+        const pdfListElement = document.getElementById('pdfList');
+        const divResultList = document.getElementById('divResultList');
+        const convertFileList = document.getElementById('convertFileList');
+        const fileListPanel = document.querySelector('.file-list-panel');
+        const divResultPanel = document.querySelector('.div-result-panel');
+        const convertListPanel = document.querySelector('.convert-list-panel');
+        const zoomControls = document.querySelector('.zoom-controls');
+        const zoomSlider = document.getElementById('zoomSlider');
+        const zoomValue = document.getElementById('zoomValue');
+        const zoomInBtn = document.getElementById('zoomInBtn');
+        const zoomOutBtn = document.getElementById('zoomOutBtn');
+        const downloadAllSplitBtn = document.getElementById('downloadAllSplitBtn');
+        const convertButton = document.getElementById('convertButton');
+
+        // Event Listeners para alternar seções
+        toggleMergeBtn.addEventListener('click', () => showSection('merge'));
+        toggleSplitBtn.addEventListener('click', () => showSection('split'));
+        toggleConvertBtn.addEventListener('click', () => showSection('convert'));
+
+        // Event Listeners para a funcionalidade de Unir PDFs
+        pdfInput.addEventListener('change', handleFileSelection);
+        addMoreFilesBtn.addEventListener('click', () => pdfInput.click());
+        mergeButton.addEventListener('click', mergeAndDownload);
+
+        // Event Listeners para a funcionalidade de Separar PDFs
+        divPdfInput.addEventListener('change', handleFileSelectionSplit);
+        downloadAllSplitBtn.addEventListener('click', mergeSeparatedAndDownload);
+
+        // Event Listeners para a funcionalidade de Converter
+        convertInput.addEventListener('change', handleConvertFileSelection);
+        convertButton.addEventListener('click', convertAndDownload);
+
+        // Inicializa o sortable.js para todas as listas
+        new Sortable(pdfListElement, {
+            animation: 150,
+            ghostClass: 'blue-background-class',
+            onEnd: function(evt) {
+                const movedItem = pdfFiles.splice(evt.oldIndex, 1)[0];
+                pdfFiles.splice(evt.newIndex, 0, movedItem);
+            }
+        });
+
+        new Sortable(divResultList, {
+            animation: 150,
+            ghostClass: 'blue-background-class',
+            onEnd: function(evt) {
+                const movedItem = separatedPdfBuffers.splice(evt.oldIndex, 1)[0];
+                separatedPdfBuffers.splice(evt.newIndex, 0, movedItem);
+            }
+        });
+
+        new Sortable(convertFileList, {
+            animation: 150,
+            ghostClass: 'blue-background-class',
+            onEnd: function(evt) {
+                const movedItem = convertFiles.splice(evt.oldIndex, 1)[0];
+                convertFiles.splice(evt.newIndex, 0, movedItem);
+            }
+        });
+
+
+        // Controles de Zoom
+        zoomSlider.addEventListener('input', updateZoom);
+        zoomInBtn.addEventListener('click', () => {
+            zoomSlider.value = Math.min(300, parseInt(zoomSlider.value) + 50);
+            updateZoom();
+        });
+        zoomOutBtn.addEventListener('click', () => {
+            zoomSlider.value = Math.max(100, parseInt(zoomSlider.value) - 50);
+            updateZoom();
+        });
+
+        function showSection(section) {
+            mergeSection.style.display = 'none';
+            splitSection.style.display = 'none';
+            convertSection.style.display = 'none';
+            toggleMergeBtn.classList.remove('active');
+            toggleSplitBtn.classList.remove('active');
+            toggleConvertBtn.classList.remove('active');
+            mergeButton.style.display = 'none';
+            downloadAllSplitBtn.style.display = 'none';
+            convertButton.style.display = 'none';
+            addMoreFilesBtn.style.display = 'none';
+            
+            if (section === 'merge') {
+                mergeSection.style.display = 'block';
+                toggleMergeBtn.classList.add('active');
+                mergeButton.style.display = 'block';
+                addMoreFilesBtn.style.display = 'block';
+                zoomControls.style.display = pdfFiles.length > 0 ? 'flex' : 'none';
+            } else if (section === 'split') {
+                splitSection.style.display = 'block';
+                toggleSplitBtn.classList.add('active');
+                downloadAllSplitBtn.style.display = 'block';
+                zoomControls.style.display = separatedPdfBuffers.length > 0 ? 'flex' : 'none';
+            } else if (section === 'convert') {
+                convertSection.style.display = 'block';
+                toggleConvertBtn.classList.add('active');
+                convertButton.style.display = 'block';
+                zoomControls.style.display = convertFiles.length > 0 ? 'flex' : 'none';
+            }
+        }
+
+        function updateZoom() {
+            const zoomSize = zoomSlider.value;
+            zoomValue.textContent = `${zoomSize}px`;
+            adjustPDFsSize(zoomSize);
+        }
+
+        function adjustPDFsSize(size) {
+            const pdfItems = document.querySelectorAll('.pdf-item');
+            pdfItems.forEach(item => {
+                item.style.width = `${size}px`;
+                const previewContainer = item.querySelector('.pdf-preview-container');
+                if (previewContainer) {
+                    previewContainer.style.paddingBottom = '141.42%';
+                }
+            });
+        }
+
+        // Lógica para Unir PDFs
+        function handleFileSelection(event) {
+            const files = Array.from(event.target.files);
+            if (files.length > 0) {
+                pdfFiles.push(...files);
+                renderFileList();
+                fileListPanel.style.display = 'block';
+                zoomControls.style.display = 'flex';
+            }
+            event.target.value = '';
+        }
+
+        async function renderFileList() {
+            pdfListElement.innerHTML = '';
+            for (let i = 0; i < pdfFiles.length; i++) {
+                const file = pdfFiles[i];
+                const listItem = createPdfItem(file, i, 'merge');
+                pdfListElement.appendChild(listItem);
+            }
+            adjustPDFsSize(zoomSlider.value);
+            if (pdfFiles.length === 0) {
+                fileListPanel.style.display = 'none';
+                zoomControls.style.display = 'none';
+            }
+        }
+
+        async function mergeAndDownload() {
+            if (pdfFiles.length < 2) {
+                alert('Selecione pelo menos 2 arquivos PDF para unir');
+                return;
+            }
+            try {
+                const { PDFDocument } = PDFLib;
+                const mergedPdf = await PDFDocument.create();
+                for (const file of pdfFiles) {
+                    const arrayBuffer = await file.arrayBuffer();
+                    const pdfDoc = await PDFDocument.load(arrayBuffer);
+                    const pages = await mergedPdf.copyPages(pdfDoc, pdfDoc.getPageIndices());
+                    pages.forEach(page => mergedPdf.addPage(page));
+                }
+                const mergedPdfBytes = await mergedPdf.save();
+                download(new Blob([mergedPdfBytes]), 'pdf-mesclado.pdf', 'application/pdf');
+            } catch (error) {
+                console.error('Erro ao unir PDFs:', error);
+                alert('Ocorreu um erro ao unir os PDFs');
+            }
+        }
+
+        // Lógica para Separar PDFs
+        async function handleFileSelectionSplit(event) {
+            const file = event.target.files[0];
+            if (file) {
+                splitFile = file;
+                await splitAndRenderPdfs();
+            }
+            event.target.value = '';
+        }
+
+        async function splitAndRenderPdfs() {
+            if (!splitFile) {
+                return;
+            }
+            divResultList.innerHTML = '';
+            divResultPanel.style.display = 'block';
+            zoomControls.style.display = 'flex';
+            separatedPdfBuffers = [];
+            
+            try {
+                const { PDFDocument } = PDFLib;
+                const arrayBuffer = await splitFile.arrayBuffer();
+                const originalPdf = await PDFDocument.load(arrayBuffer);
+                
+                for (let i = 0; i < originalPdf.getPageCount(); i++) {
+                    const singlePdf = await PDFDocument.create();
+                    const [page] = await singlePdf.copyPages(originalPdf, [i]);
+                    singlePdf.addPage(page);
+                    const pdfBytes = await singlePdf.save();
+                    separatedPdfBuffers.push(new Blob([pdfBytes], { type: 'application/pdf' }));
+                }
+                
+                renderSeparatedPdfs();
+                adjustPDFsSize(zoomSlider.value);
+            } catch (error) {
+                console.error('Erro ao separar PDFs:', error);
+                alert('Ocorreu um erro ao separar o PDF');
+            }
+        }
+        
+        function renderSeparatedPdfs() {
+            divResultList.innerHTML = '';
+            for (let i = 0; i < separatedPdfBuffers.length; i++) {
+                const pdfBlob = separatedPdfBuffers[i];
+                const listItem = createPdfItem(pdfBlob, i, 'split', splitFile.name);
+                divResultList.appendChild(listItem);
+            }
+            if (separatedPdfBuffers.length === 0) {
+                divResultPanel.style.display = 'none';
+                zoomControls.style.display = 'none';
+            }
+        }
+
+        async function mergeSeparatedAndDownload() {
+            if (separatedPdfBuffers.length === 0) {
+                alert('Não há páginas para unir.');
+                return;
+            }
+
+            try {
+                const { PDFDocument } = PDFLib;
+                const mergedPdf = await PDFDocument.create();
+                
+                for (const pdfBlob of separatedPdfBuffers) {
+                    const arrayBuffer = await pdfBlob.arrayBuffer();
+                    const pdfDoc = await PDFDocument.load(arrayBuffer);
+                    const pages = await mergedPdf.copyPages(pdfDoc, pdfDoc.getPageIndices());
+                    pages.forEach(page => mergedPdf.addPage(page));
+                }
+                
+                const mergedPdfBytes = await mergedPdf.save();
+                download(new Blob([mergedPdfBytes]), `${splitFile.name.replace('.pdf', '')}-editado.pdf`, 'application/pdf');
+
+            } catch (error) {
+                console.error('Erro ao unir páginas separadas:', error);
+                alert('Ocorreu um erro ao unir as páginas editadas.');
+            }
+        }
+        
+        // Lógica para Conversor
+        function handleConvertFileSelection(event) {
+            const files = Array.from(event.target.files);
+            if (files.length > 0) {
+                convertFiles.push(...files);
+                renderConvertList();
+                convertListPanel.style.display = 'block';
+                zoomControls.style.display = 'flex';
+            }
+            event.target.value = '';
+        }
+        
+        function renderConvertList() {
+            convertFileList.innerHTML = '';
+            for (let i = 0; i < convertFiles.length; i++) {
+                const file = convertFiles[i];
+                const listItem = createConvertItem(file, i);
+                convertFileList.appendChild(listItem);
+            }
+            adjustPDFsSize(zoomSlider.value);
+            if (convertFiles.length === 0) {
+                convertListPanel.style.display = 'none';
+                zoomControls.style.display = 'none';
+            }
+        }
+        
+        async function convertAndDownload() {
+            if (convertFiles.length === 0) {
+                alert('Selecione arquivos para converter.');
+                return;
+            }
+            
+            try {
+                const { PDFDocument, rgb, degrees } = PDFLib;
+                const pdfDoc = await PDFDocument.create();
+
+                for (const file of convertFiles) {
+                    const reader = new FileReader();
+                    reader.readAsArrayBuffer(file);
+                    
+                    await new Promise(resolve => {
+                        reader.onload = async () => {
+                            const imageBytes = reader.result;
+                            let image;
+                            
+                            if (file.type.startsWith('image/')) {
+                                if (file.type === 'image/jpeg' || file.type === 'image/jpg') {
+                                    image = await pdfDoc.embedJpg(imageBytes);
+                                } else {
+                                    image = await pdfDoc.embedPng(imageBytes);
+                                }
+                                
+                                const page = pdfDoc.addPage();
+                                const { width, height } = image.scale(1);
+                                page.setSize(width, height);
+                                page.drawImage(image, {
+                                    x: 0,
+                                    y: 0,
+                                    width: width,
+                                    height: height
+                                });
+                            } else {
+                                // Para outros tipos de arquivo, não é possível criar uma pré-visualização,
+                                // mas é possível criar uma página em branco com o nome do arquivo.
+                                const page = pdfDoc.addPage([595.28, 841.89]); // Tamanho A4
+                                const text = `Arquivo: ${file.name}\nTipo: ${file.type}`;
+                                page.drawText(text, {
+                                    x: 50,
+                                    y: 800,
+                                    size: 18,
+                                    color: rgb(0, 0, 0),
+                                });
+                            }
+                            resolve();
+                        };
+                    });
+                }
+                
+                const pdfBytes = await pdfDoc.save();
+                download(new Blob([pdfBytes]), 'arquivos-convertidos.pdf', 'application/pdf');
+
+            } catch (error) {
+                console.error('Erro ao converter arquivos:', error);
+                alert('Ocorreu um erro ao converter os arquivos.');
+            }
+        }
+
+        // Funções auxiliares para renderizar itens
+        function createPdfItem(file, index, type, originalName) {
+            const listItem = document.createElement('li');
+            listItem.classList.add('pdf-item');
+            listItem.dataset.index = index;
+
+            const previewContainer = document.createElement('div');
+            previewContainer.classList.add('pdf-preview-container');
+            const iframe = document.createElement('iframe');
+            iframe.src = URL.createObjectURL(file);
+            iframe.title = type === 'merge' ? `Visualização do PDF ${file.name}` : `Página ${index + 1}`;
+            previewContainer.appendChild(iframe);
+
+            const fileInfo = document.createElement('div');
+            fileInfo.classList.add('pdf-info');
+            if (type === 'merge') {
+                fileInfo.innerHTML = `<span class="file-name">${file.name}</span><small>${(file.size / 1024 / 1024).toFixed(2)} MB</small>`;
+            } else {
+                fileInfo.innerHTML = `<span class="file-name">Página ${index + 1}</span>`;
+            }
+
+            const deleteBtn = document.createElement('button');
+            deleteBtn.textContent = '×';
+            deleteBtn.classList.add('delete-btn');
+            deleteBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (type === 'merge') {
+                    pdfFiles.splice(index, 1);
+                    renderFileList();
+                } else {
+                    separatedPdfBuffers.splice(index, 1);
+                    renderSeparatedPdfs();
+                }
+            });
+            
+            listItem.appendChild(previewContainer);
+            listItem.appendChild(fileInfo);
+            listItem.appendChild(deleteBtn);
+
+            if (type === 'split') {
+                const downloadBtn = document.createElement('button');
+                downloadBtn.textContent = 'Baixar Página';
+                downloadBtn.style.marginTop = '10px';
+                downloadBtn.addEventListener('click', () => {
+                    download(file, `${originalName.replace('.pdf', '')}-pagina-${index + 1}.pdf`, 'application/pdf');
+                });
+                listItem.appendChild(downloadBtn);
+            }
+            
+            return listItem;
+        }
+
+        function createConvertItem(file, index) {
+            const listItem = document.createElement('li');
+            listItem.classList.add('pdf-item');
+            listItem.dataset.index = index;
+            listItem.style.cursor = 'move';
+
+            const previewContainer = document.createElement('div');
+            previewContainer.classList.add('pdf-preview-container');
+            
+            if (file.type.startsWith('image/')) {
+                const img = document.createElement('img');
+                img.src = URL.createObjectURL(file);
+                img.alt = `Pré-visualização de ${file.name}`;
+                img.classList.add('image-preview');
+                previewContainer.style.paddingBottom = 'initial'; // Remove proporção A4
+                previewContainer.style.height = 'auto'; // Ajusta altura
+                previewContainer.appendChild(img);
+            } else {
+                const fileInfoText = document.createElement('p');
+                fileInfoText.textContent = `Arquivo: ${file.name}`;
+                previewContainer.appendChild(fileInfoText);
+                previewContainer.style.paddingBottom = 'initial';
+                previewContainer.style.height = 'auto';
+            }
+
+            const fileInfo = document.createElement('div');
+            fileInfo.classList.add('pdf-info');
+            fileInfo.innerHTML = `<span class="file-name">${file.name}</span><small>${(file.size / 1024 / 1024).toFixed(2)} MB</small>`;
+
+            const deleteBtn = document.createElement('button');
+            deleteBtn.textContent = '×';
+            deleteBtn.classList.add('delete-btn');
+            deleteBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                convertFiles.splice(index, 1);
+                renderConvertList();
+            });
+
+            listItem.appendChild(previewContainer);
+            listItem.appendChild(fileInfo);
+            listItem.appendChild(deleteBtn);
+            return listItem;
+        }
+    </script>
+</body>
+</html>
