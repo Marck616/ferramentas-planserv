@@ -515,40 +515,40 @@
 
 
         // Configuração do Drag and Drop
-function setupDragAndDrop() {
-    const dropZones = document.querySelectorAll('.custom-file-upload, .file-selection-panel, .div-selection-panel, .convert-selection-panel');
-    
-    dropZones.forEach(zone => {
-        zone.addEventListener('dragover', (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            zone.classList.add('drag-over');
-        });
-        
-        zone.addEventListener('dragleave', (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            zone.classList.remove('drag-over');
-        });
-        
-        zone.addEventListener('drop', (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            zone.classList.remove('drag-over');
+        function setupDragAndDrop() {
+            const dropZones = document.querySelectorAll('.custom-file-upload, .file-selection-panel, .div-selection-panel, .convert-selection-panel');
             
-            const files = e.dataTransfer.files;
-            if (files.length > 0) {
-                if (mergeSection.style.display === 'block') {
-                    handleDroppedFiles(files, 'merge');
-                } else if (splitSection.style.display === 'block') {
-                    handleDroppedFiles(files, 'split');
-                } else if (convertSection.style.display === 'block') {
-                    handleDroppedFiles(files, 'convert');
-                }
-            }
-        });
-    });
-}
+            dropZones.forEach(zone => {
+                zone.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    zone.classList.add('drag-over');
+                });
+                
+                zone.addEventListener('dragleave', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    zone.classList.remove('drag-over');
+                });
+                
+                zone.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    zone.classList.remove('drag-over');
+                    
+                    const files = e.dataTransfer.files;
+                    if (files.length > 0) {
+                        if (mergeSection.style.display === 'block') {
+                            handleDroppedFiles(files, 'merge');
+                        } else if (splitSection.style.display === 'block') {
+                            handleDroppedFiles(files, 'split');
+                        } else if (convertSection.style.display === 'block') {
+                            handleDroppedFiles(files, 'convert');
+                        }
+                    }
+                });
+            });
+        }
 
 
 
@@ -579,11 +579,12 @@ function handleDroppedFiles(files, sectionType) {
             }
             break;
             
-        case 'split':
-            const pdfFile = fileArray.find(file => file.type === 'application/pdf');
-            if (pdfFile && fileArray.length === 1) {
-                splitFiles = pdfFilesSplit;
-                splitAndRenderPdfs();
+                case 'split':
+                    // CORREÇÃO: Usar 'fileArray' em vez de 'pdfFilesSplit'
+                    const pdfFilesSplit = fileArray.filter(file => file.type === 'application/pdf');
+                    if (pdfFilesSplit.length > 0) { // Permitir múltiplos arquivos para separação
+                        splitFiles.push(...pdfFilesSplit);
+                        splitAndRenderPdfs();
             } else {
                 alert('Por favor, arraste apenas um arquivo PDF para esta seção.');
             }
@@ -648,9 +649,15 @@ function handleDroppedFiles(files, sectionType) {
             e.stopPropagation();
         });
 
-        // Inicializar drag and drop quando a página carregar
-        document.addEventListener('DOMContentLoaded', setupDragAndDrop);
 
+
+        
+        // Inicializar drag and drop quando a página carregar
+        // Definir seção padrão ativa ao carregar a página
+        document.addEventListener('DOMContentLoaded', () => {
+            setupDragAndDrop();
+            showSection('merge'); // 🔹 Define "Unir PDFs" como padrão
+        });
 
 
 
