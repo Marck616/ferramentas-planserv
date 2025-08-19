@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <title>PDFs Maida</title>
-  <meta property="og:title" content="PDFs Maida">
-  <meta property="og:description" content="Esta ferramenta foi criada pensando na segurança e privacidade da empresa, do seu pessoal e dos clientes, sem necessidade de upload para servidores externos.">
-  <meta property="og:image" content="https://ferramentas-planserv.netlify.app/pdfs_maida/tela.png">
-  <meta property="og:url" content="https://ferramentas-planserv.netlify.app/pdfs_maida/pdfs_maida">
-  <meta property="og:type" content="website">
+      <meta property="og:title" content="PDFs Maida">
+      <meta property="og:description" content="Esta ferramenta foi criada pensando na segurança e privacidade da empresa, do seu pessoal e dos clientes, sem necessidade de upload para servidores externos.">
+      <meta property="og:image" content="https://ferramentas-planserv.netlify.app/pdfs_maida/tela.png">
+      <meta property="og:url" content="https://ferramentas-planserv.netlify.app/pdfs_maida/pdfs_maida">
+      <meta property="og:type" content="website">
     <script src="https://unpkg.com/pdf-lib@^1.16.0/dist/pdf-lib.min.js"></script>
     <script src="https://unpkg.com/downloadjs@1.4.7"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.14.0/Sortable.min.js"></script>
@@ -347,6 +347,60 @@
 
 
 
+
+            /* Estilos para a nova funcionalidade de seleção */
+.pdf-selection-checkbox {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    background-color: white;
+    border-radius: 50%;
+    border: 2px solid #0062ff;
+    cursor: pointer;
+    z-index: 2;
+    transition: all 0.2s ease;
+}
+
+.pdf-selection-checkbox:hover {
+    background-color: #e6f4ff;
+}
+
+.pdf-selection-checkbox input[type="checkbox"] {
+    display: none; /* Esconde o checkbox padrão */
+}
+
+/* Estilo para a caixa de seleção marcada */
+.pdf-selection-checkbox input[type="checkbox"]:checked + .custom-checkmark {
+    background-color: #0062ff;
+    border-color: #0062ff;
+}
+
+.pdf-selection-checkbox .custom-checkmark {
+    display: block;
+    width: 12px;
+    height: 12px;
+    background-color: transparent;
+    border-radius: 2px;
+    transition: background-color 0.2s;
+}
+
+.pdf-selection-checkbox input[type="checkbox"]:checked + .custom-checkmark::after {
+    content: '✓';
+    font-size: 14px;
+    color: white;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+
+
         }
     </style>
 </head>
@@ -363,6 +417,9 @@
                 <button id="toggleSplitBtn">Separar PDFs</button>
                 <button id="toggleConvertBtn">Converter para PDF</button>
             </div>
+
+
+            
 
         <div class="container">
 
@@ -390,6 +447,7 @@
             </div>
 
             <div id="splitSection" style="display: none;">
+
                 <div class="panel div-selection-panel custom-file-upload">
                     <h2>1. Selecione um PDF para Separar</h2>
                     <label for="divPdfInput" class="custom-file-upload">
@@ -402,15 +460,21 @@
                     <h2>2. Visualização e Ordenação</h2>
                     <p>O arquivo original foi separado em páginas individuais. Arraste para reordenar, clique no (x) para remover e use o botão para baixar.</p>
 
-
                     <div class="controls-container">
-                    <button id="downloadAllSplitBtn">Baixar Todos</button>
+
+                        <button id="toggleSelectModeBtn">Selecionar Páginas</button>
+                        <button id="downloadSelectedBtn" style="display: none;">Baixar Selecionadas</button>
+                        <button id="downloadAllSplitBtn">Baixar Todos</button>
+
                     </div>
 
                     <ul id="divResultList" class="sortable"></ul>
                     <!--<button id="downloadAllSplitBtn" style="margin-top: 20px;">Baixar Todos</button>-->
+
                 </div>
             </div>
+
+
 
             <div id="convertSection" style="display: none;">
                 <div class="panel convert-selection-panel custom-file-upload">
@@ -481,6 +545,8 @@
         let splitFiles = [];
         let separatedPdfBuffers = [];
         let convertFiles = [];
+        let selectedPages = []; // Nova variável para armazenar os índices das páginas selecionadas
+
 
         // Elementos HTML
         const mergeSection = document.getElementById('mergeSection');
@@ -506,6 +572,8 @@
         const zoomInBtn = document.getElementById('zoomInBtn');
         const zoomOutBtn = document.getElementById('zoomOutBtn');
         const downloadAllSplitBtn = document.getElementById('downloadAllSplitBtn');
+            const toggleSelectModeBtn = document.getElementById('toggleSelectModeBtn'); // Novo
+            const downloadSelectedBtn = document.getElementById('downloadSelectedBtn'); // Novo
         const convertButton = document.getElementById('convertButton');
 
 
@@ -1025,9 +1093,42 @@ async function mergeSeparatedAndDownload() {
 
         // Função createPdfItem modificada para suportar múltiplos arquivos
         function createPdfItem(file, index, type, originalName, fileIndex = 0, pageIndex = 0, totalPages = 1) {
-            const listItem = document.createElement('li');
-            listItem.classList.add('pdf-item');
-            listItem.dataset.index = index;
+    const listItem = document.createElement('li');
+    listItem.classList.add('pdf-item');
+    listItem.dataset.index = index;
+
+    // Adicione a caixa de seleção aqui, se for a aba de "Separar PDFs"
+    if (type === 'split') {
+        const checkboxContainer = document.createElement('div');
+        checkboxContainer.classList.add('pdf-selection-checkbox');
+        checkboxContainer.style.display = 'none'; // Escondido por padrão
+
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.classList.add('select-page-checkbox');
+        checkbox.addEventListener('change', (e) => {
+            if (e.target.checked) {
+                selectedPages.push(index);
+            } else {
+                const i = selectedPages.indexOf(index);
+                if (i > -1) {
+                    selectedPages.splice(i, 1);
+                }
+            }
+        });
+        
+        const customCheckmark = document.createElement('span');
+        customCheckmark.classList.add('custom-checkmark');
+
+        checkboxContainer.appendChild(checkbox);
+        checkboxContainer.appendChild(customCheckmark);
+        listItem.appendChild(checkboxContainer);
+    }
+
+
+
+
+    
 
             const previewContainer = document.createElement('div');
             previewContainer.classList.add('pdf-preview-container');
@@ -1143,6 +1244,77 @@ async function mergeSeparatedAndDownload() {
             listItem.appendChild(deleteBtn);
             return listItem;
         }
+
+            // Event Listeners para a funcionalidade de Separar PDFs
+            divPdfInput.addEventListener('change', handleFileSelectionSplit);
+            downloadAllSplitBtn.addEventListener('click', mergeSeparatedAndDownload);
+
+            // Novos Event Listeners para a funcionalidade de seleção
+            toggleSelectModeBtn.addEventListener('click', toggleSelectMode);
+            downloadSelectedBtn.addEventListener('click', mergeSelectedAndDownload);
+
+
+
+
+
+function toggleSelectMode() {
+    const isSelectModeActive = downloadSelectedBtn.style.display !== 'none';
+    const checkBoxes = document.querySelectorAll('.pdf-selection-checkbox');
+
+    if (!isSelectModeActive) {
+        // Ativar modo de seleção
+        downloadAllSplitBtn.style.display = 'none';
+        downloadSelectedBtn.style.display = 'block';
+        toggleSelectModeBtn.textContent = 'Cancelar Seleção';
+        checkBoxes.forEach(cb => cb.style.display = 'flex');
+    } else {
+        // Desativar modo de seleção
+        downloadAllSplitBtn.style.display = 'block';
+        downloadSelectedBtn.style.display = 'none';
+        toggleSelectModeBtn.textContent = 'Selecionar Páginas';
+        checkBoxes.forEach(cb => {
+            cb.style.display = 'none';
+            cb.querySelector('input[type="checkbox"]').checked = false;
+        });
+        selectedPages = []; // Limpa a seleção
+    }
+}
+
+async function mergeSelectedAndDownload() {
+    if (selectedPages.length === 0) {
+        alert('Por favor, selecione pelo menos uma página para baixar.');
+        return;
+    }
+
+    try {
+        const { PDFDocument } = PDFLib;
+        const mergedPdf = await PDFDocument.create();
+
+        // Ordenar os índices para garantir que as páginas sejam unidas na ordem selecionada
+        selectedPages.sort((a, b) => a - b);
+        
+        for (const index of selectedPages) {
+            const pdfData = separatedPdfBuffers[index];
+            const arrayBuffer = await pdfData.blob.arrayBuffer();
+            const pdfDoc = await PDFDocument.load(arrayBuffer);
+            const pages = await mergedPdf.copyPages(pdfDoc, pdfDoc.getPageIndices());
+            pages.forEach(page => mergedPdf.addPage(page));
+        }
+        
+        const mergedPdfBytes = await mergedPdf.save();
+        download(new Blob([mergedPdfBytes]), `paginas-selecionadas.pdf`, 'application/pdf');
+
+        // Resetar o modo de seleção após o download
+        toggleSelectMode();
+        
+    } catch (error) {
+        console.error('Erro ao unir páginas selecionadas:', error);
+        alert('Ocorreu um erro ao unir e baixar as páginas.');
+    }
+}
+
+
+
     </script>
 </body>
 </html>
