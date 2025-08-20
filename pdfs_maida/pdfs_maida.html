@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>PDFs Maida</title>
+    <link rel="icon" href="favicon.png" type="image/x-icon">
       <meta property="og:title" content="PDFs Maida">
       <meta property="og:description" content="Esta ferramenta foi criada pensando na segurança e privacidade da empresa, do seu pessoal e dos clientes, sem necessidade de upload para servidores externos.">
       <meta property="og:image" content="https://ferramentas-planserv.netlify.app/pdfs_maida/tela.png">
@@ -11,398 +12,435 @@
     <script src="https://unpkg.com/pdf-lib@^1.16.0/dist/pdf-lib.min.js"></script>
     <script src="https://unpkg.com/downloadjs@1.4.7"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.14.0/Sortable.min.js"></script>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            background-color: #f4f8ff;
-            color: #333;
-            text-align: center;
-        }
 
-        header {
-            background: linear-gradient(90deg, #0062ff, #00a3ff);
-            color: white;
-            padding: 40px 20px;
-        }
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        background-color: #f4f8ff;
+        color: #333;
+        text-align: center;
+    }
 
-        header h1 {
-            margin: 0;
-            font-size: 2rem;
-            font-weight: bold;
-        }
+    header {
+        background: linear-gradient(90deg, #0062ff, #00a3ff);
+        color: white;
+        padding: 40px 20px;
+    }
 
-        header p {
-            margin-top: 10px;
-            font-size: 1.1rem;
-            max-width: none;
-            margin-left: auto;
-            margin-right: auto;
-        }
+    header h1 {
+        margin: 0;
+        font-size: 2rem;
+        font-weight: bold;
+    }
 
+    header p {
+        margin-top: 10px;
+        font-size: 1.1rem;
+        max-width: none;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    main {
+        display: flex;
+        justify-content: center;
+        padding: 30px 20px;
+        gap: 20px;
+        position: relative;
+    }
+    
+
+    .container {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        max-width: none;
+        flex-grow: 1;
+    }
+
+    .panel {
+        background: white;
+        border-radius: 10px;
+        padding: 20px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        text-align: left;
+    }
+
+    .panel h2 {
+        color: #0062ff;
+        margin-top: 0;
+        margin-bottom: 15px;
+    }
+
+    input[type="file"] {
+        display: none;
+    }
+
+    .custom-file-upload {
+        border: 2px dashed #00a3ff;
+        border-radius: 10px;
+        background: #e6f4ff;
+        cursor: pointer;
+        padding: 20px;
+        display: block;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .custom-file-upload:hover {
+        background-color: #d1eaff;
+    }
+
+    button {
+        background: linear-gradient(90deg, #0062ff, #00a3ff);
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 30px;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    button:hover {
+        background: linear-gradient(90deg, #0050cc, #0080cc);
+        transform: scale(1.05);
+    }
+
+    .controls-container {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        min-width: 200px;
+        max-height: fit-content;
+        margin-top: 20px;
+    }
+
+    .controls-container button {
+        width: 100%;
+    }
+
+    #pdfList, #divResultList, #convertFileList {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        justify-content: center;
+    }
+
+    .pdf-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 15px;
+        background-color: #f9f9f9;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        cursor: move;
+        position: relative;
+        transition: all 0.2s ease;
+        margin-top: 20px;
+    }
+
+    .pdf-item:hover {
+        box-shadow: 0 5px极
+        transform: translateY(-2px);
+    }
+
+    .pdf-preview-container {
+        position: relative;
+        width: 100%;
+        height: 0;
+        padding-bottom: 141.42%;
+        overflow: hidden;
+        margin-bottom: 10px;
+    }
+
+    .pdf-preview-container iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border: none;
+        background: white;
+    }
+
+    .pdf-info {
+        width: 100%;
+        text-align: center;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    
+    .pdf-info .file-name {
+        font-weight: bold;
+        display: block;
+        margin-bottom: 5px;
+    }
+
+    .delete-btn {
+        position: absolute;
+        top: 5px;
+        right: 5px;
+        background: #ff4d4d;
+        border-radius: 50%;
+        width: 24px;
+        height: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: bold;
+        font-size: 1rem;
+        cursor: pointer;
+        border: none;
+        padding: 0;
+        z-index: 2;
+    }
+
+    .delete-btn:hover {
+        background: #ff1a1a;
+        transform: scale(1.1);
+    }
+
+    footer {
+        margin-top: 40px;
+        background: #002e66;
+        color: white;
+        padding: 15px;
+        font-size: 0.9rem;
+        padding-left: 200px;
+        padding-right: 200px;
+    }
+
+    /* Controles de Zoom */
+    .zoom-controls {
+        position: fixed;
+        right: 20px;
+        top: 85%;
+        transform: translateY(-50%);
+        background: white;
+        padding: 10px;
+        border-radius: 8px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        z-index: 100;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .zoom-controls button {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.0rem;
+    }
+
+    .zoom-value {
+        font-weight: bold;
+        color: #0062ff;
+    }
+
+    .zoom-slider {
+        writing-mode: bt-lr;
+        -webkit-appearance: slider-vertical;
+        width: 8px;
+        height: 100px;
+        padding: 0 5px;
+    }
+
+    .action-toggle-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 20px;
+        margin-top: 20px;
+    }
+
+    .action-toggle-buttons button {
+        padding: 10px 20px;
+        border-radius: 20px;
+        background-color: #969696;
+        color: #ffffff;
+        font-weight: bold;
+        width: 200px;
+    }
+
+    .action-toggle-buttons button.active {
+        background: linear-gradient(90deg, #0062ff, #00a3ff);
+        color: rgb(185, 184, 184);
+    }
+    
+    .image-preview {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+    }
+
+    /* Estilos para o popup de download - FORA DA MEDIA QUERY */
+    .download-popup {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.7);
+        z-index: 1000;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .download-popup-content {
+        background-color: white;
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+        width: 90%;
+        max-width: 400px;
+        text-align: center;
+    }
+
+    .download-popup h3 {
+        margin-top: 0;
+        color: #0062ff;
+    }
+
+    .download-popup input {
+        width: 100%;
+        padding: 10px;
+        margin: 15px 0;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        font-size: 1rem;
+    }
+
+    .download-popup-buttons {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .download-popup-buttons button {
+        flex: 1;
+        padding: 10px;
+    }
+
+    /* Estilo para dispositivos móveis */
+    @media (max-width: 768px) {
         main {
-            display: flex;
-            justify-content: center;
-            padding: 30px 20px;
-            gap: 20px;
-            position: relative;
+            flex-direction: column;
         }
         
-
-        .container {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-            max-width: none;
-            flex-grow: 1;
+        .controls-container {
+            margin-top: 20px;
+            margin-bottom: 20px;  
+            flex-direction: row;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .controls-container button {
+            width: auto;
+            margin-top: 20px;
+        }
+        
+        .zoom-controls {
+            position: static;
+            transform: none;
+            flex-direction: row;
+            margin-top: 20px;
+            justify-content: center;
+        }
+        
+        .zoom-slider {
+            writing-mode: lr-tb;
+            width: 150px;
+            height: 8px;
         }
 
-        .panel {
-            background: white;
-            border-radius: 10px;
-            padding: 20px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-            text-align: left;
-        }
-
-        .panel h2 {
-            color: #0062ff;
-            margin-top: 0;
-            margin-bottom: 15px;
-        }
-
-        input[type="file"] {
-            display: none;
-        }
-
-        .custom-file-upload {
-            border: 2px dashed #00a3ff;
-            border-radius: 10px;
-            background: #e6f4ff;
-            cursor: pointer;
-            padding: 20px;
-            display: block;
-            text-align: center;
-            margin-bottom: 20px;
-        }
-
-        .custom-file-upload:hover {
-            background-color: #d1eaff;
-        }
-
-        button {
-            background: linear-gradient(90deg, #0062ff, #00a3ff);
-            color: white;
-            border: none;
-            padding: 12px 25px;
-            border-radius: 30px;
-            font-size: 1rem;
-            cursor: pointer;
+        .custom-file-upload.drag-over,
+        .file-selection-panel.drag-over,
+        .div-selection-panel.drag-over,
+        .convert-selection-panel.drag-over {
+            background-color: #e3f2fd !important;
+            border: 2px dashed #2196f3 !important;
+            transform: scale(1.02);
             transition: all 0.3s ease;
         }
 
-        button:hover {
-            background: linear-gradient(90deg, #0050cc, #0080cc);
-            transform: scale(1.05);
+        .drag-over-effect {
+            animation: pulse 0.5s ease-in-out;
         }
 
-        .controls-container {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-            min-width: 200px;
-            max-height: fit-content;
-            margin-top: 20px;
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
         }
 
-        .controls-container button {
-            width: 100%;
-        }
-
-        #pdfList, #divResultList, #convertFileList {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 15px;
-            justify-content: center;
-        }
-
-        .pdf-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 15px;
-            background-color: #f9f9f9;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            cursor: move;
-            position: relative;
-            transition: all 0.2s ease;
-            margin-top: 20px;
-        }
-
-        .pdf-item:hover {
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-            transform: translateY(-2px);
-        }
-
-        .pdf-preview-container {
-            position: relative;
-            width: 100%;
-            height: 0;
-            padding-bottom: 141.42%;
-            overflow: hidden;
-            margin-bottom: 10px;
-        }
-
-        .pdf-preview-container iframe {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            border: none;
-            background: white;
-        }
-
-        .pdf-info {
-            width: 100%;
-            text-align: center;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-        
-        .pdf-info .file-name {
-            font-weight: bold;
-            display: block;
-            margin-bottom: 5px;
-        }
-
-        .delete-btn {
+        /* Estilos para a nova funcionalidade de seleção */
+        .pdf-selection-checkbox {
             position: absolute;
             top: 5px;
-            right: 5px;
-            background: #ff4d4d;
-            border-radius: 50%;
+            left: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             width: 24px;
             height: 24px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-weight: bold;
-            font-size: 1rem;
-            cursor: pointer;
-            border: none;
-            padding: 0;
-            z-index: 2;
-        }
-
-        .delete-btn:hover {
-            background: #ff1a1a;
-            transform: scale(1.1);
-        }
-
-        footer {
-            margin-top: 40px;
-            background: #002e66;
-            color: white;
-            padding: 15px;
-            font-size: 0.9rem;
-            padding-left: 200px; /* Espaçamento esquerdo */
-            padding-right: 200px; /* Espaçamento direito */
-        }
-
-
-
-        /* Controles de Zoom */
-        .zoom-controls {
-            position: fixed;
-            right: 20px;
-            top: 85%;
-            transform: translateY(-50%);
-            background: white;
-            padding: 10px;
-            border-radius: 8px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-            z-index: 100;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .zoom-controls button {
-            width: 30px;
-            height: 30px;
+            background-color: white;
             border-radius: 50%;
-            padding: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.0rem;
+            border: 2px solid #0062ff;
+            cursor: pointer;
+            z-index: 2;
+            transition: all 0.2s ease;
         }
 
-        .zoom-value {
-            font-weight: bold;
-            color: #0062ff;
+        .pdf-selection-checkbox:hover {
+            background-color: #e6f4ff;
         }
 
-        .zoom-slider {
-            writing-mode: bt-lr;
-            -webkit-appearance: slider-vertical;
-            width: 8px;
-            height: 100px;
-            padding: 0 5px;
+        .pdf-selection-checkbox input[type="checkbox"] {
+            display: none;
         }
 
-        .action-toggle-buttons {
-            display: flex;
-            flex-direction: column;  /* Muda a direção para coluna */
-            gap: 10px;
-            margin-bottom: 20px;
-            margin-top: 20px;            /* Espaço acima do container */
-
+        .pdf-selection-checkbox input[type="checkbox"]:checked + .custom-checkmark {
+            background-color: #0062ff;
+            border-color: #0062ff;
         }
 
-        .action-toggle-buttons button {
-            padding: 10px 20px;
-            border-radius: 20px;
-            background-color: #969696;
-            color: #ffffff;
-            font-weight: bold;
-            width: 200px;           /* Largura fixa para uniformidade */
-
+        .pdf-selection-checkbox .custom-checkmark {
+            display: block;
+            width: 12px;
+            height: 12px;
+            background-color: transparent;
+            border-radius: 2px;
+            transition: background-color 0.2s;
         }
 
-        .action-toggle-buttons button.active {
-            background: linear-gradient(90deg, #0062ff, #00a3ff);
-            color: rgb(185, 184, 184);
+        .pdf-selection-checkbox input[type="checkbox"]:checked + .custom-checkmark::after {
+            content: '✓';
+            font-size: 14px;
+            color: white;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
         }
-        
-        .image-preview {
-            max-width: 100%;
-            max-height: 100%;
-            object-fit: contain;
-        }
+    }
+</style>
 
-        /* Estilo para dispositivos móveis */
-        @media (max-width: 768px) {
-            main {
-                flex-direction: column;
-            }
-            
-            .controls-container {
-                margin-top: 20px;
-                margin-bottom: 20px;  
-                flex-direction: row;
-                flex-wrap: wrap;
-                justify-content: center;
-            }
-            
-            .controls-container button {
-                width: auto;
-                margin-top: 20px;
-            }
-            
-            .zoom-controls {
-                position: static;
-                transform: none;
-                flex-direction: row;
-                margin-top: 20px;
-                justify-content: center;
-            }
-            
-            .zoom-slider {
-                writing-mode: lr-tb;
-                width: 150px;
-                height: 8px;
-            }
-
-            
-
-
-            .custom-file-upload.drag-over,
-            .file-selection-panel.drag-over,
-            .div-selection-panel.drag-over,
-            .convert-selection-panel.drag-over {
-                background-color: #e3f2fd !important;
-                border: 2px dashed #2196f3 !important;
-                transform: scale(1.02);
-                transition: all 0.3s ease;
-            }
-
-            .drag-over-effect {
-                animation: pulse 0.5s ease-in-out;
-            }
-
-            @keyframes pulse {
-                0% { transform: scale(1); }
-                50% { transform: scale(1.05); }
-                100% { transform: scale(1); }
-            }
-
-
-
-
-            /* Estilos para a nova funcionalidade de seleção */
-.pdf-selection-checkbox {
-    position: absolute;
-    top: 5px;
-    left: 5px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 24px;
-    height: 24px;
-    background-color: white;
-    border-radius: 50%;
-    border: 2px solid #0062ff;
-    cursor: pointer;
-    z-index: 2;
-    transition: all 0.2s ease;
-}
-
-.pdf-selection-checkbox:hover {
-    background-color: #e6f4ff;
-}
-
-.pdf-selection-checkbox input[type="checkbox"] {
-    display: none; /* Esconde o checkbox padrão */
-}
-
-/* Estilo para a caixa de seleção marcada */
-.pdf-selection-checkbox input[type="checkbox"]:checked + .custom-checkmark {
-    background-color: #0062ff;
-    border-color: #0062ff;
-}
-
-.pdf-selection-checkbox .custom-checkmark {
-    display: block;
-    width: 12px;
-    height: 12px;
-    background-color: transparent;
-    border-radius: 2px;
-    transition: background-color 0.2s;
-}
-
-.pdf-selection-checkbox input[type="checkbox"]:checked + .custom-checkmark::after {
-    content: '✓';
-    font-size: 14px;
-    color: white;
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-}
-
-
-
-        }
-    </style>
 </head>
 <body>
     <header>
@@ -540,12 +578,32 @@
     </footer>
 
 
+
+
+    <!-- Popup de confirmação de download -->
+<div class="download-popup" id="downloadPopup">
+    <div class="download-popup-content">
+        <h3>Salvar arquivo</h3>
+        <p>Deseja renomear o arquivo antes de salvar?</p>
+        <input type="text" id="fileNameInput" value="arquivo.pdf">
+        <div class="download-popup-buttons">
+            <button id="cancelDownloadBtn">Cancelar</button>
+            <button id="confirmDownloadBtn">Salvar</button>
+        </div>
+    </div>
+</div>
+
+
+
+
     <script>
         let pdfFiles = [];
         let splitFiles = [];
         let separatedPdfBuffers = [];
         let convertFiles = [];
         let selectedPages = []; // Nova variável para armazenar os índices das páginas selecionadas
+        let pendingDownload = null; // Variáveis para controlar o download
+
 
 
         // Elementos HTML
@@ -578,8 +636,34 @@
 
 
 
+// Função para mostrar o popup de download
+function showDownloadPopup(defaultFileName, blob) {
+    document.getElementById('fileNameInput').value = defaultFileName;
+    const popup = document.getElementById('downloadPopup');
+    popup.style.display = 'flex';
+    
 
 
+    // Configurar os event listeners dos botões
+document.getElementById('confirmDownloadBtn').onclick = function() {
+    let fileName = document.getElementById('fileNameInput').value;
+    
+    // Remove qualquer extensão existente e adiciona .pdf
+    fileName = fileName.replace(/\.[^/.]+$/, "") + '.pdf';
+    
+    download(blob, fileName, 'application/pdf');
+    popup.style.display = 'none';
+};
+    
+
+
+    
+    document.getElementById('cancelDownloadBtn').onclick = function() {
+        popup.style.display = 'none';
+    };
+}
+
+        
 
 
         // Configuração do Drag and Drop
@@ -844,27 +928,41 @@ function handleDroppedFiles(files, sectionType) {
             }
         }
 
-        async function mergeAndDownload() {
-            if (pdfFiles.length < 2) {
-                alert('Selecione pelo menos 2 arquivos PDF para unir');
-                return;
-            }
-            try {
-                const { PDFDocument } = PDFLib;
-                const mergedPdf = await PDFDocument.create();
-                for (const file of pdfFiles) {
-                    const arrayBuffer = await file.arrayBuffer();
-                    const pdfDoc = await PDFDocument.load(arrayBuffer);
-                    const pages = await mergedPdf.copyPages(pdfDoc, pdfDoc.getPageIndices());
-                    pages.forEach(page => mergedPdf.addPage(page));
-                }
-                const mergedPdfBytes = await mergedPdf.save();
-                download(new Blob([mergedPdfBytes]), 'pdf-mesclado.pdf', 'application/pdf');
-            } catch (error) {
-                console.error('Erro ao unir PDFs:', error);
-                alert('Ocorreu um erro ao unir os PDFs');
-            }
+
+
+
+
+
+
+
+
+
+
+
+
+// Modifique a função mergeAndDownload
+async function mergeAndDownload() {
+    if (pdfFiles.length < 2) {
+        alert('Selecione pelo menos 2 arquivos PDF para unir');
+        return;
+    }
+    try {
+        const { PDFDocument } = PDFLib;
+        const mergedPdf = await PDFDocument.create();
+        for (const file of pdfFiles) {
+            const arrayBuffer = await file.arrayBuffer();
+            const pdfDoc = await PDFDocument.load(arrayBuffer);
+            const pages = await mergedPdf.copyPages(pdfDoc, pdfDoc.getPageIndices());
+            pages.forEach(page => mergedPdf.addPage(page));
         }
+        const mergedPdfBytes = await mergedPdf.save();
+        const blob = new Blob([mergedPdfBytes]);
+        showDownloadPopup('pdf-mesclado.pdf', blob);
+    } catch (error) {
+        console.error('Erro ao unir PDFs:', error);
+        alert('Ocorreu um erro ao unir os PDFs');
+    }
+}
 
 
 
@@ -955,6 +1053,7 @@ function handleDroppedFiles(files, sectionType) {
 
 
 
+// Modifique a função mergeSeparatedAndDownload
 async function mergeSeparatedAndDownload() {
     if (separatedPdfBuffers.length === 0) {
         alert('Não há páginas para unir.');
@@ -973,16 +1072,17 @@ async function mergeSeparatedAndDownload() {
         }
         
         const mergedPdfBytes = await mergedPdf.save();
+        const blob = new Blob([mergedPdfBytes]);
         
         // Gerar nome do arquivo apropriado
-        let fileName = 'pdf-editado';
+        let fileName = 'pdf-editado.pdf';
         if (splitFiles.length === 1) {
-            fileName = splitFiles[0].name.replace('.pdf', '') + '-editado';
+            fileName = splitFiles[0].name.replace('.pdf', '') + '-editado.pdf';
         } else if (splitFiles.length > 1) {
-            fileName = 'multi-pdfs-editado';
+            fileName = 'multi-pdfs-editado.pdf';
         }
         
-        download(new Blob([mergedPdfBytes]), `${fileName}.pdf`, 'application/pdf');
+        showDownloadPopup(fileName, blob);
 
     } catch (error) {
         console.error('Erro ao unir páginas separadas:', error);
@@ -1025,66 +1125,87 @@ async function mergeSeparatedAndDownload() {
             }
         }
         
-        async function convertAndDownload() {
-            if (convertFiles.length === 0) {
-                alert('Selecione arquivos para converter.');
-                return;
-            }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// Modifique a função convertAndDownload
+async function convertAndDownload() {
+    if (convertFiles.length === 0) {
+        alert('Selecione arquivos para converter.');
+        return;
+    }
+    
+    try {
+        const { PDFDocument, rgb, degrees } = PDFLib;
+        const pdfDoc = await PDFDocument.create();
+
+        for (const file of convertFiles) {
+            const reader = new FileReader();
+            reader.readAsArrayBuffer(file);
             
-            try {
-                const { PDFDocument, rgb, degrees } = PDFLib;
-                const pdfDoc = await PDFDocument.create();
-
-                for (const file of convertFiles) {
-                    const reader = new FileReader();
-                    reader.readAsArrayBuffer(file);
+            await new Promise(resolve => {
+                reader.onload = async () => {
+                    const imageBytes = reader.result;
+                    let image;
                     
-                    await new Promise(resolve => {
-                        reader.onload = async () => {
-                            const imageBytes = reader.result;
-                            let image;
-                            
-                            if (file.type.startsWith('image/')) {
-                                if (file.type === 'image/jpeg' || file.type === 'image/jpg') {
-                                    image = await pdfDoc.embedJpg(imageBytes);
-                                } else {
-                                    image = await pdfDoc.embedPng(imageBytes);
-                                }
-                                
-                                const page = pdfDoc.addPage();
-                                const { width, height } = image.scale(1);
-                                page.setSize(width, height);
-                                page.drawImage(image, {
-                                    x: 0,
-                                    y: 0,
-                                    width: width,
-                                    height: height
-                                });
-                            } else {
-                                // Para outros tipos de arquivo, não é possível criar uma pré-visualização,
-                                // mas é possível criar uma página em branco com o nome do arquivo.
-                                const page = pdfDoc.addPage([595.28, 841.89]); // Tamanho A4
-                                const text = `Arquivo: ${file.name}\nTipo: ${file.type}`;
-                                page.drawText(text, {
-                                    x: 50,
-                                    y: 800,
-                                    size: 18,
-                                    color: rgb(0, 0, 0),
-                                });
-                            }
-                            resolve();
-                        };
-                    });
-                }
-                
-                const pdfBytes = await pdfDoc.save();
-                download(new Blob([pdfBytes]), 'arquivos-convertidos.pdf', 'application/pdf');
-
-            } catch (error) {
-                console.error('Erro ao converter arquivos:', error);
-                alert('Ocorreu um erro ao converter os arquivos.');
-            }
+                    if (file.type.startsWith('image/')) {
+                        if (file.type === 'image/jpeg' || file.type === 'image/jpg') {
+                            image = await pdfDoc.embedJpg(imageBytes);
+                        } else {
+                            image = await pdfDoc.embedPng(imageBytes);
+                        }
+                        
+                        const page = pdfDoc.addPage();
+                        const { width, height } = image.scale(1);
+                        page.setSize(width, height);
+                        page.drawImage(image, {
+                            x: 0,
+                            y: 0,
+                            width: width,
+                            height: height
+                        });
+                    } else {
+                        const page = pdfDoc.addPage([595.28, 841.89]);
+                        const text = `Arquivo: ${file.name}\nTipo: ${file.type}`;
+                        page.drawText(text, {
+                            x: 50,
+                            y: 800,
+                            size: 18,
+                            color: rgb(0, 0, 0),
+                        });
+                    }
+                    resolve();
+                };
+            });
         }
+        
+        const pdfBytes = await pdfDoc.save();
+        const blob = new Blob([pdfBytes]);
+        showDownloadPopup('arquivos-convertidos.pdf', blob);
+
+    } catch (error) {
+        console.error('Erro ao converter arquivos:', error);
+        alert('Ocorreu um erro ao converter os arquivos.');
+    }
+}
+
+
+
+
 
 
 
@@ -1180,13 +1301,12 @@ async function mergeSeparatedAndDownload() {
                 const downloadBtn = document.createElement('button');
                 downloadBtn.textContent = 'Baixar Página';
                 downloadBtn.style.marginTop = '10px';
+
                 downloadBtn.addEventListener('click', () => {
-                    download(
-                        file, 
-                        `${originalName}-pagina-${pageIndex + 1}.pdf`, 
-                        'application/pdf'
-                    );
+                const fileName = `${originalName}-pagina-${pageIndex + 1}.pdf`;
+                showDownloadPopup(fileName, file);
                 });
+
                 listItem.appendChild(downloadBtn);
             }
             
@@ -1280,6 +1400,24 @@ function toggleSelectMode() {
     }
 }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// Modifique a função mergeSelectedAndDownload
 async function mergeSelectedAndDownload() {
     if (selectedPages.length === 0) {
         alert('Por favor, selecione pelo menos uma página para baixar.');
@@ -1290,7 +1428,6 @@ async function mergeSelectedAndDownload() {
         const { PDFDocument } = PDFLib;
         const mergedPdf = await PDFDocument.create();
 
-        // Ordenar os índices para garantir que as páginas sejam unidas na ordem selecionada
         selectedPages.sort((a, b) => a - b);
         
         for (const index of selectedPages) {
@@ -1302,9 +1439,9 @@ async function mergeSelectedAndDownload() {
         }
         
         const mergedPdfBytes = await mergedPdf.save();
-        download(new Blob([mergedPdfBytes]), `paginas-selecionadas.pdf`, 'application/pdf');
+        const blob = new Blob([mergedPdfBytes]);
+        showDownloadPopup('paginas-selecionadas.pdf', blob);
 
-        // Resetar o modo de seleção após o download
         toggleSelectMode();
         
     } catch (error) {
@@ -1315,10 +1452,14 @@ async function mergeSelectedAndDownload() {
 
 
 
+
+
+
+
+
     </script>
 </body>
 </html>
-
 
 
 
