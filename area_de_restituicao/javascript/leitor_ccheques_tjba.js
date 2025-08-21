@@ -186,7 +186,9 @@
         "ADICIONAL FUNCAO",
         "FUNÇÃO GRATIFICADA - FGTI",
         "DIFERENÇA CRÉDITO FGTI",
-        "CET GEST LEI 13806/17"
+        "CET GEST LEI 13806/17",
+        "GRATIFICAÇÃO POR CONDIÇÕES ESPECIAIS DE TRABALHO"
+
       ];
 
       const valueRegex = /\d{1,3}(\.\d{3})*,\d{2}/g;
