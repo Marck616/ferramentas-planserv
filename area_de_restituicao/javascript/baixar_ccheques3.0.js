@@ -1,8 +1,8 @@
 // Configuração para o PDF.js encontrar seus arquivos de "worker"
 pdfjsLib.GlobalWorkerOptions.workerSrc = `https://mozilla.github.io/pdf.js/build/pdf.worker.js`;
 
-// Objeto para guardar os dados binários dos PDFs já baixados (cache)
-// A chave será a URL do PDF e o valor será o ArrayBuffer (os dados do arquivo)
+// DECLARAÇÃO GLOBAL DO CACHE
+// Deve estar aqui, no topo do arquivo, e declarada apenas UMA VEZ.
 let pdfDataCache = {};
 
 function gerarPDFs() {
@@ -14,7 +14,9 @@ function gerarPDFs() {
 
     const pdfContainer = document.getElementById('pdfContainer');
     pdfContainer.innerHTML = ''; // Limpa PDFs anteriores
-    pdfDataCache = {}; // Limpa o cache
+    
+    // AQUI, apenas limpamos o cache, não o declaramos novamente.
+    pdfDataCache = {}; 
 
     if (!matricula || isNaN(anoInicio) || isNaN(mesInicio) || isNaN(anoFim) || isNaN(mesFim)) {
         alert("Por favor, preencha todos os campos corretamente.");
@@ -27,7 +29,6 @@ function gerarPDFs() {
 
         for (let mes = mesInicioCorrigido; mes <= mesFimCorrigido; mes++) {
             const link = `https://rhbahia.ba.gov.br/auditor/contracheque/file/pdf/${ano}/${mes}/1/${matricula}`;
-            // Chama a nova função que renderiza usando PDF.js
             criarVisualizadorPDF(link);
         }
     }
@@ -46,23 +47,15 @@ function abrirMes(mes) {
     criarVisualizadorPDF(link);
 }
 
-
-/**
- * Cria um visualizador de PDF usando a biblioteca PDF.js e renderiza em um <canvas>.
- * @param {string} url - O link direto para o arquivo PDF.
- */
 async function criarVisualizadorPDF(url) {
     const pdfContainer = document.getElementById('pdfContainer');
     
-    // Cria um container para cada contracheque
     const viewerContainer = document.createElement('div');
     viewerContainer.className = 'pdf-viewer-container';
-    viewerContainer.innerHTML = `<h4>Contracheque: ${url.split('/').slice(-4, -1).join('/')}</h4>`;
+    viewerContainer.innerHTML = `<h4>Contracheque: ${url}</h4>`; // Modificado para usar a URL completa como chave
     pdfContainer.appendChild(viewerContainer);
 
     try {
-        // Objeto de opções para contornar problemas de CORS, se possível.
-        // O servidor de destino PRECISA permitir o acesso.
         const loadingTask = pdfjsLib.getDocument({
             url: url,
             cMapUrl: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@2.10.377/cmaps/',
@@ -71,11 +64,9 @@ async function criarVisualizadorPDF(url) {
 
         const pdf = await loadingTask.promise;
         
-        // Guarda os dados do PDF no cache para usar depois na função de juntar
         const pdfData = await fetch(url).then(res => res.arrayBuffer());
         pdfDataCache[url] = pdfData;
 
-        // Renderiza cada página do PDF
         for (let i = 1; i <= pdf.numPages; i++) {
             const page = await pdf.getPage(i);
             const viewport = page.getViewport({ scale: 1.5 });
@@ -96,29 +87,22 @@ async function criarVisualizadorPDF(url) {
     }
 }
 
-
-/**
- * Junta e baixa todos os PDFs que foram carregados e estão no cache.
- */
 async function juntarEBaixarPDFs() {
     const mergeButton = document.getElementById('mergeButton');
     mergeButton.textContent = 'Juntando... Por favor, aguarde.';
     mergeButton.disabled = true;
 
     try {
-        const urlsEmCache = Object.keys(pdfDataCache);
+        // Pega as URLs dos containers na ordem em que aparecem na página
+        const orderedUrls = Array.from(document.querySelectorAll('.pdf-viewer-container h4')).map(h4 => h4.textContent.replace('Contracheque: ', ''));
 
-        if (urlsEmCache.length === 0) {
-            alert('Nenhum contracheque foi carregado com sucesso para ser baixado.');
+        if (orderedUrls.length === 0) {
+            alert('Nenhum contracheque foi carregado para ser baixado.');
             return;
         }
         
         const { PDFDocument } = PDFLib;
         const mergedPdf = await PDFDocument.create();
-
-        // Pega as URLs dos containers na ordem em que aparecem na página
-        const orderedUrls = Array.from(document.querySelectorAll('.pdf-viewer-container h4')).map(h4 => `https://${h4.textContent.split(' ')[1]}`);
-
 
         for (const url of orderedUrls) {
              if (pdfDataCache[url]) {
