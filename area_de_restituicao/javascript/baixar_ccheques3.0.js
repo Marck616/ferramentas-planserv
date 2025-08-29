@@ -1,7 +1,9 @@
-// Este código não precisa mais da lógica de zoom, pois o iframe terá tamanho fixo.
-// A funcionalidade de zoom foi removida.
+// Configuração para o PDF.js encontrar seus arquivos de "worker"
+pdfjsLib.GlobalWorkerOptions.workerSrc = `https://mozilla.github.io/pdf.js/build/pdf.worker.js`;
 
-let pdfCounter = 0;
+// Objeto para guardar os dados binários dos PDFs já baixados (cache)
+// A chave será a URL do PDF e o valor será o ArrayBuffer (os dados do arquivo)
+let pdfDataCache = {};
 
 function gerarPDFs() {
     const matricula = document.getElementById('matricula').value;
@@ -12,7 +14,7 @@ function gerarPDFs() {
 
     const pdfContainer = document.getElementById('pdfContainer');
     pdfContainer.innerHTML = ''; // Limpa PDFs anteriores
-    pdfCounter = 0; // Reseta o contador
+    pdfDataCache = {}; // Limpa o cache
 
     if (!matricula || isNaN(anoInicio) || isNaN(mesInicio) || isNaN(anoFim) || isNaN(mesFim)) {
         alert("Por favor, preencha todos os campos corretamente.");
@@ -25,12 +27,12 @@ function gerarPDFs() {
 
         for (let mes = mesInicioCorrigido; mes <= mesFimCorrigido; mes++) {
             const link = `https://rhbahia.ba.gov.br/auditor/contracheque/file/pdf/${ano}/${mes}/1/${matricula}`;
-            criarIframe(link);
+            // Chama a nova função que renderiza usando PDF.js
+            criarVisualizadorPDF(link);
         }
     }
 }
 
-// Abertura por mês:
 function abrirMes(mes) {
     const matricula = document.getElementById('matricula').value;
     const ano = document.getElementById('anoInicio').value;
@@ -41,53 +43,62 @@ function abrirMes(mes) {
     }
 
     const link = `https://rhbahia.ba.gov.br/auditor/contracheque/file/pdf/${ano}/${mes}/1/${matricula}`;
-    criarIframe(link);
+    criarVisualizadorPDF(link);
 }
 
+
 /**
- * Cria a estrutura de divs e o iframe conforme o modelo solicitado.
- * @param {string} linkPDF - O link direto para o arquivo PDF.
+ * Cria um visualizador de PDF usando a biblioteca PDF.js e renderiza em um <canvas>.
+ * @param {string} url - O link direto para o arquivo PDF.
  */
-function criarIframe(linkPDF) {
+async function criarVisualizadorPDF(url) {
     const pdfContainer = document.getElementById('pdfContainer');
     
-    // 1. Cria o elemento div principal com a classe 'col-md-12'
-    const colDiv = document.createElement('div');
-    colDiv.className = 'col-md-12';
+    // Cria um container para cada contracheque
+    const viewerContainer = document.createElement('div');
+    viewerContainer.className = 'pdf-viewer-container';
+    viewerContainer.innerHTML = `<h4>Contracheque: ${url.split('/').slice(-4, -1).join('/')}</h4>`;
+    pdfContainer.appendChild(viewerContainer);
 
-    // 2. Cria o div interno
-    const viewDiv = document.createElement('div');
-    // ATENÇÃO: Usei uma classe em vez de ID para 'contracheque-pdf-view' 
-    // para evitar IDs duplicados se vários PDFs forem gerados.
-    viewDiv.className = 'contracheque-pdf-view clear-line';
+    try {
+        // Objeto de opções para contornar problemas de CORS, se possível.
+        // O servidor de destino PRECISA permitir o acesso.
+        const loadingTask = pdfjsLib.getDocument({
+            url: url,
+            cMapUrl: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@2.10.377/cmaps/',
+            cMapPacked: true,
+        });
 
-    // 3. Cria o iframe com todos os atributos necessários
-    const iframe = document.createElement('iframe');
-    iframe.className = 'pdf';
-    iframe.setAttribute('webkitallowfullscreen', '');
-    iframe.setAttribute('mozallowfullscreen', '');
-    iframe.setAttribute('frameborder', 'no');
-    iframe.width = '970px';
-    iframe.height = '600px';
+        const pdf = await loadingTask.promise;
+        
+        // Guarda os dados do PDF no cache para usar depois na função de juntar
+        const pdfData = await fetch(url).then(res => res.arrayBuffer());
+        pdfDataCache[url] = pdfData;
 
-    // 4. Monta a URL do visualizador PDF.js, passando o link do PDF como parâmetro
-    const viewerUrl = `https://rhbahia.ba.gov.br/sites/all/libraries/pdf.js/web/viewer.html?file=${linkPDF}`;
-    iframe.src = viewerUrl;
+        // Renderiza cada página do PDF
+        for (let i = 1; i <= pdf.numPages; i++) {
+            const page = await pdf.getPage(i);
+            const viewport = page.getViewport({ scale: 1.5 });
 
-    // Adiciona o link original do PDF ao atributo data-src
-    iframe.setAttribute('data-src', linkPDF);
+            const canvas = document.createElement('canvas');
+            const context = canvas.getContext('2d');
+            canvas.height = viewport.height;
+            canvas.width = viewport.width;
 
-    // 5. Monta a estrutura aninhando os elementos
-    viewDiv.appendChild(iframe);
-    colDiv.appendChild(viewDiv);
-    pdfContainer.appendChild(colDiv);
+            viewerContainer.appendChild(canvas);
+
+            await page.render({ canvasContext: context, viewport: viewport }).promise;
+        }
+
+    } catch (error) {
+        console.error(`Falha ao carregar o PDF de ${url}:`, error);
+        viewerContainer.innerHTML += `<p style="color: red;">Erro ao carregar este PDF. Pode ser um erro de rede ou restrição de CORS.</p>`;
+    }
 }
 
 
-
 /**
- * Função para juntar e baixar todos os PDFs exibidos nos iframes.
- * Utiliza as bibliotecas pdf-lib e FileSaver.
+ * Junta e baixa todos os PDFs que foram carregados e estão no cache.
  */
 async function juntarEBaixarPDFs() {
     const mergeButton = document.getElementById('mergeButton');
@@ -95,62 +106,45 @@ async function juntarEBaixarPDFs() {
     mergeButton.disabled = true;
 
     try {
-        const iframes = document.querySelectorAll('#pdfContainer iframe');
+        const urlsEmCache = Object.keys(pdfDataCache);
 
-        if (iframes.length === 0) {
-            alert('Nenhum contracheque foi gerado para ser baixado.');
+        if (urlsEmCache.length === 0) {
+            alert('Nenhum contracheque foi carregado com sucesso para ser baixado.');
+            return;
+        }
+        
+        const { PDFDocument } = PDFLib;
+        const mergedPdf = await PDFDocument.create();
+
+        // Pega as URLs dos containers na ordem em que aparecem na página
+        const orderedUrls = Array.from(document.querySelectorAll('.pdf-viewer-container h4')).map(h4 => `https://${h4.textContent.split(' ')[1]}`);
+
+
+        for (const url of orderedUrls) {
+             if (pdfDataCache[url]) {
+                const pdfBytes = pdfDataCache[url];
+                const pdfDoc = await PDFDocument.load(pdfBytes);
+
+                const copiedPages = await mergedPdf.copyPages(pdfDoc, pdfDoc.getPageIndices());
+                copiedPages.forEach(page => mergedPdf.addPage(page));
+                console.log(`Contracheque de ${url} adicionado ao arquivo final.`);
+            }
+        }
+        
+        if (mergedPdf.getPageCount() === 0) {
+            alert("Nenhum PDF foi adicionado ao arquivo final. Verifique se houve erros de carregamento.");
             return;
         }
 
-        // Pega as URLs dos PDFs a partir do atributo 'data-src' de cada iframe
-        const pdfUrls = Array.from(iframes).map(iframe => iframe.getAttribute('data-src'));
-
-        // Importa a função necessária da biblioteca pdf-lib (que já está carregada globalmente)
-        const { PDFDocument } = PDFLib;
-
-        // Cria um novo documento PDF que servirá como o arquivo final unificado
-        const mergedPdf = await PDFDocument.create();
-
-        // Itera sobre cada URL, baixa o PDF, e copia suas páginas para o documento final
-        for (const url of pdfUrls) {
-            try {
-                // Faz o fetch do arquivo PDF como um array de bytes
-                const pdfBytes = await fetch(url).then(res => res.arrayBuffer());
-
-                // Carrega o documento PDF a partir dos bytes
-                const pdfDoc = await PDFDocument.load(pdfBytes);
-
-                // Copia todas as páginas do documento atual para o nosso documento unificado
-                const copiedPages = await mergedPdf.copyPages(pdfDoc, pdfDoc.getPageIndices());
-                copiedPages.forEach(page => mergedPdf.addPage(page));
-                
-                console.log(`Contracheque de ${url} adicionado ao arquivo final.`);
-
-            } catch (fetchError) {
-                console.error(`Falha ao buscar ou processar o PDF de ${url}:`, fetchError);
-                // Alerta sobre o erro específico e interrompe a execução
-                alert(`Erro ao baixar o contracheque da URL: ${url}. Verifique o console para mais detalhes. A operação será cancelada.`);
-                // Lança o erro para ser pego pelo bloco catch principal
-                throw fetchError;
-            }
-        }
-
-        // Salva o documento PDF unificado como um array de bytes
         const mergedPdfBytes = await mergedPdf.save();
-
-        // Cria um Blob (objeto de arquivo) a partir dos bytes
         const blob = new Blob([mergedPdfBytes], { type: 'application/pdf' });
-
-        // Usa a biblioteca FileSaver.js para iniciar o download
         saveAs(blob, 'contracheques_unidos.pdf');
 
     } catch (error) {
         console.error('Ocorreu um erro geral ao juntar os PDFs:', error);
         alert('Não foi possível completar a junção dos PDFs. Verifique o console do navegador para detalhes técnicos.');
     } finally {
-        // Restaura o estado original do botão, seja em caso de sucesso ou falha
         mergeButton.textContent = 'Juntar e Baixar Todos os PDFs';
         mergeButton.disabled = false;
     }
 }
-
