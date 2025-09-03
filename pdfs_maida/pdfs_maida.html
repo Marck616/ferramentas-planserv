@@ -49,7 +49,7 @@
         gap: 20px;
         position: relative;
     }
-    
+
 
     .container {
         display: flex;
@@ -176,7 +176,7 @@
         text-overflow: ellipsis;
         white-space: nowrap;
     }
-    
+
     .pdf-info .file-name {
         font-weight: bold;
         display: block;
@@ -280,7 +280,7 @@
         background: linear-gradient(90deg, #0062ff, #00a3ff);
         color: rgb(185, 184, 184);
     }
-    
+
     .image-preview {
         max-width: 100%;
         max-height: 100%;
@@ -341,20 +341,20 @@
         main {
             flex-direction: column;
         }
-        
+
         .controls-container {
             margin-top: 20px;
-            margin-bottom: 20px;  
+            margin-bottom: 20px;
             flex-direction: row;
             flex-wrap: wrap;
             justify-content: center;
         }
-        
+
         .controls-container button {
             width: auto;
             margin-top: 20px;
         }
-        
+
         .zoom-controls {
             position: static;
             transform: none;
@@ -362,7 +362,7 @@
             margin-top: 20px;
             justify-content: center;
         }
-        
+
         .zoom-slider {
             writing-mode: lr-tb;
             width: 150px;
@@ -457,7 +457,7 @@
             </div>
 
 
-            
+
 
         <div class="container">
 
@@ -472,7 +472,7 @@
 
                 <div class="panel file-list-panel" style="display: none;">
                     <h2>2. Visualização e Ordenação</h2>
-                     
+
 
                     <div class="controls-container">
                     <button id="mergeButton">Unir PDFs</button>
@@ -528,20 +528,20 @@
                     <div class="controls-container">
                     <button id="convertButton" style="margin-top: 20px;">Converter para PDF</button>
                     </div>
-                    
+
                     <ul id="convertFileList" class="sortable"></ul>
 
                 </div>
             </div>
 
         </div>
-        
+
         <!--<div class="controls-container">
             <button id="mergeButton">Unir PDFs</button>
             <button id="addMoreFilesBtn">Adicionar mais arquivos</button>
 
         </div>-->
-        
+
         <div class="zoom-controls" style="display: none;">
 
             <button id="zoomInBtn">+</button>
@@ -563,12 +563,12 @@
 
 
             <h2>Sobre a Página</h2>
-            <p>Esta ferramenta foi criada pensando na segurança e privacidade da empresa, do seu pessoal e dos clientes. 
-               Todo o processo de união dos arquivos acontece <strong>inteiramente no seu computador</strong>, 
-               sem necessidade de upload para servidores externos. 
+            <p>Esta ferramenta foi criada pensando na segurança e privacidade da empresa, do seu pessoal e dos clientes.
+               Todo o processo de união dos arquivos acontece <strong>inteiramente no seu computador</strong>,
+               sem necessidade de upload para servidores externos.
                Isso significa que nenhum dado sensível sai da sua máquina.</p>
-            <p>Além disso, ela é simples, rápida e funciona diretamente no seu navegador, 
-               sem necessidade de instalar programas extras. Basta selecionar os arquivos PDF, 
+            <p>Além disso, ela é simples, rápida e funciona diretamente no seu navegador,
+               sem necessidade de instalar programas extras. Basta selecionar os arquivos PDF,
                clicar no botão e o download do PDF final será feito automaticamente.</p>
             <p>✅ Segurança total<br>
                ✅ Funciona somente na sua maquina<br>
@@ -641,53 +641,53 @@ function showDownloadPopup(defaultFileName, blob) {
     document.getElementById('fileNameInput').value = defaultFileName;
     const popup = document.getElementById('downloadPopup');
     popup.style.display = 'flex';
-    
+
 
 
     // Configurar os event listeners dos botões
 document.getElementById('confirmDownloadBtn').onclick = function() {
     let fileName = document.getElementById('fileNameInput').value;
-    
+
     // Remove qualquer extensão existente e adiciona .pdf
     fileName = fileName.replace(/\.[^/.]+$/, "") + '.pdf';
-    
+
     download(blob, fileName, 'application/pdf');
     popup.style.display = 'none';
 };
-    
 
 
-    
+
+
     document.getElementById('cancelDownloadBtn').onclick = function() {
         popup.style.display = 'none';
     };
 }
 
-        
+
 
 
         // Configuração do Drag and Drop
         function setupDragAndDrop() {
             const dropZones = document.querySelectorAll('.custom-file-upload, .file-selection-panel, .div-selection-panel, .convert-selection-panel');
-            
+
             dropZones.forEach(zone => {
                 zone.addEventListener('dragover', (e) => {
                     e.preventDefault();
                     e.stopPropagation();
                     zone.classList.add('drag-over');
                 });
-                
+
                 zone.addEventListener('dragleave', (e) => {
                     e.preventDefault();
                     e.stopPropagation();
                     zone.classList.remove('drag-over');
                 });
-                
+
                 zone.addEventListener('drop', (e) => {
                     e.preventDefault();
                     e.stopPropagation();
                     zone.classList.remove('drag-over');
-                    
+
                     const files = e.dataTransfer.files;
                     if (files.length > 0) {
                         if (mergeSection.style.display === 'block') {
@@ -717,20 +717,37 @@ document.getElementById('confirmDownloadBtn').onclick = function() {
 
 function handleDroppedFiles(files, sectionType) {
     const fileArray = Array.from(files);
-    
+
     switch(sectionType) {
         case 'merge':
-            const pdfFilesMerge = fileArray.filter(file => file.type === 'application/pdf');
-            if (pdfFilesMerge.length > 0) {
-                pdfFiles.push(...pdfFilesMerge); // CORREÇÃO AQUI: usar pdfFilesMerge em vez de pdfFiles
-                renderFileList();
-                fileListPanel.style.display = 'block';
-                zoomControls.style.display = 'flex';
-            } else {
-                alert('Por favor, arraste apenas arquivos PDF para esta seção.');
-            }
+            // Lógica modificada para o 'merge'
+            const filesToProcess = Array.from(files);
+
+            const processedFilesPromises = filesToProcess.map(file => {
+                if (file.type.startsWith('image/')) {
+                    return convertImageToPdfFile(file);
+                } else if (file.type === 'application/pdf') {
+                    return Promise.resolve(file);
+                } else {
+                    alert(`Arquivo "${file.name}" não é um PDF ou imagem suportada e será ignorado.`);
+                    return Promise.resolve(null);
+                }
+            });
+
+            // Usamos uma função anônima async para poder usar await aqui
+            (async () => {
+                const processedFiles = await Promise.all(processedFilesPromises);
+                const validFiles = processedFiles.filter(file => file !== null);
+
+                if (validFiles.length > 0) {
+                    pdfFiles.push(...validFiles);
+                    renderFileList();
+                    fileListPanel.style.display = 'block';
+                    zoomControls.style.display = 'flex';
+                }
+            })();
             break;
-            
+
                 case 'split':
                     // CORREÇÃO: Usar 'fileArray' em vez de 'pdfFilesSplit'
                     const pdfFilesSplit = fileArray.filter(file => file.type === 'application/pdf');
@@ -741,7 +758,7 @@ function handleDroppedFiles(files, sectionType) {
                 alert('Por favor, arraste apenas um arquivo PDF para esta seção.');
             }
             break;
-            
+
         case 'convert':
             const acceptedTypes = [
                 'image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/bmp', 'image/webp',
@@ -750,7 +767,7 @@ function handleDroppedFiles(files, sectionType) {
                 'application/vnd.ms-powerpoint', 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
                 'text/plain'
             ];
-            
+
             const validFiles = fileArray.filter(file => acceptedTypes.includes(file.type));
             if (validFiles.length > 0) {
                 convertFiles.push(...validFiles);
@@ -803,7 +820,7 @@ function handleDroppedFiles(files, sectionType) {
 
 
 
-        
+
         // Inicializar drag and drop quando a página carregar
         // Definir seção padrão ativa ao carregar a página
         document.addEventListener('DOMContentLoaded', () => {
@@ -865,7 +882,7 @@ function handleDroppedFiles(files, sectionType) {
             downloadAllSplitBtn.style.display = 'none';
             convertButton.style.display = 'none';
             addMoreFilesBtn.style.display = 'none';
-            
+
             if (section === 'merge') {
                 mergeSection.style.display = 'block';
                 toggleMergeBtn.classList.add('active');
@@ -902,17 +919,63 @@ function handleDroppedFiles(files, sectionType) {
             });
         }
 
-        // Lógica para Unir PDFs
-        function handleFileSelection(event) {
-            const files = Array.from(event.target.files);
-            if (files.length > 0) {
-                pdfFiles.push(...files);
-                renderFileList();
-                fileListPanel.style.display = 'block';
-                zoomControls.style.display = 'flex';
+
+
+
+
+
+
+
+
+
+
+
+// FUNÇÃO MODIFICADA PARA LIDAR COM A SELEÇÃO DE ARQUIVOS (INCLUINDO IMAGENS)
+async function handleFileSelection(event) {
+    const files = Array.from(event.target.files);
+    if (files.length > 0) {
+
+        const processedFilesPromises = files.map(file => {
+            if (file.type.startsWith('image/')) {
+                // Se for uma imagem, chama a função de conversão
+                return convertImageToPdfFile(file);
+            } else if (file.type === 'application/pdf') {
+                // Se for um PDF, usa o arquivo diretamente
+                return Promise.resolve(file);
+            } else {
+                // Se for outro tipo de arquivo, ignora e avisa o usuário
+                alert(`Arquivo "${file.name}" não é um PDF ou imagem suportada e será ignorado.`);
+                return Promise.resolve(null);
             }
-            event.target.value = '';
-        }
+        });
+
+        // Espera todas as conversões e processamentos terminarem
+        const processedFiles = await Promise.all(processedFilesPromises);
+
+        // Filtra quaisquer arquivos que falharam na conversão (retornaram nulo)
+        const validFiles = processedFiles.filter(file => file !== null);
+
+        pdfFiles.push(...validFiles);
+        renderFileList();
+        fileListPanel.style.display = 'block';
+        zoomControls.style.display = 'flex';
+    }
+    event.target.value = ''; // Limpa o input para permitir selecionar os mesmos arquivos novamente
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
         async function renderFileList() {
             pdfListElement.innerHTML = '';
@@ -932,7 +995,43 @@ function handleDroppedFiles(files, sectionType) {
 
 
 
+// NOVA FUNÇÃO AUXILIAR PARA CONVERTER IMAGEM PARA UM ARQUIVO PDF
+async function convertImageToPdfFile(imageFile) {
+    try {
+        const { PDFDocument } = PDFLib;
+        const pdfDoc = await PDFDocument.create();
 
+        const imageBytes = await imageFile.arrayBuffer();
+        let image;
+
+        if (imageFile.type === 'image/jpeg' || imageFile.type === 'image/jpg') {
+            image = await pdfDoc.embedJpg(imageBytes);
+        } else { // Suporta PNG e outros formatos que o pdf-lib consegue embutir como PNG
+            image = await pdfDoc.embedPng(imageBytes);
+        }
+
+        const page = pdfDoc.addPage([image.width, image.height]);
+        page.drawImage(image, {
+            x: 0,
+            y: 0,
+            width: image.width,
+            height: image.height,
+        });
+
+        const pdfBytes = await pdfDoc.save();
+
+        // Cria um novo nome de arquivo, trocando a extensão para .pdf
+        const newFileName = imageFile.name.replace(/\.[^/.]+$/, "") + '.pdf';
+
+        // Retorna um novo objeto File, que se comporta como um PDF carregado pelo usuário
+        return new File([pdfBytes], newFileName, { type: 'application/pdf' });
+
+    } catch (error) {
+        console.error('Erro ao converter imagem para PDF:', error);
+        alert(`Não foi possível converter a imagem: ${imageFile.name}`);
+        return null; // Retorna nulo se a conversão falhar
+    }
+}
 
 
 
@@ -984,28 +1083,28 @@ async function mergeAndDownload() {
             if (splitFiles.length === 0) {
                 return;
             }
-            
+
             divResultList.innerHTML = '';
             divResultPanel.style.display = 'block';
             zoomControls.style.display = 'flex';
             separatedPdfBuffers = [];
-            
+
             try {
                 const { PDFDocument } = PDFLib;
-                
+
                 // Processar cada arquivo selecionado
                 for (let fileIndex = 0; fileIndex < splitFiles.length; fileIndex++) {
                     const file = splitFiles[fileIndex];
                     const arrayBuffer = await file.arrayBuffer();
                     const originalPdf = await PDFDocument.load(arrayBuffer);
-                    
+
                     // Separar cada página do arquivo atual
                     for (let pageIndex = 0; pageIndex < originalPdf.getPageCount(); pageIndex++) {
                         const singlePdf = await PDFDocument.create();
                         const [page] = await singlePdf.copyPages(originalPdf, [pageIndex]);
                         singlePdf.addPage(page);
                         const pdfBytes = await singlePdf.save();
-                        
+
                         // Armazenar com informações do arquivo e página originais
                         separatedPdfBuffers.push({
                             blob: new Blob([pdfBytes], { type: 'application/pdf' }),
@@ -1016,7 +1115,7 @@ async function mergeAndDownload() {
                         });
                     }
                 }
-                
+
                 renderSeparatedPdfs();
                 adjustPDFsSize(zoomSlider.value);
             } catch (error) {
@@ -1024,15 +1123,15 @@ async function mergeAndDownload() {
                 alert('Ocorreu um erro ao separar os PDFs');
             }
         }
-        
+
         function renderSeparatedPdfs() {
             divResultList.innerHTML = '';
             for (let i = 0; i < separatedPdfBuffers.length; i++) {
                 const pdfData = separatedPdfBuffers[i];
                 const listItem = createPdfItem(
-                    pdfData.blob, 
-                    i, 
-                    'split', 
+                    pdfData.blob,
+                    i,
+                    'split',
                     pdfData.fileName,
                     pdfData.originalFileIndex,
                     pdfData.pageIndex,
@@ -1063,17 +1162,17 @@ async function mergeSeparatedAndDownload() {
     try {
         const { PDFDocument } = PDFLib;
         const mergedPdf = await PDFDocument.create();
-        
+
         for (const pdfData of separatedPdfBuffers) {
             const arrayBuffer = await pdfData.blob.arrayBuffer();
             const pdfDoc = await PDFDocument.load(arrayBuffer);
             const pages = await mergedPdf.copyPages(pdfDoc, pdfDoc.getPageIndices());
             pages.forEach(page => mergedPdf.addPage(page));
         }
-        
+
         const mergedPdfBytes = await mergedPdf.save();
         const blob = new Blob([mergedPdfBytes]);
-        
+
         // Gerar nome do arquivo apropriado
         let fileName = 'pdf-editado.pdf';
         if (splitFiles.length === 1) {
@@ -1081,7 +1180,7 @@ async function mergeSeparatedAndDownload() {
         } else if (splitFiles.length > 1) {
             fileName = 'multi-pdfs-editado.pdf';
         }
-        
+
         showDownloadPopup(fileName, blob);
 
     } catch (error) {
@@ -1089,7 +1188,7 @@ async function mergeSeparatedAndDownload() {
         alert('Ocorreu um erro ao unir as páginas editadas.');
     }
 }
-        
+
 
 
 
@@ -1110,7 +1209,7 @@ async function mergeSeparatedAndDownload() {
             }
             event.target.value = '';
         }
-        
+
         function renderConvertList() {
             convertFileList.innerHTML = '';
             for (let i = 0; i < convertFiles.length; i++) {
@@ -1124,7 +1223,7 @@ async function mergeSeparatedAndDownload() {
                 zoomControls.style.display = 'none';
             }
         }
-        
+
 
 
 
@@ -1148,7 +1247,7 @@ async function convertAndDownload() {
         alert('Selecione arquivos para converter.');
         return;
     }
-    
+
     try {
         const { PDFDocument, rgb, degrees } = PDFLib;
         const pdfDoc = await PDFDocument.create();
@@ -1156,19 +1255,19 @@ async function convertAndDownload() {
         for (const file of convertFiles) {
             const reader = new FileReader();
             reader.readAsArrayBuffer(file);
-            
+
             await new Promise(resolve => {
                 reader.onload = async () => {
                     const imageBytes = reader.result;
                     let image;
-                    
+
                     if (file.type.startsWith('image/')) {
                         if (file.type === 'image/jpeg' || file.type === 'image/jpg') {
                             image = await pdfDoc.embedJpg(imageBytes);
                         } else {
                             image = await pdfDoc.embedPng(imageBytes);
                         }
-                        
+
                         const page = pdfDoc.addPage();
                         const { width, height } = image.scale(1);
                         page.setSize(width, height);
@@ -1192,7 +1291,7 @@ async function convertAndDownload() {
                 };
             });
         }
-        
+
         const pdfBytes = await pdfDoc.save();
         const blob = new Blob([pdfBytes]);
         showDownloadPopup('arquivos-convertidos.pdf', blob);
@@ -1237,7 +1336,7 @@ async function convertAndDownload() {
                 }
             }
         });
-        
+
         const customCheckmark = document.createElement('span');
         customCheckmark.classList.add('custom-checkmark');
 
@@ -1249,25 +1348,25 @@ async function convertAndDownload() {
 
 
 
-    
+
 
             const previewContainer = document.createElement('div');
             previewContainer.classList.add('pdf-preview-container');
             const iframe = document.createElement('iframe');
             iframe.src = URL.createObjectURL(file);
-            
+
             // Título mais informativo para múltiplos arquivos
             if (type === 'merge') {
                 iframe.title = `Visualização do PDF ${file.name}`;
             } else {
                 iframe.title = `Página ${pageIndex + 1} de ${totalPages} - ${originalName}`;
             }
-            
+
             previewContainer.appendChild(iframe);
 
             const fileInfo = document.createElement('div');
             fileInfo.classList.add('pdf-info');
-            
+
             if (type === 'merge') {
                 fileInfo.innerHTML = `<span class="file-name">${file.name}</span><small>${(file.size / 1024 / 1024).toFixed(2)} MB</small>`;
             } else {
@@ -1292,7 +1391,7 @@ async function convertAndDownload() {
                     renderSeparatedPdfs();
                 }
             });
-            
+
             listItem.appendChild(previewContainer);
             listItem.appendChild(fileInfo);
             listItem.appendChild(deleteBtn);
@@ -1309,7 +1408,7 @@ async function convertAndDownload() {
 
                 listItem.appendChild(downloadBtn);
             }
-            
+
             return listItem;
         }
 
@@ -1329,7 +1428,7 @@ async function convertAndDownload() {
 
             const previewContainer = document.createElement('div');
             previewContainer.classList.add('pdf-preview-container');
-            
+
             if (file.type.startsWith('image/')) {
                 const img = document.createElement('img');
                 img.src = URL.createObjectURL(file);
@@ -1429,7 +1528,7 @@ async function mergeSelectedAndDownload() {
         const mergedPdf = await PDFDocument.create();
 
         selectedPages.sort((a, b) => a - b);
-        
+
         for (const index of selectedPages) {
             const pdfData = separatedPdfBuffers[index];
             const arrayBuffer = await pdfData.blob.arrayBuffer();
@@ -1437,13 +1536,13 @@ async function mergeSelectedAndDownload() {
             const pages = await mergedPdf.copyPages(pdfDoc, pdfDoc.getPageIndices());
             pages.forEach(page => mergedPdf.addPage(page));
         }
-        
+
         const mergedPdfBytes = await mergedPdf.save();
         const blob = new Blob([mergedPdfBytes]);
         showDownloadPopup('paginas-selecionadas.pdf', blob);
 
         toggleSelectMode();
-        
+
     } catch (error) {
         console.error('Erro ao unir páginas selecionadas:', error);
         alert('Ocorreu um erro ao unir e baixar as páginas.');
@@ -1460,7 +1559,6 @@ async function mergeSelectedAndDownload() {
     </script>
 </body>
 </html>
-
 
 
 
