@@ -499,7 +499,7 @@ function gerarTabelaMensalidades7040() {
         <thead>
             <tr>
                 <th>Data</th>
-                <th>Co-participação</th>
+                <th>Co-participação Grupo Familiar</th>
             </tr>
         </thead>
         <tbody></tbody>
