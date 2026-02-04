@@ -20,7 +20,7 @@ const meses = {
 };
 
 const mesesAnos = [];
-for (let ano = 2019; ano <= 2025; ano++) {
+for (let ano = 2019; ano <= 2026; ano++) {
     Object.keys(meses).forEach(mes => mesesAnos.push(`${mes}/${ano}`));
 }
 
