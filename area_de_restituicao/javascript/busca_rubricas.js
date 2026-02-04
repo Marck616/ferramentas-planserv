@@ -884,7 +884,23 @@
     "1J46": "Grat Especial/FEASPOL Jud 🟡ESSA RUBRICA INCIDE A APARTIR DE 06/2024 PARA REDAS🟡",
     "2305": "Compl. Piso Nac. Magist",
     "3035": "VP Lei 7815/2001",
-    "3036": "Vantagem Pessoal - DERBA"
+    "3036": "Vantagem Pessoal - DERBA",
+"24P8": "G. Ex. Serv Ed P.Insp Inc",
+"24P9": "G. Ex. Serv Ed P.Veri Inc",
+"25P1": "G. Ex. Serv Ed P.Ana. Inc",
+"1J25": "Adc de Inat. s/Gap Judic",
+"25P3": "G. Ex. Serv Ed P.Supe. Inc",
+"25P4": "GPE Desemp INC",
+"25P5": "G. Est. Aperf. Prof. ME INC",
+"2HP0": "Comple de Pensão INC",
+"2HP1": "Grat Policial Militar INC",
+"2HP2": "Adic Tp Serv Pos Lei INC",
+"2HP3": "GAP Inativos INC",
+"2HP54": "Grat Função Policial INC",
+"2HP7": "Est Ar 43 LEI 8791/4 INC",
+"2HP8": "Grat Art 16 Dec 690 Inc",
+"3000": "VP Lei 7250-/98",
+"3001": "VP Pcss Sudesco"
             // Adicione todas as rubricas aqui
         };
 
