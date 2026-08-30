@@ -14,24 +14,62 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.14.0/Sortable.min.js"></script>
 
 <style>
+    :root {
+        --bg-primary: #0a0e17;
+        --bg-secondary: #131a28;
+        --bg-tertiary: #1a2332;
+        --bg-hover: #1e293b;
+        --border-color: #2a3546;
+        --text-primary: #e0e6ed;
+        --text-secondary: #94a3b8;
+        --blue-primary: #3b82f6;
+        --blue-secondary: #60a5fa;
+        --blue-gradient: linear-gradient(135deg, #1e40af, #3b82f6);
+        --blue-hover: #2563eb;
+        --shadow-color: rgba(0, 0, 0, 0.3);
+    }
+
     body {
         font-family: Arial, sans-serif;
         margin: 0;
-        background-color: #f4f8ff;
-        color: #333;
+        background-color: var(--bg-primary);
+        color: var(--text-primary);
         text-align: center;
+        min-height: 100vh;
     }
 
     header {
-        background: linear-gradient(90deg, #0062ff, #00a3ff);
+        background: var(--blue-gradient);
         color: white;
         padding: 40px 20px;
+        box-shadow: 0 4px 20px rgba(59, 130, 246, 0.3);
+        position: relative;
+        overflow: hidden;
+    }
+
+    header::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+        animation: headerGlow 3s ease-in-out infinite;
+    }
+
+    @keyframes headerGlow {
+        0%, 100% { transform: translate(0, 0); }
+        50% { transform: translate(10%, 10%); }
     }
 
     header h1 {
         margin: 0;
         font-size: 2rem;
         font-weight: bold;
+        position: relative;
+        z-index: 1;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
     }
 
     header p {
@@ -40,6 +78,8 @@
         max-width: none;
         margin-left: auto;
         margin-right: auto;
+        position: relative;
+        z-index: 1;
     }
 
     main {
@@ -48,8 +88,8 @@
         padding: 30px 20px;
         gap: 20px;
         position: relative;
+        background: linear-gradient(180deg, var(--bg-primary) 0%, #0d1220 100%);
     }
-
 
     .container {
         display: flex;
@@ -60,17 +100,25 @@
     }
 
     .panel {
-        background: white;
-        border-radius: 10px;
+        background: var(--bg-secondary);
+        border-radius: 12px;
         padding: 20px;
-        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        box-shadow: 0 4px 15px var(--shadow-color);
         text-align: left;
+        border: 1px solid var(--border-color);
+        transition: all 0.3s ease;
+    }
+
+    .panel:hover {
+        border-color: var(--blue-primary);
+        box-shadow: 0 6px 20px rgba(59, 130, 246, 0.2);
     }
 
     .panel h2 {
-        color: #0062ff;
+        color: var(--blue-secondary);
         margin-top: 0;
         margin-bottom: 15px;
+        text-shadow: 0 0 10px rgba(96, 165, 250, 0.3);
     }
 
     input[type="file"] {
@@ -78,22 +126,27 @@
     }
 
     .custom-file-upload {
-        border: 2px dashed #00a3ff;
+        border: 2px dashed var(--blue-secondary);
         border-radius: 10px;
-        background: #e6f4ff;
+        background: var(--bg-tertiary);
         cursor: pointer;
         padding: 20px;
         display: block;
         text-align: center;
         margin-bottom: 20px;
+        color: var(--text-secondary);
+        transition: all 0.3s ease;
     }
 
     .custom-file-upload:hover {
-        background-color: #d1eaff;
+        background-color: var(--bg-hover);
+        border-color: var(--blue-primary);
+        color: var(--text-primary);
+        box-shadow: 0 0 15px rgba(59, 130, 246, 0.3);
     }
 
     button {
-        background: linear-gradient(90deg, #0062ff, #00a3ff);
+        background: var(--blue-gradient);
         color: white;
         border: none;
         padding: 12px 25px;
@@ -101,11 +154,38 @@
         font-size: 1rem;
         cursor: pointer;
         transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+        position: relative;
+        overflow: hidden;
+    }
+
+    button::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.3);
+        transform: translate(-50%, -50%);
+        transition: width 0.6s, height 0.6s;
+    }
+
+    button:hover::before {
+        width: 300px;
+        height: 300px;
     }
 
     button:hover {
-        background: linear-gradient(90deg, #0050cc, #0080cc);
-        transform: scale(1.05);
+        background: linear-gradient(135deg, #1e3a8a, var(--blue-hover));
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(59, 130, 246, 0.5);
+    }
+
+    button:active {
+        transform: translateY(0);
+        box-shadow: 0 2px 10px rgba(59, 130, 246, 0.3);
     }
 
     .controls-container {
@@ -136,18 +216,20 @@
         flex-direction: column;
         align-items: center;
         padding: 15px;
-        background-color: #f9f9f9;
-        border: 1px solid #ddd;
+        background-color: var(--bg-tertiary);
+        border: 1px solid var(--border-color);
         border-radius: 8px;
         cursor: move;
         position: relative;
-        transition: all 0.2s ease;
+        transition: all 0.3s ease;
         margin-top: 20px;
+        box-shadow: 0 2px 10px var(--shadow-color);
     }
 
     .pdf-item:hover {
-        box-shadow: 0 5px极
-        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(59, 130, 246, 0.3);
+        transform: translateY(-3px);
+        border-color: var(--blue-primary);
     }
 
     .pdf-preview-container {
@@ -157,6 +239,8 @@
         padding-bottom: 141.42%;
         overflow: hidden;
         margin-bottom: 10px;
+        background: #1a1a1a;
+        border-radius: 4px;
     }
 
     .pdf-preview-container iframe {
@@ -167,6 +251,7 @@
         height: 100%;
         border: none;
         background: white;
+        filter: brightness(0.9) contrast(1.1);
     }
 
     .pdf-info {
@@ -181,16 +266,21 @@
         font-weight: bold;
         display: block;
         margin-bottom: 5px;
+        color: var(--text-primary);
+    }
+
+    .pdf-info small {
+        color: var(--text-secondary);
     }
 
     .delete-btn {
         position: absolute;
         top: 5px;
         right: 5px;
-        background: #ff4d4d;
+        background: #ef4444;
         border-radius: 50%;
-        width: 24px;
-        height: 24px;
+        width: 28px;
+        height: 28px;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -201,21 +291,44 @@
         border: none;
         padding: 0;
         z-index: 2;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+        transition: all 0.3s ease;
     }
 
     .delete-btn:hover {
-        background: #ff1a1a;
-        transform: scale(1.1);
+        background: #dc2626;
+        transform: scale(1.15) rotate(90deg);
+        box-shadow: 0 0 15px rgba(239, 68, 68, 0.5);
     }
 
     footer {
         margin-top: 40px;
-        background: #002e66;
-        color: white;
-        padding: 15px;
+        background: linear-gradient(180deg, #0a0e17 0%, #1a2332 100%);
+        color: var(--text-secondary);
+        padding: 30px 200px;
         font-size: 0.9rem;
-        padding-left: 200px;
-        padding-right: 200px;
+        border-top: 2px solid var(--border-color);
+        position: relative;
+    }
+
+    footer::before {
+        content: '';
+        position: absolute;
+        top: -1px;
+        left: 25%;
+        right: 25%;
+        height: 2px;
+        background: var(--blue-gradient);
+        filter: blur(2px);
+    }
+
+    footer h2 {
+        color: var(--blue-secondary);
+        margin-bottom: 15px;
+    }
+
+    footer strong {
+        color: var(--text-primary);
     }
 
     /* Controles de Zoom */
@@ -224,15 +337,16 @@
         right: 20px;
         top: 85%;
         transform: translateY(-50%);
-        background: white;
+        background: var(--bg-secondary);
         padding: 10px;
         border-radius: 8px;
-        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        box-shadow: 0 4px 15px var(--shadow-color);
         z-index: 100;
         display: flex;
         flex-direction: column;
         align-items: center;
         gap: 5px;
+        border: 1px solid var(--border-color);
     }
 
     .zoom-controls button {
@@ -244,11 +358,20 @@
         align-items: center;
         justify-content: center;
         font-size: 1.0rem;
+        background: var(--bg-tertiary);
+        color: var(--blue-secondary);
+        box-shadow: none;
+    }
+
+    .zoom-controls button:hover {
+        background: var(--blue-hover);
+        color: white;
     }
 
     .zoom-value {
         font-weight: bold;
-        color: #0062ff;
+        color: var(--blue-secondary);
+        text-shadow: 0 0 10px rgba(96, 165, 250, 0.5);
     }
 
     .zoom-slider {
@@ -257,6 +380,8 @@
         width: 8px;
         height: 100px;
         padding: 0 5px;
+        background: var(--bg-tertiary);
+        border-radius: 5px;
     }
 
     .action-toggle-buttons {
@@ -270,24 +395,29 @@
     .action-toggle-buttons button {
         padding: 10px 20px;
         border-radius: 20px;
-        background-color: #969696;
-        color: #ffffff;
+        background-color: var(--bg-tertiary);
+        color: var(--text-secondary);
         font-weight: bold;
         width: 200px;
+        border: 1px solid var(--border-color);
+        box-shadow: none;
     }
 
     .action-toggle-buttons button.active {
-        background: linear-gradient(90deg, #0062ff, #00a3ff);
-        color: rgb(185, 184, 184);
+        background: var(--blue-gradient);
+        color: white;
+        box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+        border-color: var(--blue-primary);
     }
 
     .image-preview {
         max-width: 100%;
         max-height: 100%;
         object-fit: contain;
+        filter: brightness(0.9);
     }
 
-    /* Estilos para o popup de download - FORA DA MEDIA QUERY */
+    /* Popup de download */
     .download-popup {
         display: none;
         position: fixed;
@@ -295,34 +425,58 @@
         left: 0;
         width: 100%;
         height: 100%;
-        background-color: rgba(0, 0, 0, 0.7);
+        background-color: rgba(0, 0, 0, 0.8);
         z-index: 1000;
         justify-content: center;
         align-items: center;
+        backdrop-filter: blur(5px);
     }
 
     .download-popup-content {
-        background-color: white;
+        background-color: var(--bg-secondary);
         padding: 25px;
-        border-radius: 10px;
-        box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
         width: 90%;
         max-width: 400px;
         text-align: center;
+        border: 1px solid var(--border-color);
+        animation: popupIn 0.3s ease-out;
+    }
+
+    @keyframes popupIn {
+        from {
+            transform: scale(0.8);
+            opacity: 0;
+        }
+        to {
+            transform: scale(1);
+            opacity: 1;
+        }
     }
 
     .download-popup h3 {
         margin-top: 0;
-        color: #0062ff;
+        color: var(--blue-secondary);
+        text-shadow: 0 0 10px rgba(96, 165, 250, 0.3);
     }
 
     .download-popup input {
         width: 100%;
-        padding: 10px;
+        padding: 12px;
         margin: 15px 0;
-        border: 1px solid #ddd;
+        border: 1px solid var(--border-color);
         border-radius: 5px;
         font-size: 1rem;
+        background: var(--bg-tertiary);
+        color: var(--text-primary);
+        transition: all 0.3s ease;
+    }
+
+    .download-popup input:focus {
+        outline: none;
+        border-color: var(--blue-primary);
+        box-shadow: 0 0 10px rgba(59, 130, 246, 0.3);
     }
 
     .download-popup-buttons {
@@ -336,7 +490,7 @@
         padding: 10px;
     }
 
-    /* Estilo para dispositivos móveis */
+    /* Mobile */
     @media (max-width: 768px) {
         main {
             flex-direction: column;
@@ -369,75 +523,80 @@
             height: 8px;
         }
 
-        .custom-file-upload.drag-over,
-        .file-selection-panel.drag-over,
-        .div-selection-panel.drag-over,
-        .convert-selection-panel.drag-over {
-            background-color: #e3f2fd !important;
-            border: 2px dashed #2196f3 !important;
-            transform: scale(1.02);
-            transition: all 0.3s ease;
+        footer {
+            padding: 30px 20px;
         }
+    }
 
-        .drag-over-effect {
-            animation: pulse 0.5s ease-in-out;
-        }
+    .custom-file-upload.drag-over,
+    .file-selection-panel.drag-over,
+    .div-selection-panel.drag-over,
+    .convert-selection-panel.drag-over {
+        background-color: var(--bg-hover) !important;
+        border: 2px dashed var(--blue-primary) !important;
+        transform: scale(1.02);
+        transition: all 0.3s ease;
+        box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
+    }
 
-        @keyframes pulse {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.05); }
-            100% { transform: scale(1); }
-        }
+    .drag-over-effect {
+        animation: pulse 0.5s ease-in-out;
+    }
 
-        /* Estilos para a nova funcionalidade de seleção */
-        .pdf-selection-checkbox {
-            position: absolute;
-            top: 5px;
-            left: 5px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 24px;
-            height: 24px;
-            background-color: white;
-            border-radius: 50%;
-            border: 2px solid #0062ff;
-            cursor: pointer;
-            z-index: 2;
-            transition: all 0.2s ease;
-        }
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+        100% { transform: scale(1); }
+    }
 
-        .pdf-selection-checkbox:hover {
-            background-color: #e6f4ff;
-        }
+    .pdf-selection-checkbox {
+        position: absolute;
+        top: 5px;
+        left: 5px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 24px;
+        height: 24px;
+        background-color: var(--bg-tertiary);
+        border-radius: 50%;
+        border: 2px solid var(--blue-primary);
+        cursor: pointer;
+        z-index: 2;
+        transition: all 0.2s ease;
+    }
 
-        .pdf-selection-checkbox input[type="checkbox"] {
-            display: none;
-        }
+    .pdf-selection-checkbox:hover {
+        background-color: var(--bg-hover);
+        box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+    }
 
-        .pdf-selection-checkbox input[type="checkbox"]:checked + .custom-checkmark {
-            background-color: #0062ff;
-            border-color: #0062ff;
-        }
+    .pdf-selection-checkbox input[type="checkbox"] {
+        display: none;
+    }
 
-        .pdf-selection-checkbox .custom-checkmark {
-            display: block;
-            width: 12px;
-            height: 12px;
-            background-color: transparent;
-            border-radius: 2px;
-            transition: background-color 0.2s;
-        }
+    .pdf-selection-checkbox input[type="checkbox"]:checked + .custom-checkmark {
+        background-color: var(--blue-primary);
+        border-color: var(--blue-primary);
+    }
 
-        .pdf-selection-checkbox input[type="checkbox"]:checked + .custom-checkmark::after {
-            content: '✓';
-            font-size: 14px;
-            color: white;
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-        }
+    .pdf-selection-checkbox .custom-checkmark {
+        display: block;
+        width: 12px;
+        height: 12px;
+        background-color: transparent;
+        border-radius: 2px;
+        transition: background-color 0.2s;
+    }
+
+    .pdf-selection-checkbox input[type="checkbox"]:checked + .custom-checkmark::after {
+        content: '✓';
+        font-size: 14px;
+        color: white;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
     }
 </style>
 
